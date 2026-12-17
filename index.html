@@ -709,6 +709,7 @@ function updFol(dt){
  if(d>3){fol.x=t[0];fol.y=t[1];fol.walk=0}else if(d>.02){const st=Math.min(d,dt*speed()*1.05);fol.x+=dx/d*st;fol.y+=dy/d*st;if(Math.abs(dx)>.01)fol.face=dx>0?1:-1;fol.walk=1}else fol.walk=0;
 }
 function arrive(){
+ if(!S.treeSeen){const t=ents.find(e=>e.kind==='portal'&&Math.abs(e.x-px)+Math.abs(e.y-py)<=2);if(t){S.treeSeen=1;maja(portalOn()?'Ett magiskt träd! Det finns ett i varje del av skogen. Hitta nästa träd, så kan du resa fram och tillbaka mellan dem.':'Ett magiskt träd! Det finns ett i varje del av skogen. Just nu sover det. Hitta en diamant, så vaknar det.',{force:1})}}
  if(snowX(px)&&!S.snow&&!S.snowHint){S.snowHint=1;maja('Snön är djup här. Med snöskor skulle det gå fortare. Kolla i kistorna!',{force:1})}
  trail.push([px,py]);if(trail.length>6)trail.shift();
  S.steps=(S.steps||0)+1;if(S.steps%90===0)trait('snabb');
@@ -1213,8 +1214,8 @@ const SCRIPTS={
   else{sBad();await say('bro',`Du fick ${r.right} rätt. Du behöver 4. Träna i Plusboden och försök igen!`,['Okej'])}
  },
  async portal(e){
-  if(!portalOn()){await say('narr','Ett gammalt träd med ett hål. Det sover. Zzz… Kanske vaknar det när du hittar en diamant.',['Okej']);return}
-  if(!S.portalSeen){S.portalSeen=1;await say('narr','Ett magiskt träd! Hålet lyser lila. Kliv in, så kan du resa till andra delar av äventyret.',['Spännande!'])}
+  if(!portalOn()){S.treeSeen=1;maja('Ett magiskt träd! Det finns ett i varje del av skogen. Just nu sover det. Hitta en diamant, så vaknar det.',{force:1});return}
+  if(!S.portalSeen){S.portalSeen=1;S.treeSeen=1;maja('Ett magiskt träd! Det finns ett i varje del av skogen. Hitta nästa träd, så kan du resa fram och tillbaka mellan dem.',{force:1,gap:30})}
   const z=await openPortal();if(z)await travel(z);
  },
  async koja(){
