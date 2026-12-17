@@ -38,6 +38,7 @@ button:disabled{opacity:.35;cursor:default}
 #pt{width:84px;height:84px;background:#e9dfc6;border-radius:14px}
 #dW{font-weight:800;color:#7a3fb0;font-size:18px}
 #dT{white-space:pre-line;text-wrap:pretty;margin:2px 0 10px;font-size:25px;line-height:1.3;font-weight:600}
+.stars{display:flex;gap:4px;justify-content:center;font-size:26px;color:#c8c0a8}.stars i{font-style:normal}.stars i.on{color:#f0b000}
 .opts{display:flex;flex-wrap:wrap;gap:10px}
 .opts button{font-size:22px;min-width:96px}
 #ex,#rb{position:fixed;inset:0;background:rgba(7,6,15,.78);display:grid;place-items:center;padding:12px}
@@ -878,6 +879,25 @@ const GEN={
   if(l===2){const p=pick(RIM),ot=shuffle(RIM.filter(q=>q!==p)).slice(0,2).map(q=>q[1]);return{t:`Vilket ord rimmar på ${p[0]}?`,v:`<div class="big">${p[0]}</div>`,a:p[1],o:shuffle([p[1],...ot]),h:'Ord som rimmar låter lika i slutet.'}}
   const q=pick(l===3?S1:l===4?S2:S3);return{t:q.q,v:`<div class="read">${esc(q.s)}</div>`,say:q.s+' '+q.q,a:q.a,o:shuffle([q.a,...q.o]),h:'Läs meningen en gång till, långsamt.'}
  }};
+const S4=[
+ {s:'Grace syr ett par röda stövlar. Hon behöver mer tråd. Hon springer till affären. Där finns bara blå tråd. Hon köper den ändå.',q:'Vilken färg har tråden hon köper?',a:'Blå',o:['Röd','Gul']},
+ {s:'Ivar ska gå på kalas. Han slår in en present i gult papper. På vägen börjar det regna. Pappret blir blött men presenten är hel.',q:'Vad händer med pappret?',a:'Det blir blött',o:['Det blåser bort','Det blir rött']},
+ {s:'Max bakar bullar i verkstan. Han gör tolv stycken. Fyra bränns och blir svarta. Resten delar han med vännerna.',q:'Varför delar Max inte alla bullar?',a:'Några brändes',o:['Han var mätt','Han tappade dem']},
+ {s:'Alice letar efter sin halsduk. Den ligger inte i lådan. Den hänger inte på kroken. Till slut hittar hon den under sängen.',q:'Var hittar Alice halsduken?',a:'Under sängen',o:['I lådan','På kroken']},
+ {s:'Det har snöat hela natten. Olle vill bygga en snögubbe. Men snön är för torr och går inte att rulla. Han åker pulka i stället.',q:'Varför bygger Olle ingen snögubbe?',a:'Snön är för torr',o:['Det är för varmt','Han har ingen mössa']}];
+const XGEN={
+ plus(l){
+  if(l===6){const a=10+ri(1,7),b=ri(1,19-a);return{t:`${a} + ${b} = ?`,say:`${a} plus ${b}`,v:'',a:a+b,o:numOpts(a+b,10,20),h:`Börja på ${a} och räkna ${b} steg till.`}}
+  if(l===7){const a=ri(5,9),b=ri(11-a,9);if(Math.random()<.4){const[n,s]=pick(STORY);return{t:`${n} har ${a} ${s}. ${n} får ${b} till. Hur många har ${n} nu?`,v:'',a:a+b,o:numOpts(a+b,10,20),h:`Gör först 10: ${a} + ${10-a} = 10. Sen ${b-(10-a)} till.`}}return{t:`${a} + ${b} = ?`,say:`${a} plus ${b}`,v:tf(a),a:a+b,o:numOpts(a+b,10,20),h:`Fyll upp till 10 först: ${a} + ${10-a} = 10. Sen ${b-(10-a)} till.`}}
+  const ta=ri(1,4),tb=ri(1,8-ta),ua=ri(0,6),ub=ri(0,9-ua),a=ta*10+ua,b=tb*10+ub;
+  if(Math.random()<.5){const[n,s]=pick(STORY);return{t:`${n} har ${a} ${s}. ${n} får ${b} till. Hur många har ${n} nu?`,v:'',a:a+b,o:numOpts(a+b,10,99),h:`Räkna tiotalen för sig: ${ta*10} + ${tb*10} = ${(ta+tb)*10}. Sen entalen: ${ua} + ${ub} = ${ua+ub}.`}}
+  return{t:`${a} + ${b} = ?`,say:`${a} plus ${b}`,v:'',a:a+b,o:numOpts(a+b,10,99),h:`Tiotal för sig, ental för sig: ${ta*10} + ${tb*10} och ${ua} + ${ub}.`}},
+ antal(l){
+  if(l===6){const a=ri(8,15),k=ri(1,3),q=[a,a+1,a+2,a+3,a+4];return{t:'Vilket tal fattas?',v:`<div class="nl">${q.map((n,i)=>i===k?'<span class="hole">?</span>':`<span>${n}</span>`).join('')}</div>`,a:q[k],o:numOpts(q[k],0,20),h:`Räkna från ${q[0]}.`}}
+  if(l===7){const s=new Set();while(s.size<3)s.add(ri(0,20));const arr=[...s],big=Math.random()<.6,ans=big?Math.max(...arr):Math.min(...arr);return{t:big?'Vilket tal är störst?':'Vilket tal är minst?',v:'',a:ans,o:arr.map(String),h:'Tal med en etta först är större än tio.'}}
+  const n=ri(12,89),t=Math.floor(n/10);return{t:`Hur många tiotal finns i ${n}?`,v:`<div class="big" style="font-size:48px">${n}</div>`,a:t,o:numOpts(t,1,9),h:`Den första siffran i ${n} visar tiotalen.`}},
+ las(l){const q=pick(S4);return{t:q.q,v:`<div class="read">${esc(q.s)}</div>`,say:q.s+' '+q.q,a:q.a,o:shuffle([q.a,...q.o]),h:'Läs berättelsen en gång till, långsamt.'}}};
+for(const k in XGEN){const base=GEN[k];GEN[k]=l=>l>5?XGEN[k](l):base(l)}
 const LIV_Y=['Myra','Träd','Groda','Svamp','Fågel','Blomma','Mask','Gräs','Katt','Fisk'],LIV_N=['Sten','Sko','Boll','Glas','Bil','Sked','Kudde','Spik','Mössa','Moln'];
 const LIV3=[{q:'Vad behöver alla djur för att leva?',a:'Mat och vatten',o:['Skor och mössa','En mobil']},{q:'Vad behöver en växt för att växa?',a:'Ljus och vatten',o:['Sand och glass','Musik']},{q:'Vad gör allt som lever?',a:'Växer',o:['Läser','Kör bil']},{q:'Vilken är en växt?',a:'Blåbärsris',o:['Myra','Sten']}];
 const FOOD=[['ekorren','Nötter och kottar'],['grodan','Flugor'],['igelkotten','Maskar och sniglar'],['kon','Gräs'],['björnen','Bär och fisk'],['räven','Möss'],['biet','Nektar från blommor'],['kaninen','Gräs och morötter']];
@@ -917,7 +937,8 @@ Object.assign(GEN,{
   const O=['Hello','Yes','Thank you'];if(l===2){const[e,sv]=pick(ENG);const a=e[0].toUpperCase()+e.slice(1);return{t:`Hur säger man "${sv.toLowerCase()}" på engelska?`,v:`<div class="row" style="justify-content:center">${O.map(w=>`<span class="chip">${w}</span>${enB(w)}`).join('')}</div>`,a,o:shuffle(O.slice()),h:'Hello är hej, yes är ja, thank you är tack.'}}
   const q=pick(ENG3);return{t:q.s+' Vad säger du på engelska?',v:'',a:q.a,o:shuffle(O.slice()),h:'Hello är hej, yes är ja, thank you är tack.'}}
 });
-function adapt(k,ok){const s=S.skill[k];if(ok){s.s++;s.m=0;if(s.s>=3&&s.l<5){s.l++;s.s=0;return'up'}}else{s.m++;s.s=0;if(s.m>=2&&s.l>1){s.l--;s.m=0;return'down'}}return''}
+const MAXL={antal:8,plus:8,las:6},maxL=k=>MAXL[k]||3;
+function adapt(k,ok){const s=S.skill[k];if(ok){s.s++;s.m=0;if(s.s>=3&&s.l<Math.min(5,maxL(k))){s.l++;s.s=0;return'up'}}else{s.m++;s.s=0;if(s.m>=2&&s.l>1){s.l--;s.m=0;return'down'}}return''}
 let pickRes=null,exSay='';
 $('exO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!pickRes)return;const r=pickRes;pickRes=null;r(b)});
 $('exQuit').addEventListener('click',()=>{if(pickRes){const r=pickRes;pickRes=null;r(null)}});
@@ -945,7 +966,21 @@ async function session(o){
    first=false;sBad();b.classList.add('bad');b.disabled=true;$('exF').textContent='Nästan! '+q.h+(ch==='down'?' Vi tar lite lättare frågor en stund.':'');
   }
  }
- await wait(200);$('ex').hidden=true;if(!o.trial)trait('smart');save();return{right,asked};
+ await wait(200);$('ex').hidden=true;if(!o.trial)trait('smart');save();
+ if(!o.mix&&!o.noReflect){const acc=o.trial?right/asked:marks.filter(m=>m==='ok').length/Math.max(1,marks.length);await reflect(o.skill,acc)}
+ return{right,asked};
+}
+const SKN={antal:'Tal',plus:'Plus',las:'Läsa',liv:'Levande',mat:'Mat',tid:'Årstider',material:'Material',maskin:'Maskiner',karta:'Karta',dela:'Dela',eng:'Engelska'};
+const stars=(n,m)=>`<div class="stars">${Array.from({length:m},(_,i)=>`<i class="${i<n?'on':''}">★</i>`).join('')}</div>`;
+async function reflect(k,acc){
+ const s=S.skill[k],m=maxL(k),vis=()=>`<div style="text-align:center"><b>${SKN[k]}: nivå ${s.l} av ${m}</b>${stars(s.l,m)}</div>`;
+ const i=await say('narr','Hur kändes det?',['😎 Jättelätt','🙂 Lagom','😅 Knepigt'],vis());
+ if(i===0){
+  if(acc<.8){await say('narr','Bra jobbat! Du hade några fel, så vi stannar på den här nivån en stund till.',['Okej'],vis());return}
+  if(s.l>=m){await say('narr','Wow! Du är redan på högsta nivån. Du är jätteduktig!',['Yes!'],vis());return}
+  if(await say('narr','Vill du prova svårare?',['Ja, svårare!','Stanna här'],vis())===0){s.l++;s.s=0;s.m=0;sFan();await say('narr',`Nu är du på nivå ${s.l}. Spännande!`,['Kör!'],vis())}
+ }else if(i===2){if(s.l>1){s.l--;s.s=0;s.m=0}await say('narr','Bra att du säger det! Nästa gång blir det lite lättare.',['Tack!'],vis())}
+ save();
 }
 const waitPick=()=>new Promise(r=>pickRes=r);
 
@@ -1361,7 +1396,7 @@ function openInv(){
   ['Lykta',`Ser längre i mörkret ${lvBar(S.lantern)}`],['Stövlar',`Går snabbare ${lvBar(S.boots)}`]];
  if(S.cape)its.push(['Röd mantel','Från en kista']);if(S.hat)its.push(['Stjärnhatt','Från en kista']);if(S.flower)its.push(['Blomkrans','Från en kista']);if(S.shades)its.push(['Solglasögon','Från en kista']);its.unshift(['Diamanter',`${diaRow()} ${S.dia} av 4`]);if(S.glass)its.push(['Förstoringsglas','Ser gömda saker']);if(S.belt)its.push(['Verktygsbälte','Lagar trasiga saker']);if(S.snow)its.push(['Snöskor','Snabb i snön']);if(S.axe)its.push(['Yxa','Hugger ved av träd']);
  const col=[['Kristaller',`${S.cry} st`],['Svampar',`${S.mush} st`]];if(S.wood||S.trav)col.push(['Ved du bär',`${S.wood} st · vedtraven ${S.trav||0} av 10`]);if(S.carry)col.push(['Höns på huvudet',`${S.carry} st`]);if(S.hensDone)col.push(['Höns hemma hos Gabriel',`${S.hensDone} av 3`]);if(S.ivar>=3)col.push(['Ivar','Din kompis följer med dig']);
- const sk=S.skill,kn=[['Tal (Lyktverkstan)',lvBar(sk.antal.l,5)],['Plus (Plusboden)',lvBar(sk.plus.l,5)],['Läsa (katten Lisa)',lvBar(sk.las.l,5)]];
+ const sk=S.skill,kn=[['Tal (Lyktverkstan)',lvBar(sk.antal.l,8)],['Plus (Plusboden)',lvBar(sk.plus.l,8)],['Läsa (katten Lisa)',lvBar(sk.las.l,6)]];
  if(S.unlock>=2)kn.push(['Levande (Moa)',lvBar(sk.liv.l,3)],['Mat (Frans)',lvBar(sk.mat.l,3)],['Årstider (Svea)',lvBar(sk.tid.l,3)]);
  if(S.unlock>=3)kn.push(['Maskiner (Greta)',lvBar(sk.maskin.l,3)],['Material (Bo)',lvBar(sk.material.l,3)]);
  if(S.unlock>=4)kn.push(['Karta (Doris)',lvBar(sk.karta.l,3)],['Dela (Greger)',lvBar(sk.dela.l,3)],['Engelska (Polly)',lvBar(sk.eng.l,3)]);
