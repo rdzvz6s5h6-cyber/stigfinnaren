@@ -2,6 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Stigfinnaren</title>
 <meta name="claude:search" content="Stigfinnaren är ett utforskande äventyrsspel för barn i årskurs 1, i fyra delar: Tallby, Myrstigen, Bäckaravinen och Marknaden. Man väljer en figur, går runt i en mörk blockig värld sedd snett uppifrån, lyser upp kartan med en lykta, pratar med figurer i pratbubblor och tränar tal, plus, läsning, NO, teknik, SO och tre engelska ord för att hitta fyra diamanter i olika färger. Liknar ett enkelt rollspel med dimma, minikarta och uppdrag.">
@@ -28,7 +29,7 @@ button:disabled{opacity:.35;cursor:default}
 #goal.pulse{animation:gp .6s 5}@keyframes gp{50%{transform:scale(1.15);box-shadow:0 0 0 6px rgba(255,210,63,.6)}}
 #goal{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 6px 2px;min-height:0;background:var(--ui);border:3px solid var(--acc);border-radius:16px;color:var(--acc);box-shadow:0 3px 0 #b38f10;z-index:4}#goal canvas{width:48px;height:48px;border-radius:50%;background:#e9dfc6}#goal b{font-size:15px;line-height:1.2}
 .sh{display:none}
-#cv{transition:filter .4s}body.talk #cv{filter:brightness(.75)}body.calm #cv{filter:brightness(.35) saturate(.5) blur(2px)}body.calm #mm{opacity:.3}
+#cv{transition:filter .4s}body.talk #cv{filter:brightness(.75)}body.calm #cv{filter:brightness(.35) saturate(.5) blur(2px)}body.calm #mm{opacity:.3}body.inv #goal,body.inv #maja{display:none!important}
 #maja canvas{display:none!important}#maja{position:fixed;left:calc(84px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px;max-width:min(440px,calc(100% - 24px));transform:translateY(20px);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:5}#maja.on{opacity:1;transform:none}#maja.on.btns{pointer-events:auto}#maja canvas{width:72px;height:72px;flex:none;background:var(--ui);border:2px solid var(--line);border-radius:50%}#mjT{white-space:pre-line;text-wrap:pretty}#maja .mb{background:#fff;color:#1a1530;border-radius:16px 16px 16px 4px;padding:8px 14px;font-weight:700;font-size:18px;line-height:1.3}#maja .mb b{display:block;font-size:13px;color:#7d4aa0}#maja .mbr{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}#maja .mbr button{min-height:40px;font-size:16px;padding:4px 12px}
 #toast,#exQ{text-wrap:balance}
 .flyi{position:fixed;z-index:20;font-size:44px;transform:translate(-50%,-50%) scale(1.3);transition:left .9s cubic-bezier(.5,0,.6,1),top .9s cubic-bezier(.4,-.5,.6,1),transform .9s,opacity .9s;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
@@ -111,8 +112,8 @@ details{background:#14112f;border-radius:14px;padding:10px 14px;font-size:16px;l
 summary{cursor:pointer;font-weight:700;min-height:32px}
 details ul{padding-left:20px;margin:6px 0}
 .items{display:grid;gap:8px}
-.it{display:flex;justify-content:space-between;gap:10px;background:var(--ui2);border-radius:12px;padding:8px 12px;font-size:18px}
-.it em{font-style:normal;opacity:.8}
+.it{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;background:var(--ui2);border-radius:12px;padding:8px 12px;font-size:18px}
+.it b{flex:none}.it em{font-style:normal;opacity:.8;text-align:right;margin-left:auto}.it b,.it em{text-decoration:none!important;-webkit-text-decoration:none!important;border:0}
 .lv{display:inline-flex;gap:3px}.lv i{width:14px;height:14px;border-radius:3px;background:#0d0b24;border:2px solid var(--line)}.lv i.on{background:var(--acc)}
 #heroC{width:120px;height:140px}
 @media(max-width:600px){
@@ -121,7 +122,7 @@ details ul{padding-left:20px;margin:6px 0}
  #top{right:8px;top:calc(8px + env(safe-area-inset-top));max-width:calc(100% - 96px);gap:5px;flex-wrap:nowrap}
  .chip{min-height:36px;padding:2px 8px;font-size:15px;border-radius:12px;gap:6px}.bar{width:38px;height:10px}.ttl{display:none}
  .mh{display:none}.sh{display:inline}#top>.chip:first-child .bar{display:none}.chip{padding:2px 6px}
- #heroB{min-height:36px;padding:2px 10px;font-size:15px;box-shadow:0 3px 0 #221f55}
+ #heroB canvas{width:40px;height:40px}
  #toast{top:calc(80px + env(safe-area-inset-top));font-size:16px;padding:6px 14px}
  #maja{left:80px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100% - 88px)!important;max-width:calc(100% - 16px)}#maja canvas{width:52px;height:52px}#maja .mb{font-size:15px;padding:6px 10px}#maja .mbr button{min-height:36px;font-size:14px}
  #dlg{bottom:calc(8px + env(safe-area-inset-bottom));padding:10px;gap:10px;border-width:3px;border-radius:18px;width:calc(100% - 16px);box-sizing:border-box}
@@ -139,7 +140,7 @@ details ul{padding-left:20px;margin:6px 0}
 #exO button.ok,#pips i.ok,#pips i.meh{animation:pop .35s}
 .conf{position:fixed;width:11px;height:11px;border-radius:2px;pointer-events:none;z-index:9;animation:cf .85s ease-out forwards}
 @keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(400deg);opacity:0}}
-#heroB{position:relative}#heroB.new::after{content:"";position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:#ff4d6d;border:2px solid #fff}
+#heroB{position:relative;padding:3px;min-height:0;border-radius:50%;background:var(--ui);border:3px solid var(--acc);box-shadow:0 3px 0 #b38f10;line-height:0}#heroB canvas{width:48px;height:48px;border-radius:50%;background:#e9dfc6}#heroB.new::after{content:"";position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:#ff4d6d;border:2px solid #fff}
 .items h3{margin:6px 0 0;font-size:20px;color:var(--acc)}.items h3 span{font-size:15px;color:#cfcaf5;font-weight:500}
 .tr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--ui2);border-radius:12px;padding:8px 12px;font-size:18px}
 .tr small{display:block;font-size:14px;opacity:.75;line-height:1.3}
@@ -153,7 +154,7 @@ details ul{padding-left:20px;margin:6px 0}
   <div class="chip"><span id="lvT">Nivå 1</span><div class="bar"><i id="xpB" style="width:0"></i></div></div>
   <div class="chip" title="Kristaller"><i class="gem"></i><span id="cryT">0</span></div>
   <div class="chip" title="Diamanter"><i class="dia mini"></i><span id="diaT">0/4</span></div>
-  <button class="sec" id="heroB"><span class="mh">Min hjälte</span><span class="sh">Hjälte</span></button>
+  <button id="heroB" aria-label="Min hjälte"><canvas id="hbC" width="96" height="96"></canvas></button>
   <div class="chip" id="pwC" hidden><span id="pwT"></span><div class="bar"><i id="pwB"></i></div></div>
 </div>
 <div id="maja"><canvas id="mjC" width="144" height="144"></canvas><div class="mb"><b>Mormor Maja</b><span id="mjT"></span><div class="mbr" id="mjB"></div></div></div>
@@ -365,7 +366,7 @@ const fresh=()=>({name:'Hjälten',race:'rav',step:0,xp:0,cry:0,lantern:1,boots:1
  skill:{antal:SK(),plus:SK(),las:SK(),liv:SK(),mat:SK(),tid:SK(),material:SK(),maskin:SK(),karta:SK(),dela:SK(),eng:SK()}});
 let S=fresh();
 const encEx=a=>btoa(String.fromCharCode(...a.map(v=>v?49:48)));
-function save(){try{for(const id in ZC)S.exp[id]=encEx(ZC[id].explored);if(started){S.px=px;S.py=py}localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{if(started)drawHeroIcon();for(const id in ZC)S.exp[id]=encEx(ZC[id].explored);if(started){S.px=px;S.py=py}localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function loadSaved(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');return o&&o.skill?o:null}catch(e){return null}}
 function applyState(o){const f=fresh();S={...f,...o};S.tr={...f.tr,...(o.tr||{})};S.skill={...f.skill,...(o.skill||{})};S.zp={...f.zp,...(o.zp||{})};for(const k in ZC)delete ZC[k];enterZone(S.zone||1,[S.px,S.py])}
 
@@ -792,7 +793,8 @@ addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
 /* ---------- HUD ---------- */
 const TITLES=['Nybörjare','Spårare','Lyktbärare','Upptäckare','Kartritare','Äventyrare','Hjälte','Mästare'];
 const lvl=()=>1+Math.floor(S.xp/60);
-function hud(){const l=lvl();$('lvT').innerHTML=`Nivå ${l}<span class="ttl"> · ${TITLES[Math.min(l-1,TITLES.length-1)]}</span>`;$('xpB').style.width=(S.xp%60)/60*100+'%';$('cryT').textContent=S.cry;$('diaT').textContent=`${S.dia}/4`;{const g=goalText();if(g!==hud.lg){if(hud.lg){$('goal').classList.remove('pulse');void $('goal').offsetWidth;$('goal').classList.add('pulse')}hud.lg=g}}$('goal').hidden=busy}
+function drawHeroIcon(){const L=heroLook(),k=JSON.stringify(L);if(k===drawHeroIcon.k)return;drawHeroIcon.k=k;const c=$('hbC').getContext('2d');c.clearRect(0,0,96,96);c.save();c.beginPath();c.arc(48,48,48,0,7);c.clip();person(c,48,150,7,{...L,lantern:0},0);c.restore()}
+function hud(){drawHeroIcon();const l=lvl();$('lvT').innerHTML=`Nivå ${l}<span class="ttl"> · ${TITLES[Math.min(l-1,TITLES.length-1)]}</span>`;$('xpB').style.width=(S.xp%60)/60*100+'%';$('cryT').textContent=S.cry;$('diaT').textContent=`${S.dia}/4`;{const g=goalText();if(g!==hud.lg){if(hud.lg){$('goal').classList.remove('pulse');void $('goal').offsetWidth;$('goal').classList.add('pulse')}hud.lg=g}}$('goal').hidden=busy}
 let pendT=null;function toast(t){if(busy){pendT=t;return}maja(t,{force:1,gap:2})}
 function showGoal(){maja('Mål:\n'+goalLines().join('\n'),{force:1,gap:0});arrowEnt=null;arrowUntil=tm+8}
 let tT=0;function oldToast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2400)}
@@ -944,41 +946,43 @@ $('exO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 $('exQuit').addEventListener('click',()=>{if(pickRes){const r=pickRes;pickRes=null;r(null)}});
 $('exS').addEventListener('click',()=>speak(exSay));
 $('exV').addEventListener('click',e=>{const b=e.target.closest('[data-en]');if(b)speak(b.dataset.en,'en-GB')});
+const bonusT=lv=>{const k=Math.max(0,lv-5);if(!k)return'';addCry(k);return ` +${k} ${k>1?'kristaller':'kristall'}, svår nivå!`};
 const PRAISE=['Rätt!','Snyggt!','Bra räknat!','Ja, precis!','Grymt!','Du är på gång!'];
 async function session(o){
  closeDlg();$('ex').hidden=false;$('exT').textContent=o.title;
  const n=o.trial?o.levels.length:o.need;const marks=[];let right=0,asked=0;
- let qn=0;const pips=()=>{$('pips').innerHTML=Array.from({length:n},(_,i)=>`<i class="${marks[i]||''}"></i>`).join('')};
+ let qn=0,tSum=0,tN=0;const pips=()=>{$('pips').innerHTML=Array.from({length:n},(_,i)=>`<i class="${marks[i]||''}"></i>`).join('')};
  while(o.trial?asked<n:right<n){
   const key=o.mix?o.mix[qn++%o.mix.length]:o.skill,sk=S.skill[key];const lv=o.trial?o.levels[asked]:(sk.l>1&&Math.random()<.25?sk.l-1:sk.l);
   const q=GEN[key](lv);exSay=q.say||q.t;
   $('exQ').textContent=q.t;$('exV').innerHTML=q.v||'';$('exF').textContent='';
   $('exO').innerHTML=q.o.map(v=>`<button data-v="${esc(v)}">${esc(v)}</button>`).join('');pips();
   if(S.auto)speak(exSay);
-  let first=true;
+  let first=true;const t0=performance.now();
   for(;;){
    const b=await waitPick();if(!b){$('ex').hidden=true;hush();save();return{quit:true,right}}
-   hush();const ok=b.dataset.v===String(q.a);
-   if(o.trial){asked++;b.classList.add(ok?'ok':'bad');if(ok){confetti(b);right++;marks.push('ok');sOk();xp(6);$('exF').textContent=pick(PRAISE)}else{marks.push('bad');sBad();for(const x of $('exO').children)if(x.dataset.v===String(q.a))x.classList.add('ok');$('exF').textContent=`Rätt svar var ${q.a}.`}pips();await wait(ok?900:1900);break}
+   hush();const ok=b.dataset.v===String(q.a);if(first){tSum+=(performance.now()-t0)/1000;tN++}
+   if(o.trial){asked++;b.classList.add(ok?'ok':'bad');if(ok){confetti(b);right++;marks.push('ok');sOk();xp(6);$('exF').textContent=pick(PRAISE)+bonusT(lv)}else{marks.push('bad');sBad();for(const x of $('exO').children)if(x.dataset.v===String(q.a))x.classList.add('ok');$('exF').textContent=`Rätt svar var ${q.a}.`}pips();await wait(ok?900:1900);break}
    const ch=first?adapt(key,ok):'';
    if(ok){b.classList.add('ok');confetti(b);right++;marks.push(first?'ok':'meh');sOk();xp(first?5:2);pips();
-    $('exF').textContent=pick(PRAISE)+(ch==='up'?' Du blev bättre! Nu kommer lite svårare frågor.':'');await wait(ch==='up'?1900:950);break}
+    $('exF').textContent=pick(PRAISE)+(first?bonusT(lv):'')+(ch==='up'?' Du blev bättre! Nu kommer lite svårare frågor.':'');await wait(ch==='up'?1900:950);break}
    first=false;sBad();b.classList.add('bad');b.disabled=true;$('exF').textContent='Nästan! '+q.h+(ch==='down'?' Vi tar lite lättare frågor en stund.':'');
   }
  }
  await wait(200);$('ex').hidden=true;if(!o.trial)trait('smart');save();
- if(!o.mix&&!o.noReflect){const acc=o.trial?right/asked:marks.filter(m=>m==='ok').length/Math.max(1,marks.length);await reflect(o.skill,acc)}
+ if(!o.mix&&!o.noReflect){const acc=o.trial?right/asked:marks.filter(m=>m==='ok').length/Math.max(1,marks.length);await reflect(o.skill,acc,tSum/Math.max(1,tN))}
  return{right,asked};
 }
 const SKN={antal:'Tal',plus:'Plus',las:'Läsa',liv:'Levande',mat:'Mat',tid:'Årstider',material:'Material',maskin:'Maskiner',karta:'Karta',dela:'Dela',eng:'Engelska'};
 const stars=(n,m)=>`<div class="stars">${Array.from({length:m},(_,i)=>`<i class="${i<n?'on':''}">★</i>`).join('')}</div>`;
-async function reflect(k,acc){
+async function reflect(k,acc,avg=0){
  const s=S.skill[k],m=maxL(k),vis=()=>`<div style="text-align:center"><b>${SKN[k]}: nivå ${s.l} av ${m}</b>${stars(s.l,m)}</div>`;
  const i=await say('narr','Hur kändes det?',['😎 Jättelätt','🙂 Lagom','😅 Knepigt'],vis());
  if(i===0){
-  if(acc<.8){await say('narr','Bra jobbat! Du hade några fel, så vi stannar på den här nivån en stund till.',['Okej'],vis());return}
+  if(acc<1){await say('narr','Bra jobbat! Du hade några fel, så vi stannar på den här nivån en stund till.',['Okej'],vis());return}
+  if(avg>(k==='las'?16:9)){await say('narr','Alla rätt! Snyggt. Vi tränar lite till på den här nivån.',['Okej'],vis());return}
   if(s.l>=m){await say('narr','Wow! Du är redan på högsta nivån. Du är jätteduktig!',['Yes!'],vis());return}
-  if(await say('narr','Vill du prova svårare?',['Ja, svårare!','Stanna här'],vis())===0){s.l++;s.s=0;s.m=0;sFan();await say('narr',`Nu är du på nivå ${s.l}. Spännande!`,['Kör!'],vis())}
+  if(await say('narr',s.l>=5?'Vill du prova svårare?\nDå får du extra kristaller!':'Vill du prova svårare?',['Ja, svårare!','Stanna här'],vis())===0){s.l++;s.s=0;s.m=0;sFan();await say('narr',`Nu är du på nivå ${s.l}. Spännande!`,['Kör!'],vis())}
  }else if(i===2){if(s.l>1){s.l--;s.s=0;s.m=0}await say('narr','Bra att du säger det! Nästa gång blir det lite lättare.',['Tack!'],vis())}
  save();
 }
@@ -1389,7 +1393,7 @@ for(const b of document.querySelectorAll('.spk'))b.innerHTML=SPK;
 /* ---------- PANELS ---------- */
 const lvBar=(n,m=3)=>`<span class="lv">${Array.from({length:m},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
 function openInv(){
- busy=true;$('inv').hidden=false;
+ busy=true;$('inv').hidden=false;document.body.classList.add('inv');
  const c=$('heroC').getContext('2d');c.clearRect(0,0,240,280);person(c,120,265,12,heroLook(),0);
  const r=RACES[S.race];$('invN').textContent=S.name;$('invL').textContent=`${r.n} · Nivå ${lvl()} · ${S.xp} XP`;
  const its=[
@@ -1400,7 +1404,7 @@ function openInv(){
  if(S.unlock>=2)kn.push(['Levande (Moa)',lvBar(sk.liv.l,3)],['Mat (Frans)',lvBar(sk.mat.l,3)],['Årstider (Svea)',lvBar(sk.tid.l,3)]);
  if(S.unlock>=3)kn.push(['Maskiner (Greta)',lvBar(sk.maskin.l,3)],['Material (Bo)',lvBar(sk.material.l,3)]);
  if(S.unlock>=4)kn.push(['Karta (Doris)',lvBar(sk.karta.l,3)],['Dela (Greger)',lvBar(sk.dela.l,3)],['Engelska (Polly)',lvBar(sk.eng.l,3)]);
- {const c=cnt(isCry),k=cnt(isChest);col.unshift([`Här i ${ZN[ZID].n}`,`Kristaller ${c.got} av ${c.tot} · Kistor ${k.got} av ${k.tot}`])}
+ {const c=cnt(isCry),k=cnt(isChest);col.unshift([`Kristaller i ${ZN[ZID].n}`,`${c.got} av ${c.tot}`],[`Kistor i ${ZN[ZID].n}`,`${k.got} av ${k.tot}`])}
  if(S.koja)col.push(['Din koja',`${S.koja} av ${KOJA.length} delar`]);
  const sb=SAML.map(([k,ic,n])=>S.saml&&S.saml[k]?`<div class="sbi on" title="${esc(n)}"><span>${ic}</span><small>${esc(n)}${S.saml[k]>1?' x'+S.saml[k]:''}</small></div>`:`<div class="sbi"><span>?</span><small>&nbsp;</small></div>`).join(''),sbN=SAML.filter(x=>S.saml&&S.saml[x[0]]).length;
  const row=([a,b])=>`<div class="it"><b>${esc(a)}</b><em>${b}</em></div>`;
@@ -1414,7 +1418,7 @@ function openInv(){
 }
 $('heroB').addEventListener('click',openInv);
 $('infoB').addEventListener('click',()=>{$('info').hidden=false});$('infoClose').addEventListener('click',()=>{$('info').hidden=true});
-$('invClose').addEventListener('click',()=>{$('inv').hidden=true;busy=false;hud()});
+$('invClose').addEventListener('click',()=>{$('inv').hidden=true;document.body.classList.remove('inv');busy=false;hud()});
 $('sndB').addEventListener('click',()=>{S.snd=S.snd?0:1;save();openInv()});
 $('autoB').addEventListener('click',()=>{S.auto=S.auto?0:1;save();openInv()});
 let resetArm=false;
