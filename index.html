@@ -164,7 +164,7 @@ details ul{padding-left:20px;margin:6px 0}
 
 <div id="pad" aria-label="Styrkors"><button data-d="u" aria-label="Upp">▲</button><button data-d="l" aria-label="Vänster">◀</button><button data-d="r" aria-label="Höger">▶</button><button data-d="d" aria-label="Ner">▼</button></div><div id="padH" hidden>👆</div>
 <button id="backB" class="xb" hidden aria-label="Tillbaka">←</button>
-<div id="ver">v25 · 18 dec 12:12</div>
+<div id="ver">v26 · 18 dec 12:16</div>
 <div id="tutH" hidden>👆</div><div id="heroH" hidden>👆</div>
 <div id="dlg" hidden>
   <canvas id="pt" width="168" height="168"></canvas>
@@ -285,7 +285,7 @@ const ZDEF={
    {id:'plusbod',x0:34,y0:17,x1:37,y1:19,dx:36,name:'PLUSBODEN',wall:'#7d6a4a',roof:'#3f9a5a'});
   houseTiles();
   nature({tree:.12,rock:.02,flower:.05,clusters:55,xmax:54});
-  ENTS.push({id:'mo',kind:'npc',x:11,y:20},{id:'lisa',kind:'npc',x:5,y:23},{id:'well',kind:'deco',x:4,y:25},
+  ENTS.push({id:'mo',kind:'npc',x:11,y:20},{id:'lisa',kind:'npc',x:5,y:23},
    {id:'ruth',kind:'npc',x:22,y:9},{id:'ivar',kind:'npc',x:19,y:15},{id:'gabriel',kind:'npc',x:16,y:24},{id:'axe',kind:'item',it:'axe',x:16,y:19},{id:'sten',kind:'npc',x:29,y:21},{id:'pelle',kind:'npc',x:39,y:23},
    {id:'bro',kind:'npc',x:47,y:29},{id:'dchest',kind:'chest',x:51,y:29,gold:1},{id:'portalV',kind:'portal',x:17,y:17},{id:'portalE',kind:'portal',x:52,y:31},
    {id:'koja',kind:'koja',x:12,y:24},{id:'coop',kind:'coop',x:14,y:25},{id:'trav',kind:'trav',x:10,y:17},{id:'vagn',kind:'broken',x:20,y:19},
@@ -337,7 +337,7 @@ const ZDEF={
   houseTiles();
   resv(2,14,6,20);resv(11,9,28,24);resv(33,10,43,20);
   nature({tree:.06,rock:.02,flower:.08,clusters:18});
-  ENTS.push({id:'portalA',kind:'portal',x:3,y:16},{id:'well',kind:'deco',x:21,y:15},{id:'doris',kind:'npc',x:19,y:15},{id:'greger',kind:'npc',x:24,y:16},
+  ENTS.push({id:'portalA',kind:'portal',x:3,y:16},{id:'doris',kind:'npc',x:19,y:15},{id:'greger',kind:'npc',x:24,y:16},
    {id:'polly',kind:'npc',x:17,y:18},{id:'henry',kind:'npc',x:37,y:16},
    {id:'bageri',kind:'door',x:14,y:12},{id:'fruktstand',kind:'door',x:24,y:12},{id:'tyger',kind:'door',x:24,y:22},{id:'kvarn',kind:'door',x:38,y:15});
   fixG();calcReach();
@@ -1144,42 +1144,42 @@ const diaV=i=>`<div style="text-align:center"><i class="dia big" style="--c:${DI
 const diaRow=()=>DIA.map((d,i)=>`<i class="dia ${i<S.dia?'':'off'}" style="--c:${d[1]}"></i>`).join(' ');
 const FIG={
  moa:{z:2,i:0,sk:'liv',title:'Levande eller inte?',tr:'smart',
-  hi:'Hej! Allt som lever växer. Hjälper du mig att sortera?',em:'🐜',done:'Tack! Här är 2 kristaller!',again:'Hej igen! Vill du sortera mer med mig?'},
+  hi:'Mina ögon ser dåligt. Vad lever och vad lever inte? Hjälper du mig?',em:'🐜',done:'Tack! Här är 2 kristaller!',again:'Hej igen! Vill du sortera mer med mig?'},
  frans:{z:2,i:1,sk:'mat',title:'Vem äter vad?',tr:'smart',
-  hi:'Kvack! Jag äter flugor. Hjälper du mig att mata djuren?',em:'🐸',done:'Kvack! Alla är mätta. Här är 2 kristaller!',again:'Kvack! Ska vi mata djuren igen?'},
+  hi:'Kvack! Jag har glömt vad djuren äter. Hjälper du mig?',em:'🐸',done:'Kvack! Alla är mätta. Här är 2 kristaller!',again:'Kvack! Ska vi mata djuren igen?'},
  svea:{z:2,i:2,sk:'tid',title:'Årstiderna',tr:'smart',
-  hi:'Kvitter! Jag vet aldrig vilken årstid det är. Hjälper du mig?',em:'🌸☀️🍂❄️',done:'Kvitter! Här är 2 kristaller!',again:'Kvitter! Hjälper du mig igen?'},
+  hi:'Kvitter! Jag är så gammal att jag blandar ihop årstiderna. Hjälper du mig?',em:'🌸☀️🍂❄️',done:'Kvitter! Här är 2 kristaller!',again:'Kvitter! Hjälper du mig igen?'},
  greta:{z:3,i:0,sk:'maskin',title:'Smarta maskiner',tr:'stark',
-  hi:'Puh! En tung sten står framför min dörr. Hjälper du mig att flytta den?',em:'🪨',done:'Hej hopp, där åkte stenen! Här är 2 kristaller!',again:'Min dörr är fri! Vill du flytta fler saker med mig?'},
+  hi:'Puh! En tung sten står vid min dörr. Jag orkar inte. Hjälper du mig?',em:'🪨',done:'Hej hopp, där åkte stenen! Här är 2 kristaller!',again:'Min dörr är fri! Vill du flytta fler saker med mig?'},
  bo:{z:3,i:1,sk:'material',title:'Material',tr:'smart',
-  hi:'Hej! Jag bygger dammar av trä. Hjälper du mig att välja material?',em:'🪵🪨🧶',done:'Dammen håller! Här är 2 kristaller!',again:'Hej! Hjälper du mig igen?'},
+  hi:'Mina tänder är trötta. Vad håller bäst i dammen? Hjälper du mig?',em:'🪵🪨🧶',done:'Dammen håller! Här är 2 kristaller!',again:'Hej! Hjälper du mig igen?'},
  bult:{z:3,i:2,robot:1,tr:'smart',
-  hi:'Bzzt! Jag gör exakt det du säger. Ge mig pilar till flaggan!',em:'⬆️➡️🚩',done:'Bzzt! Det fungerade! Här är 2 kristaller. Kråkan Ingrid behöver hjälp.',again:'Pip! Hjälper du mig igen?'},
+  hi:'Bzzt! Jag är en gammal robot. Jag går bara med pilar. Hjälper du mig?',em:'⬆️➡️🚩',done:'Bzzt! Det fungerade! Här är 2 kristaller. Kråkan Ingrid behöver hjälp.',again:'Pip! Hjälper du mig igen?'},
  doris:{z:4,i:0,sk:'karta',title:'Läsa karta',tr:'snabb',
-  hi:'Kuttra! På kartan är norr uppåt. Läser du kartan med mig?',em:'🧭',done:'Kutt kutt! Här är 2 kristaller!',again:'Kuttra! Hjälper du mig igen?'},
+  hi:'Kuttra! Jag ser inte kartan utan glasögon. Hjälper du mig?',em:'🧭',done:'Kutt kutt! Här är 2 kristaller!',again:'Kuttra! Hjälper du mig igen?'},
  greger:{z:4,i:1,sk:'dela',title:'Dela rättvist',tr:'kompis',
-  hi:'Nöff! Alla ska få lika många äpplen. Hjälper du mig att dela?',em:'🍎🍎',done:'Nöff! Alla är glada. Här är 2 kristaller!',again:'Nöff! Hjälper du mig igen?'},
+  hi:'Nöff! Jag kan inte dela lika. Hjälper du mig?',em:'🍎🍎',done:'Nöff! Alla är glada. Här är 2 kristaller!',again:'Nöff! Hjälper du mig igen?'},
  polly:{z:4,i:2,sk:'eng',title:'Tre engelska ord',tr:'smart',
-  hi:'Hello! Jag lär dig tre engelska ord. Ska vi öva?',em:'🇬🇧',done:'Thank you! Här är 2 kristaller!',again:'Hello! Hjälper du mig igen?'}};
+  hi:'Hello! En gäst pratar engelska. Jag förstår inte! Hjälper du mig?',em:'🇬🇧',done:'Thank you! Här är 2 kristaller!',again:'Hello! Hjälper du mig igen?'}};
 const FINAL={
  eken:{z:2,mix:['liv','mat','tid'],title:'Gamla Ekens gåtor',fn:'löv',
-  hi:'Hmmm... ',need:'Hjälp de tre djuren och hitta mina tre löv.',em:'🍂🍃🍁',
+  hi:'Hmmm... Jag är så gammal. Mina löv har blåst bort. ',need:'Hjälp de tre djuren och hitta mina tre löv.',em:'🍂🍃🍁',
   win:async()=>{S.glass=1;S.dia=Math.max(S.dia,2);S.unlock=Math.max(S.unlock,3);
    await say('eken','Du kan naturen! Här är den gröna diamanten och ett förstoringsglas 🔍.',['Wow!'],diaV(1));
    await say('narr','Med glaset ser du gömda kristaller. Ett magiskt träd har vaknat!',['Hurra!'])}},
  ingrid:{z:3,mix:['material','maskin'],title:'Kråkan Ingrids gåtor',fn:'kugghjul',
-  hi:'Krah! Bron är trasig.',need:'Hjälp Greta, Bo och Bult först.',em:'⚙️⚙️⚙️',
+  hi:'Krah! Bron är trasig. Mina vingar är för svaga.',need:'Hjälp Greta, Bo och Bult först.',em:'⚙️⚙️⚙️',
   win:async()=>{S.belt=1;S.dia=Math.max(S.dia,3);S.unlock=Math.max(S.unlock,4);
    await say('ingrid','Pang, bom! Bron håller! Här är den blå diamanten och mitt verktygsbälte 🧰.',['Tack!'],diaV(2));
    await say('narr','Med bältet lagar du vagnar. Gå över bron till det magiska trädet!',['Okej!'])}},
  henry:{z:4,mix:['karta','dela','eng'],title:'Hästen Henrys gåtor',fn:'mjölsäckar',
-  hi:'Gnägg! Kvarnen har stannat.',need:'Hjälp Doris, Greger och Polly. Hitta mina tre mjölsäckar.',em:'🌾🌾🌾',
+  hi:'Gnägg! Kvarnen har stannat. Jag orkar inte själv.',need:'Hjälp Doris, Greger och Polly. Hitta mina tre mjölsäckar.',em:'🌾🌾🌾',
   win:async()=>{S.dia=Math.max(S.dia,4);S.final=Math.max(S.final,1);
    await say('henry','Kvarnen snurrar igen! Här är den lila diamanten. Nu har du alla fyra!',['Wow!'],diaV(3));
    await say('narr','Res hem till mig i Tallby genom det magiska trädet!',['Okej!'])}}};
 async function figScript(e){
  const f=FIG[e.id],p=S.zp[f.z],id=e.id;
- if(id==='bult'&&p.f<3){await say('bult',`Bzzt! Jag har tappat 3 kugghjul. Du har ${p.f} av 3.`,['Okej!'],`<div class="bigem">${'⚙️'.repeat(p.f)}${'⚪'.repeat(3-p.f)}</div>`);return}
+ if(id==='bult'&&p.f<3){await say('bult','Bzzt! Mina kugghjul är borta. Hittar du dem?',['Okej!'],irow('⚙️',p.f,3));return}
  const run=async()=>f.robot?await robotSession(3):await session({title:f.title,skill:f.sk,need:3});
  if(!p.m[f.i]){
   if(await say(id,f.hi,[id==='bult'?'Ja!':'Ja!','Nej'],`<div class="bigem">${f.em}</div>`)!==0)return;
@@ -1222,11 +1222,11 @@ async function bod(e){
  const L=S[key];
  const train=async()=>{const r=await session({title,skill,need:5});if(!r.quit)await say(who,'Tack för hjälpen!',['Tack!'])};
  if(!smed&&!S.gate){await say(who,'Plusboden är stängd. Gå genom porten först.',['Okej']);return}
- const hi=smed?'Jag bygger lyktor.':'Mjau! Jag syr stövlar.';
+ const hi=smed?'Aj, mitt ben!':'Mjau! Mina ögon är trötta.';
  if(smed&&S.wood>0&&(S.trav||0)<10){if(once('maxTrav')){await say('tor','Ved! Lägg den på vedtraven. Med 10 ved blir det en stor brasa.',['Okej!']);pointTo('trav')}}
  if(smed&&S.wood>0&&(S.trav||0)>=10){const w=S.wood;const o=numOpts(w,0,12);await ask('tor',`Ved! Jag ger 1 kristall per ved. Du har ${w}. Hur många kristaller får du?`,o,o.indexOf(String(w)));S.wood=0;addCry(w);xp(2*w);sFan();burst(rx+.5,ry,20,['#7fe6ff','#fff']);await say('tor',`Tack! Här är ${w} kristaller.`,['Tack!'])}
  if(smed&&S.step===1&&L===1){
-  if(await say('tor','Jag bygger lyktor. Aj, mitt ben! Hjälper du mig att bära ved till elden?',['Ja!','Nej'],'<div class="bigem">🪵 ➜ 🔥</div>')!==0)return;
+  if(await say('tor','Aj, mitt ben! Jag orkar inte bära ved. Hjälper du mig?',['Ja!','Nej'],'<div class="bigem">🪵 ➜ 🔥</div>')!==0)return;
   const r=await dragTask({who:'tor',title:'Bär ved åt Max',q:'Dra 5 ved till elden.',n:5,item:'🪵',tot:8});if(r.quit)return;
   S.lantern++;sFan();xp(15);ring(rx+.5,ry+.4,'#ffd23f');burst(rx+.5,ry,30,['#ff9a3c','#ffd23f','#fff'],4);save();hud();
   await say('tor','Tack! Elden brinner. Nu lyser din lykta längre! Ekorren Olle i skogen behöver också hjälp.',['Okej!']);
@@ -1245,7 +1245,7 @@ async function bod(e){
 const SCRIPTS={
  async mo(){
   if(S.step===0){
-   await say('mo',`Hej ${S.name}! Mina fyra diamanter har försvunnit. Hjälper du mig att hitta dem?`,['Ja!'],`<div class="dias">${DIA.map(d=>`<i style="--c:${d[1]}"></i>`).join('')}</div>`);
+   await say('mo',`Hej ${S.name}! Mina gamla ögon hittar inte mina fyra diamanter. Hjälper du mig?`,['Ja!'],`<div class="dias">${DIA.map(d=>`<i style="--c:${d[1]}"></i>`).join('')}</div>`);
    setStep(1);pointTo('smedja');return}
   if(S.final===1){
    await say('mo',`${S.name}! Du hittade alla fyra! Lägg dem i mina vingar.`,['Här!'],`<div class="dias">${diaRow()}</div>`);
@@ -1258,7 +1258,6 @@ const SCRIPTS={
  },
  smedja:bod,plusbod:bod,moa:figScript,frans:figScript,svea:figScript,greta:figScript,bo:figScript,bult:figScript,doris:figScript,greger:figScript,polly:figScript,eken:finalScript,ingrid:finalScript,henry:finalScript,
  async mohus(){maja('Mitt hus! 🍞',{force:1})},
- async well(){maja(pick(['En gammal brunn. Här finns inget.','Plums! Bara en brunn.']),{force:1})},
  async lisa(){
   if(await say('lisa','Mjau! Jag hittade en lapp. Jag förstår den inte. Hjälper du mig?',['Ja!','Nej'],'<div class="bigem">📜</div>')!==0)return;
   const r=await session({title:'Hjälp Lisa',skill:'las',need:3});if(r.quit)return;
@@ -1267,7 +1266,7 @@ const SCRIPTS={
  async ruth(){
   if(S.step<2){await say('ruth','Hej! Prata med Mormor Maja först.',['Okej']);return}
   if(S.step===2){
-   await say('ruth','Hej! Jag har tappat tre svampar i skogen. Hittar du dem?',['Ja!'],dots(3,'mu'));
+   await say('ruth','Jag ser så dåligt i mörkret. Mina tre svampar är borta. Hittar du dem?',['Ja!'],dots(3,'mu'));
    setStep(S.mush>=3?4:3);return}
   if(S.step===3){await say('ruth','Leta mer!',['Okej!'],irow('🍄',S.mush,3));return}
   if(S.step===4){
@@ -1279,23 +1278,23 @@ const SCRIPTS={
  },
  async sten(){
   if(S.gate){await say('sten','Porten är öppen!',['Tack!']);return}
-  if(S.step<5){await say('sten','Jag är Stenvakten. Hjälp ekorren Olle först.',['Okej']);return}
-  if(await say('sten','Porten är låst. Lös mina 5 gåtor, så öppnar jag!',['Ja!','Nej'],'<div class="bigem">🔒🚪</div>')!==0)return;
+  if(S.step<5){await say('sten','Hjälp ekorren Olle först.',['Okej']);return}
+  if(await say('sten','Jag har glömt hur porten öppnas. Hjälper du mig att minnas?',['Ja!','Nej'],'<div class="bigem">🔒🚪</div>')!==0)return;
   const r=await session({title:'Stenvaktens gåtor',skill:'antal',trial:true,levels:[1,2,3,4,5]});if(r.quit)return;
   if(r.right>=4){S.gate=1;xp(40);sFan();setStep(6);await say('sten',`${r.right} rätt av 5! Porten är öppen. Gå till kaninen Alice på ängen.`,['Hurra!']);pointTo('pelle')}
   else{sBad();await say('sten',`${r.right} av 5. Du behöver 4. Försök igen!`,['Okej'])}
  },
  async pelle(){
   if(S.step===6){
-   await ask('pelle','Hej! Jag har 3 morötter och hittar 2 till. Hur många blir det?',['5','4','6'],0,`<div class="two">${dots(3,'ca')}<em>+</em>${dots(2,'ca')}</div>`);
+   await ask('pelle','Mitt huvud är så trött. 3 morötter och 2 till. Hur många blir det?',['5','4','6'],0,`<div class="two">${dots(3,'ca')}<em>+</em>${dots(2,'ca')}</div>`);
    await say('pelle','Rätt! 3 plus 2 är 5. Gå till Plusboden. Där får du snabbare stövlar.',['Ja!']);
    setStep(7);pointTo('plusbod');return}
   await say('pelle',S.step<6?'Hej! Hur kom du hit?':goalText()+'. Följ pilen!',['Tack!']);
  },
  async bro(){
   if(S.bridge){await say('bro','Bron är öppen!',['Tack!']);return}
-  if(S.step<8){await say('bro','Jag är uttern Molly. Gå till Plusboden först.',['Okej']);return}
-  if(await say('bro','Bakom bron står en gyllene kista. Lös mina 5 gåtor, så öppnar jag bron!',['Ja!','Nej'],'<div class="bigem">🌉 ➜ 🧰</div>')!==0)return;
+  if(S.step<8){await say('bro','Gå till Plusboden först.',['Okej']);return}
+  if(await say('bro','Jag har glömt hur bron öppnas. Hjälper du mig?',['Ja!','Nej'],'<div class="bigem">🌉 ➜ 🧰</div>')!==0)return;
   const r=await session({title:'Brovaktens gåtor',skill:'plus',trial:true,levels:[1,2,3,4,5]});if(r.quit)return;
   if(r.right>=4){S.bridge=1;xp(40);sFan();setStep(9);await say('bro',`${r.right} rätt av 5! Bron är öppen. Gå och öppna kistan!`,['Hurra!'])}
   else{sBad();await say('bro',`${r.right} av 5. Du behöver 4. Försök igen!`,['Okej'])}
@@ -1368,7 +1367,7 @@ const SCRIPTS={
  },
  async gabriel(){
   if(S.henq===0){
-   await say('gabriel','Hej! Mina tre höns har rymt! Fånga dem och bär dem till hönshuset.',['Ja!'],dots(3,'hen'));
+   await say('gabriel','Mina ben är för stela. Hönsen springer för fort! Hjälper du mig?',['Ja!'],dots(3,'hen'));
    S.henq=1;pointTo('coop');return}
   if(S.carry>0){await say('gabriel','Mina höns! Bär dem till hönshuset. Följ pilen!',['Okej!']);pointTo('coop');return}
   if(S.henq===1)await say('gabriel','Leta i byn!',['Okej!'],irow('🐔',S.hensDone,3));
