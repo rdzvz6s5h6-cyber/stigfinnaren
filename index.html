@@ -26,7 +26,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 button:disabled{opacity:.35;cursor:default}
 .spk{background:#fff;color:#1d1a33;box-shadow:0 3px 0 #bbb;width:52px;height:52px;padding:0;display:grid;place-items:center;flex:none}
 .spk svg{width:28px;height:28px}
-#goal.pulse{animation:gp .6s 5}@keyframes gp{50%{transform:scale(1.15);box-shadow:0 0 0 6px rgba(255,210,63,.6)}}
+#goal.pulse{animation:gp .6s 5}#goal.shim,#heroB.new{animation:shim 1.6s ease-in-out infinite}#goal.shim::before,#heroB.new::before{content:'✨';position:absolute;left:-10px;top:-14px;font-size:22px;line-height:1;animation:tw 1.6s ease-in-out infinite;pointer-events:none}@keyframes shim{0%,100%{box-shadow:0 3px 0 #b38f10,0 0 0 0 rgba(255,210,63,0)}50%{box-shadow:0 3px 0 #b38f10,0 0 18px 6px rgba(255,230,120,.85)}}@keyframes tw{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}#zb{position:fixed;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translate(-50%,-30px);opacity:0;background:linear-gradient(#ffe27a,#f2c230);color:#3a2a00;font-weight:800;font-size:30px;padding:6px 34px;border-radius:12px;border:3px solid #1d1a33;box-shadow:0 4px 0 #1d1a33;pointer-events:none;z-index:6;transition:opacity .5s,transform .5s;white-space:nowrap}#zb.on{opacity:1;transform:translate(-50%,0)}@keyframes gp{50%{transform:scale(1.15);box-shadow:0 0 0 6px rgba(255,210,63,.6)}}
 #goal{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 6px 2px;min-height:0;background:var(--ui);border:3px solid var(--acc);border-radius:16px;color:var(--acc);box-shadow:0 3px 0 #b38f10;z-index:4}#goal canvas{width:48px;height:48px;border-radius:50%;background:#e9dfc6}#goal b{font-size:15px;line-height:1.2}
 .sh{display:none}
 #cv{transition:filter .4s}body.talk #cv{filter:brightness(.75)}body.calm #cv{filter:brightness(.35) saturate(.5) blur(2px)}body.calm #mm{opacity:.3}body.inv #goal,body.inv #maja,body.cover #goal,body.cover #maja{display:none!important}body.pre #heroB{visibility:hidden}
@@ -125,7 +125,7 @@ details ul{padding-left:20px;margin:6px 0}
  .mh{display:none}.sh{display:inline}#top>.chip:first-child .bar{display:none}.chip{padding:2px 6px}
  #heroB canvas{width:40px;height:40px}
  #toast{top:calc(80px + env(safe-area-inset-top));font-size:16px;padding:6px 14px}
- #maja{left:12px;bottom:calc(196px + env(safe-area-inset-bottom));max-width:calc(100% - 24px)!important}#pad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}#pad button{width:50px;height:50px}#maja canvas{width:52px;height:52px}#maja .mb{font-size:17px;padding:7px 12px}#maja .mbr button{min-height:36px;font-size:14px}
+ #maja{left:12px;bottom:calc(112px + env(safe-area-inset-bottom));max-width:calc(100% - 196px)!important}#maja .mb>b{display:none}#maja .mb{border-radius:16px 16px 16px 16px;position:relative}#maja .mb::after{content:'';position:absolute;left:26px;bottom:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fff}#pad{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px)}#pad button{width:50px;height:50px}#maja canvas{width:52px;height:52px}#maja .mb{font-size:17px;padding:7px 12px}#maja .mbr button{min-height:36px;font-size:14px}
  #dlg{bottom:calc(8px + env(safe-area-inset-bottom));padding:10px;gap:10px;border-width:3px;border-radius:18px;width:calc(100% - 16px);box-sizing:border-box}
  #pt{width:56px;height:56px}#dW{font-size:15px}#dT{font-size:21px;margin-bottom:8px}.opts{gap:8px}.opts button{font-size:19px;min-width:64px;min-height:46px;padding:6px 12px}.opts button.back{min-width:46px}
  #dgPile,#dgZone{min-height:150px}.lg{font-size:38px}#dgQ{font-size:20px}#dgQ big{font-size:34px}#ex,#rb{padding:8px}#ex .card,#rb .card{padding:12px;gap:10px;border-radius:18px}#exQ{font-size:24px}#exO{gap:8px}#exO button{min-width:72px;min-height:60px;font-size:24px}
@@ -158,13 +158,13 @@ details ul{padding-left:20px;margin:6px 0}
   <button id="heroB" aria-label="Min hjälte"><canvas id="hbC" width="96" height="96"></canvas></button>
   <div class="chip" id="pwC" hidden><span id="pwT"></span><div class="bar"><i id="pwB"></i></div></div>
 </div>
-<div id="maja"><canvas id="mjC" width="144" height="144"></canvas><div class="mb"><b>Mormor Maja</b><span id="mjT"></span><div class="mbr" id="mjB"></div></div></div>
+<div id="zb"></div><div id="maja"><canvas id="mjC" width="144" height="144"></canvas><div class="mb"><b>Mormor Maja</b><span id="mjT"></span><div class="mbr" id="mjB"></div></div></div>
 <button id="goal" aria-label="Visa målet"><canvas id="gC" width="96" height="96"></canvas><b>Mål</b></button>
 <div id="toast"></div>
 
 <div id="pad" aria-label="Styrkors"><button data-d="u" aria-label="Upp">▲</button><button data-d="l" aria-label="Vänster">◀</button><button data-d="r" aria-label="Höger">▶</button><button data-d="d" aria-label="Ner">▼</button></div><div id="padH" hidden>👆</div>
 <button id="backB" class="xb" hidden aria-label="Tillbaka">←</button>
-<div id="ver">v23 · 18 dec 08:45</div>
+<div id="ver">v24 · 18 dec 08:54</div>
 <div id="tutH" hidden>👆</div><div id="heroH" hidden>👆</div>
 <div id="dlg" hidden>
   <canvas id="pt" width="168" height="168"></canvas>
@@ -573,7 +573,8 @@ const parts=[],flyers=[],floats=[],flies=[];
 function burst(x,y,n,cols,sp=3,life=.7,size=.09,grav=4){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(.4+Math.random()*.6);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,g:grav,l:life*(.6+Math.random()*.6),m:0,c:pick(cols),s:size*(.6+Math.random()*.8)})}}
 function cloud(x,y,n,col){for(let i=0;i<n;i++)parts.push({x:x+(Math.random()-.5)*.9,y:y+(Math.random()-.5)*.6,vx:(Math.random()-.5)*.7,vy:-.15-Math.random()*.4,g:0,l:1.6+Math.random()*1.8,m:0,c:col,s:.22+Math.random()*.25,cloud:1})}
 function ring(x,y,c){parts.push({x,y,vx:0,vy:0,g:0,l:.9,m:0,c,ring:1,s:0})}
-function floatT(x,y,t,c='#ffd23f'){floats.push({x,y,t,c,l:1.4,m:0})}
+function floatT(x,y,t,c='#ffd23f'){for(let i=floats.length-1;i>=0;i--)if(!floats[i].row)floats.splice(i,1);bubble=null;if(floats.some(f=>f.row&&Math.abs(f.x-x)<1.5&&Math.abs(f.y-y)<1.2))y-=.8;floats.push({x,y,t,c,l:1.6,m:0})}
+function heroSay(t,d=2.6){for(let i=floats.length-1;i>=0;i--)if(!floats[i].row)floats.splice(i,1);bubble={t,u:tm+d}}
 function floatI(x,y,emo,got,tot,txt){if(tot>10){floatT(x,y,txt||`${got} av ${tot}`);return}floats.push({x,y,row:{emo,got:Math.min(got,tot),tot},l:2.2,m:0})}
 function updJuice(dt){
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.m+=dt;if(p.m>=p.l){parts.splice(i,1);continue}p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(!p.cloud){p.vx*=.97}}
@@ -729,10 +730,10 @@ function tryStep(nx,ny){
  if(nx!==px)face=nx>px?1:-1;
  const e=entAt(nx,ny);if(blocksE(e)){path=[];interact(e);return}
  const t=get(nx,ny);
- if(t===GT&&!S.gate){path=[];toast('Porten är stängd. Prata med Stenvakten.');return}
+ if(t===GT&&!S.gate){path=[];toast('Fråga Stenvakten!');return}
  if(t===BR&&!bridgeOpen()){path=[];toast(bridgeMsg());return}
  const cut=nx>=2&&ny>=2&&ny<H-2&&nx<54;
- if(t===TR&&cut){path=[];if(S.axe){if(tm>chopCD)chop(nx,ny)}else if(tm>chopCD){chopCD=tm+1.5;if(ZID===1&&ents.some(x=>x.id==='axe')){toast('Du behöver en yxa.\nFölj pilen!');pointTo('axe')}else toast('Med en yxa kan du hugga ved!')}return}
+ if(t===TR&&cut){path=[];if(S.axe){if(tm>chopCD)chop(nx,ny)}else if(tm>chopCD){chopCD=tm+1.5;if(ZID===1&&ents.some(x=>x.id==='axe')){toast('Hämta yxan!');pointTo('axe')}else toast('Hugg med yxan!')}return}
  if(t===RK&&!isWall(nx)&&cut){path=[];if(tm>chopCD)pushRock(nx,ny);return}
  if(!passable(nx,ny)){path=[];return}
  dir=[nx-px,ny-py];mv={fx:px,fy:py,tx:nx,ty:ny,p:0};
@@ -746,8 +747,8 @@ function updFol(dt){
  if(d>3){fol.x=t[0];fol.y=t[1];fol.walk=0}else if(d>.02){const st=Math.min(d,dt*speed()*1.05);fol.x+=dx/d*st;fol.y+=dy/d*st;if(Math.abs(dx)>.01)fol.face=dx>0?1:-1;fol.walk=1}else fol.walk=0;
 }
 function arrive(){
- if(!S.treeSeen){const t=ents.find(e=>e.kind==='portal'&&Math.abs(e.x-px)+Math.abs(e.y-py)<=2);if(t){S.treeSeen=1;maja(portalOn()?'Ett magiskt träd! Med träden reser du mellan delarna.':'Ett magiskt träd! Det sover. Det vaknar när du hittar den röda diamanten.',{force:1,vis:"<i class=\"dia\" style=\"--c:#ff4d5e;width:22px;height:22px;vertical-align:middle;margin-left:6px\"></i>"})}}
- if(snowX(px)&&!S.snow&&!S.snowHint){S.snowHint=1;maja('Djup snö! Snöskor finns i en kista.',{force:1})}
+ if(!S.treeSeen){const t=ents.find(e=>e.kind==='portal'&&Math.abs(e.x-px)+Math.abs(e.y-py)<=2);if(t){S.treeSeen=1;maja(portalOn()?'Ett resträd!':'Magiskt träd! 💤',{force:1,vis:"<i class=\"dia\" style=\"--c:#ff4d5e;width:22px;height:22px;vertical-align:middle;margin-left:6px\"></i>"})}}
+ if(snowX(px)&&!S.snow&&!S.snowHint){S.snowHint=1;maja('Leta snöskor!',{force:1})}
  trail.push([px,py]);if(trail.length>6)trail.shift();
  S.steps=(S.steps||0)+1;if(S.steps%90===0)trait('snabb');
  for(const e of ents.filter(e=>e.x===px&&e.y===py)){if(e.kind==='power'&&!e.gone)power(e);if(e.kind==='item'&&!(e.hidden&&!S.glass))pickItem(e);else if(e.kind==='boom'&&!e.gone)pang(e)}
@@ -755,31 +756,31 @@ function arrive(){
  S.px=px;S.py=py;markExplored();if(Math.random()<.25)save();
 }
 function chop(x,y){
- chopCD=tm+.4;if(S.wood>=10){maja('Du bär 10 ved. Till vedtraven!',{force:1});pointTo('trav');return}
+ chopCD=tm+.4;if(S.wood>=10){maja('Full! Till vedtraven!',{force:1});pointTo('trav');return}
  set(x,y,G);(S.chop[ZID]=S.chop[ZID]||[]).push(I(x,y));S.wood++;collect('ved');shake=.25;snd([160,120],.06,'square',.08);
- burst(x+.5,y+.3,16,['#8a5a30','#c8a070','#3f9a3f','#52b24a'],3.5,.8,.11);floatI(x+.5,y-.3,'🪵',S.wood,10);if(S.wood===10&&once('wood10'))setTimeout(()=>maja('10 ved! Gå till vedtraven.',{force:1}),700);
- if(once('chop1'))setTimeout(()=>{maja('Ved! Bär den till vedtraven.',{force:1});pointTo('trav')},500);
+ burst(x+.5,y+.3,16,['#8a5a30','#c8a070','#3f9a3f','#52b24a'],3.5,.8,.11);floatI(x+.5,y-.3,'🪵',S.wood,10);if(S.wood===10&&once('wood10'))setTimeout(()=>maja('Full! Till vedtraven!',{force:1}),2000);
+ if(once('chop1'))setTimeout(()=>{maja('Till vedtraven!',{force:1});pointTo('trav')},1800);
  if(S.wood%5===0)setTimeout(()=>trait('stark'),400);save();
 }
 function pushRock(x,y){
  chopCD=tm+.5;set(x,y,G);(S.chop[ZID]=S.chop[ZID]||[]).push(I(x,y));shake=.3;snd([90,70],.1,'triangle',.1);cloud(x+.5,y+.5,10,'#b8b0a0');
  const r=Math.random();
- if(r<.3){collect('guld');addCry(2);xp(4);sPick();flyers.push({it:'cry',x:x+.3,y:y+.4,m:0});setTimeout(()=>flyers.push({it:'cry',x:x+.7,y:y+.4,m:0}),120);floatT(x+.5,y-.3,'Guld! +2 kristaller','#ffd23f');burst(x+.5,y+.4,18,['#ffd23f','#fff7c0'])}
+ if(r<.3){collect('guld');addCry(2);xp(4);sPick();flyers.push({it:'cry',x:x+.3,y:y+.4,m:0});setTimeout(()=>flyers.push({it:'cry',x:x+.7,y:y+.4,m:0}),120);floatT(x+.5,y-.3,'Guld!','#ffd23f');burst(x+.5,y+.4,18,['#ffd23f','#fff7c0'])}
  else{const[k,t]=pick(ROCKS[ZID]);if(k)collect(k);floatT(x+.5,y-.3,t,'#fff')}
  save();
 }
 function power(e){
  collect(e.pw==='rocket'?'raket':'lampa');e.gone=tm+45;flyers.push({it:e.pw,x:e.x+.5,y:e.y+.5,m:0});snd([392,523,659,784,1046,1318],.05);burst(e.x+.5,e.y+.4,26,['#ffd23f','#fff','#ff9a3c']);ring(rx+.5,ry+.4,'#ffd23f');
- if(e.pw==='rocket'){rocketUntil=tm+10;floatT(e.x+.5,e.y-.4,'RAKETSKOR!','#ff9a3c');if(once('rocket'))toast('Raketskor! Supersnabb i 10 sekunder!')}
- else{torchUntil=tm+20;floatT(e.x+.5,e.y-.4,'FICKLAMPA!','#fff7c0');if(once('torch'))toast('Ficklampa! Den lyser långt i 20 sekunder.')}
+ if(e.pw==='rocket'){rocketUntil=tm+10;floatT(e.x+.5,e.y-.4,'Raketskor!','#ff9a3c')}
+ else{torchUntil=tm+20;floatT(e.x+.5,e.y-.4,'Ficklampa!','#fff7c0')}
 }
 function pang(e){
- collect('pang');if(once('pangM'))setTimeout(()=>mjS('Hoppsan! Det där blev lite fel, va?','Aj då! Gick det bra?','Pangblommor! Gå runt dem nästa gång.'),1400);e.gone=tm+15;bubble={t:pick(['Aj! Det sved!','Hoppsan! Aj aj!','Oj! Vad det smällde!','Usch! Det luktar bränt!']),u:tm+2.6};cloud(e.x+.5,e.y+.4,8,'#8a8a8a');if(!S.pangSeen){S.pangSeen=1;setTimeout(()=>toast('Det var en pangblomma! Den smäller om man trampar på den. Gå runt den!'),900)}shake=.55;jumpUntil=tm+.6;snd([220,120,70,50],.07,'sawtooth',.1);
- burst(e.x+.5,e.y+.5,40,['#ff7ab0','#c86bff','#ffd23f','#ffffff'],6,.9,.12);ring(e.x+.5,e.y+.5,'#ff7ab0');floatT(e.x+.5,e.y-.4,pick(['PANG!','BOOM!','POFF!','KABOOM!']),'#ff7ab0');
+ collect('pang');if(once('pangM'))setTimeout(()=>maja('Gå runt dem!',{force:1}),3200);e.gone=tm+15;setTimeout(()=>heroSay(pick(['Usch! Pangblomma!','Aj! Pangblomma!','Usch, luktar illa!'])),450);cloud(e.x+.5,e.y+.4,22,'#ff9ad0');cloud(e.x+.5,e.y+.4,16,'#e58ad8');setTimeout(()=>cloud(e.x+.5,e.y+.2,18,'#ffb8e0'),250);S.pangSeen=1;shake=.55;jumpUntil=tm+.6;snd([220,120,70,50],.07,'sawtooth',.1);
+ burst(e.x+.5,e.y+.5,40,['#ff7ab0','#c86bff','#ffd23f','#ffffff'],6,.9,.12);ring(e.x+.5,e.y+.5,'#ff7ab0');
 }
 function catchHen(h){
- ents=ents.filter(x=>x!==h);S.taken.push(tk(h.id));S.carry++;collect('fjader');snd([880,660,990],.06);burst(h.x+.5,h.y+.4,16,['#ffffff','#f4eee0','#e23b3b']);floatT(h.x+.5,h.y-.4,'Fångad!','#fff');
- floatI(h.x+.5,h.y-.9,'🐔',S.carry+S.hensDone,3);if(once('hen1'))setTimeout(()=>{maja('En höna! Bär den till hönshuset. Följ pilen!',{force:1});pointTo('coop')},2800);save();
+ ents=ents.filter(x=>x!==h);S.taken.push(tk(h.id));S.carry++;collect('fjader');snd([880,660,990],.06);burst(h.x+.5,h.y+.4,16,['#ffffff','#f4eee0','#e23b3b']);
+ floatI(h.x+.5,h.y-.9,'🐔',S.carry+S.hensDone,3);if(once('hen1'))setTimeout(()=>{maja('Till hönshuset!',{force:1});pointTo('coop')},2400);save();
 }
 function updHens(dt){
  for(const h of ents){if(h.kind!=='hen')continue;
@@ -803,7 +804,7 @@ function update(dt){
  }
 }
 let last=performance.now(),mmT=0;
-function calmUI(){if(!busy&&started){if(pendGoal){pendGoal=0;maja('Nytt mål!\n'+goalLines().join('\n'),{force:1,gap:0})}else if(pendT){const t=pendT;pendT=null;maja(t,{force:1,gap:2})}}const v=id=>!$(id).hidden;document.body.classList.toggle('calm',v('ex')||v('rb')||v('dg'));{const hb=v('dlg')&&!!$('dO').querySelector('.back');$('dlg').classList.toggle('hasback',hb);const a=v('inv')?'inv':v('info')?'info':v('dg')?'dg':v('rb')?'rb':v('ex')?'ex':v('pm')?'pm':hb?'dlg':'';$('backB').hidden=!a;$('backB').dataset.a=a}document.body.classList.toggle('talk',v('dlg')||v('pm'));document.body.classList.toggle('cover',!started||['dlg','ex','rb','pm','inv','info','dg'].some(v));document.body.classList.toggle('pre',!started)}
+function calmUI(){if(!busy&&started){if(pendGoal){pendGoal=0;maja(goalLines()[0]+'!',{vis:goalVis(),force:1,gap:0})}else if(pendT){const t=pendT;pendT=null;maja(t,{force:1,gap:2})}}const v=id=>!$(id).hidden;document.body.classList.toggle('calm',v('ex')||v('rb')||v('dg'));{const hb=v('dlg')&&!!$('dO').querySelector('.back');$('dlg').classList.toggle('hasback',hb);const a=v('inv')?'inv':v('info')?'info':v('dg')?'dg':v('rb')?'rb':v('ex')?'ex':v('pm')?'pm':hb?'dlg':'';$('backB').hidden=!a;$('backB').dataset.a=a}document.body.classList.toggle('talk',v('dlg')||v('pm'));document.body.classList.toggle('cover',!started||['dlg','ex','rb','pm','inv','info','dg'].some(v));document.body.classList.toggle('pre',!started)}
 function loop(now){calmUI();if(started&&Math.floor(tm)!==Math.floor(tm-0.017))progTick();const dt=Math.min(.05,(now-last)/1000);last=now;if(started){update(dt);draw();{const rk=rocketUntil-tm,tc=torchUntil-tm,on=rk>0||tc>0;$('pwC').hidden=!on;if(on){const k=rk>0?['Raketskor',rk,10]:['Ficklampa',tc,20];$('pwT').textContent=`${k[0]} ${Math.ceil(k[1])} s`;$('pwB').style.width=k[1]/k[2]*100+'%'}}mmT+=dt;if(mmT>.1){mmT=0;drawMini()}}requestAnimationFrame(loop)}
 cv.addEventListener('pointerdown',ev=>{
  if(busy||!started)return;try{AC&&AC.resume()}catch(e){}
@@ -815,9 +816,9 @@ cv.addEventListener('pointerdown',ev=>{
  if(!inb(tx,ty))return;
  if(!target){const e=entAt(tx,ty);if(blocksE(e))target=e}
  if(!target&&inb(tx,ty)&&(get(tx,ty)===TR&&S.axe||get(tx,ty)===RK&&!isWall(tx))){const p=bfs(mv?mv.tx:px,mv?mv.ty:py,tx,ty);if(p)path=p;return}
- if(!target&&!passable(tx,ty)){const t=get(tx,ty);if(t===GT&&!S.gate)toast('Porten är stängd. Prata med Stenvakten.');else if(t===BR&&!bridgeOpen())toast(bridgeMsg());return}
+ if(!target&&!passable(tx,ty)){const t=get(tx,ty);if(t===GT&&!S.gate)toast('Fråga Stenvakten!');else if(t===BR&&!bridgeOpen())toast(bridgeMsg());return}
  const sx=mv?mv.tx:px,sy=mv?mv.ty:py;
- const p=bfs(sx,sy,tx,ty);if(p===null){toast('Dit hittar du ingen väg än.');return}
+ const p=bfs(sx,sy,tx,ty);if(p===null){toast('Ingen väg än.');return}
  path=p;
 });
 addEventListener('keydown',e=>{if(!started||e.target.tagName==='INPUT')return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','a','d','w','s'].includes(k)){keys[k]=1;e.preventDefault()}});
@@ -835,26 +836,26 @@ const lvl=()=>1+Math.floor(S.xp/60);
 function drawHeroIcon(){const L=heroLook(),k=JSON.stringify(L);if(k===drawHeroIcon.k)return;drawHeroIcon.k=k;const c=$('hbC').getContext('2d');c.clearRect(0,0,96,96);c.save();c.beginPath();c.arc(48,48,48,0,7);c.clip();person(c,48,150,7,{...L,lantern:0},0);c.restore()}
 function hud(){drawHeroIcon();const l=lvl();$('lvT').innerHTML=`Nivå ${l}<span class="ttl"> · ${TITLES[Math.min(l-1,TITLES.length-1)]}</span>`;$('xpB').style.width=(S.xp%60)/60*100+'%';$('cryT').textContent=S.cry;$('diaT').textContent=`${S.dia}/4`;{const g=goalText();if(g!==hud.lg){if(hud.lg){$('goal').classList.remove('pulse');void $('goal').offsetWidth;$('goal').classList.add('pulse')}hud.lg=g}}$('goal').hidden=busy}
 let pendT=null;function toast(t){if(busy){pendT=t;return}maja(t,{force:1,gap:2})}
-function showGoal(){maja('Mål:\n'+goalLines().join('\n'),{force:1,gap:0});arrowEnt=null;arrowUntil=tm+8}
+function goalVis(){const l=goalLines()[1]||'',m=l.match(/(\d+) av (\d+)/);if(!m)return'';const e=/vamp/.test(l)?'🍄':/ugg/.test(l)?'⚙️':/mjöl/.test(l)?'🌾':'🍂';return irow(e,+m[1],+m[2])}
+function showGoal(){maja(goalLines()[0]+'!',{vis:goalVis(),force:1,gap:0,vis:goalVis()});arrowEnt=null;arrowUntil=tm+8}
 let tT=0;function oldToast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2400)}
-function xp(n){const a=lvl();S.xp+=n;if(lvl()>a){sFan();ring(rx+.5,ry+.4,'#ffd23f');burst(rx+.5,ry,30,['#ffd23f','#fff','#ff7ab0','#7fe6ff'],4);toast(`Nivå ${lvl()}! Du är nu ${TITLES[Math.min(lvl()-1,TITLES.length-1)]}.`)}hud()}
+function xp(n){const a=lvl();S.xp+=n;if(lvl()>a){sFan();ring(rx+.5,ry+.4,'#ffd23f');burst(rx+.5,ry,30,['#ffd23f','#fff','#ff7ab0','#7fe6ff'],4);toast(`Nivå ${lvl()}! ${TITLES[Math.min(lvl()-1,TITLES.length-1)]}!`)}hud()}
 const TRAITS={smart:{n:'Smart',d:'Växer när du klarar övningar i bodarna'},snabb:{n:'Snabb',d:'Växer när du går och utforskar. Gör dig lite snabbare'},stark:{n:'Stark',d:'Växer när du öppnar kistor och hittar kristaller'},kompis:{n:'Bra kompis',d:'Växer när du hjälper andra och är snäll'}};
-function trait(k,n=1){const a=trLvl(k);S.tr[k]=(S.tr[k]||0)+n;floatT(rx+.5,ry-.8,`+${n} ${TRAITS[k].n}`,'#9cf');burst(rx+.5,ry+.2,14,['#9cf','#fff','#ffd23f'],3);snd([523,659,784,1046],.07,'triangle');if(trLvl(k)>a){ring(rx+.5,ry+.4,'#9cf');setTimeout(()=>toast(`${TRAITS[k].n} är nu nivå ${trLvl(k)}!`),300)}$('heroB').classList.add('new');save()}
+function trait(k,n=1){const a=trLvl(k);S.tr[k]=(S.tr[k]||0)+n;floatT(rx+.5,ry-.8,`+${n} ${TRAITS[k].n}`,'#9cf');burst(rx+.5,ry+.2,14,['#9cf','#fff','#ffd23f'],3);snd([523,659,784,1046],.07,'triangle');if(trLvl(k)>a){ring(rx+.5,ry+.4,'#9cf');setTimeout(()=>toast(`${TRAITS[k].n} nivå ${trLvl(k)}!`),300)}$('heroB').classList.add('new');save()}
 function confetti(el){const r=el.getBoundingClientRect();for(let i=0;i<16;i++){const c=document.createElement('i');c.className='conf';c.style.left=r.left+r.width/2+'px';c.style.top=r.top+r.height/2+'px';c.style.background=pick(['#ffd23f','#3fcf73','#7fe6ff','#ff7ab0','#fff']);const a=Math.random()*6.28,v=60+Math.random()*110;c.style.setProperty('--dx',Math.cos(a)*v+'px');c.style.setProperty('--dy',Math.sin(a)*v-50+'px');document.body.appendChild(c);setTimeout(()=>c.remove(),900)}}
 function addCry(n){S.cry+=n;hud()}
-function setStep(n){if(n>S.step){S.step=n;save();hud();setTimeout(()=>{if(busy)pendGoal=1;else maja('Nytt mål!\n'+goalLines().join('\n'),{force:1,gap:0})},300)}}
+function setStep(n){if(n>S.step){S.step=n;save();hud();shimGoal();setTimeout(()=>{if(busy)pendGoal=1;else maja(goalLines()[0]+'!',{vis:goalVis(),force:1,gap:0})},300)}}
 let pendGoal=0;
 function pickItem(e){
- if(e.it==='stock'&&S.wood>=10){if(tm>chopCD){chopCD=tm+2;maja('Du bär 10 ved. Till vedtraven!',{force:1});pointTo('trav')}return}
+ if(e.it==='stock'&&S.wood>=10){if(tm>chopCD){chopCD=tm+2;maja('Full! Till vedtraven!',{force:1});pointTo('trav')}return}
  ents=ents.filter(x=>x!==e);S.taken.push(tk(e.id));
  if(e.it!=='stock')flyers.push({it:e.it,x:e.x+.5,y:e.y+.5,m:0});shake=.12;
- if(e.it==='cry'){addCry(1);xp(2);sPick();burst(e.x+.5,e.y+.4,18,['#7fe6ff','#e6fbff','#ffffff','#bff']);{const c=cnt(isCry);floatT(e.x+.5,e.y-.3,`${c.got} av ${c.tot}`,'#7fe6ff');if(c.got===c.tot)setTimeout(()=>maja(`Du har hittat alla ${c.tot} kristaller här! Vilken spårare!`,{force:1}),600);}S.found=(S.found||0)+1;if(S.found%4===0)setTimeout(()=>trait('stark'),500)}
- else if(e.it==='axe'){S.axe=1;sFan();flyIcon('🪓');burst(e.x+.5,e.y+.4,20,['#e6eaf2','#ffd23f','#fff']);floatT(e.x+.5,e.y-.3,'En yxa!','#fff');setTimeout(()=>toast('En yxa!\nGå in i ett träd. Då hugger du ved.'),300)}
- else if(e.it==='hopp'){boostUntil=tm+14;snd([392,523,659,784,1046,1318],.06);burst(e.x+.5,e.y+.4,26,['#ffd23f','#fff7c0','#ff9a3c']);ring(rx+.5,ry+.4,'#ffd23f');floatT(e.x+.5,e.y-.3,'SUPERSNABB!','#ffd23f');toast('Hoppsvamp! Du blir supersnabb en stund!')}
- else if(e.it==='stock'){S.wood++;collect('ved');xp(2);snd([200,160],.07,'square',.06);burst(e.x+.5,e.y+.4,14,['#8a5a30','#c8a070'],3);floatT(e.x+.5,e.y-.3,`Vedstock! Du bär ${S.wood} ved`,'#e8c08a');if(!S.stockSeen){S.stockSeen=1;setTimeout(()=>{maja('En vedstock! Bär den till vedtraven vid Lyktverkstan.',{force:1});pointTo('trav')},500)}}
- else if(e.it==='lov'||e.it==='kugg'||e.it==='mjol'){const z=S.zp[ZID];z.f++;xp(5);sFan();burst(e.x+.5,e.y+.4,22,['#ffd23f','#fff','#7fe6ff']);ring(e.x+.5,e.y+.4,'#ffd23f');const nm={lov:{ek:'Ett eklöv',bjork:'Ett björklöv',lonn:'Ett lönnlöv'}[e.sub],kugg:'Ett kugghjul',mjol:'En mjölsäck'}[e.it];collect(e.it==='lov'?'lov_'+e.sub:e.it);floatI(e.x+.5,e.y-.3,{lov:'🍂',kugg:'⚙️',mjol:'🌾'}[e.it],z.f,3);if(z.f===3)setTimeout(()=>toast(e.it==='kugg'?'Alla 3 kugghjul! Ge dem till roboten Bult.':'Du har hittat alla 3!'),600)}
- else{S.mush++;xp(3);if(S.mush===1)setTimeout(()=>maja('En svamp! Ekorren Olle blir glad.',{force:1}),500);sPick();burst(e.x+.5,e.y+.4,16,['#d23a2a','#fff','#ffd23f']);floatI(e.x+.5,e.y-.3,'🍄',S.mush,3);if(S.step===3&&S.mush>=3)setStep(4)}
- if(fol&&Math.random()<.35)setTimeout(()=>floatT(fol.x+.5,fol.y-.6,pick(['Snyggt!','Wow!','Bra hittat!','Hurra!']),'#fff'),400);
+ if(e.it==='cry'){addCry(1);xp(2);sPick();burst(e.x+.5,e.y+.4,18,['#7fe6ff','#e6fbff','#ffffff','#bff']);{const c=cnt(isCry);floatT(e.x+.5,e.y-.3,`${c.got} av ${c.tot}`,'#7fe6ff');if(c.got===c.tot)setTimeout(()=>maja('Alla kristaller hittade!',{force:1}),2000);}S.found=(S.found||0)+1;if(S.found%4===0)setTimeout(()=>trait('stark'),500)}
+ else if(e.it==='axe'){S.axe=1;sFan();flyIcon('🪓');burst(e.x+.5,e.y+.4,20,['#e6eaf2','#ffd23f','#fff']);floatT(e.x+.5,e.y-.3,'En yxa!','#fff');setTimeout(()=>maja('Klicka på ett träd!',{force:1}),2000)}
+ else if(e.it==='hopp'){boostUntil=tm+14;snd([392,523,659,784,1046,1318],.06);burst(e.x+.5,e.y+.4,26,['#ffd23f','#fff7c0','#ff9a3c']);ring(rx+.5,ry+.4,'#ffd23f');floatT(e.x+.5,e.y-.3,'Supersnabb!','#ffd23f')}
+ else if(e.it==='stock'){S.wood++;collect('ved');xp(2);snd([200,160],.07,'square',.06);burst(e.x+.5,e.y+.4,14,['#8a5a30','#c8a070'],3);floatI(e.x+.5,e.y-.3,'🪵',S.wood,10);if(!S.stockSeen){S.stockSeen=1;setTimeout(()=>{maja('Till vedtraven!',{force:1});pointTo('trav')},1800)}}
+ else if(e.it==='lov'||e.it==='kugg'||e.it==='mjol'){const z=S.zp[ZID];z.f++;xp(5);sFan();burst(e.x+.5,e.y+.4,22,['#ffd23f','#fff','#7fe6ff']);ring(e.x+.5,e.y+.4,'#ffd23f');const nm={lov:{ek:'Ett eklöv',bjork:'Ett björklöv',lonn:'Ett lönnlöv'}[e.sub],kugg:'Ett kugghjul',mjol:'En mjölsäck'}[e.it];collect(e.it==='lov'?'lov_'+e.sub:e.it);floatI(e.x+.5,e.y-.3,{lov:'🍂',kugg:'⚙️',mjol:'🌾'}[e.it],z.f,3);if(z.f===3)setTimeout(()=>{if(e.it==='kugg')maja('Till roboten Bult!',{force:1})},2200)}
+ else{S.mush++;xp(3);if(S.mush===1)setTimeout(()=>maja('Till ekorren Olle!',{force:1}),2200);sPick();burst(e.x+.5,e.y+.4,16,['#d23a2a','#fff','#ffd23f']);floatI(e.x+.5,e.y-.3,'🍄',S.mush,3);if(S.step===3&&S.mush>=3)setStep(4)}
  hud();save();
 }
 
@@ -1089,7 +1090,8 @@ $('rb').addEventListener('click',async e=>{
 });
 
 /* ---------- PORTALS ---------- */
-function zoneBanner(){toast(`${ZN[ZID].n}: ${ZN[ZID].s}`)}
+function zoneBanner(){const b=$('zb');b.textContent=ZN[ZID].n;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(zoneBanner.t);zoneBanner.t=setTimeout(()=>b.classList.remove('on'),3200)}
+function shimGoal(){$('goal').classList.add('shim')}
 function zoneState(z){if(z===1)return S.step>=10?'done':'go';const p=S.zp[z];return p.fin?'done':'go'}
 function openPortal(){
  return new Promise(res=>{busy=true;closeDlg();$('pm').hidden=false;
@@ -1103,7 +1105,7 @@ async function travel(z){
  $('fade').classList.add('on');snd([300,450,600,900],.08,'sine',.06);await wait(400);
  save();enterZone(z);markExplored();for(let y=py-4;y<=py+4;y++)for(let x=px-5;x<=px+5;x++)if(inb(x,y)&&Math.hypot(x-px,(y-py)*1.3)<4.5)explored[I(x,y)]=1;
  if(S.ivar>=3){fol={x:px,y:py+1,face:1,walk:0}}
- save();hud();await wait(150);$('fade').classList.remove('on');zoneBanner();if(!S['vis'+z]){S['vis'+z]=1;setTimeout(()=>maja(`${ZN[z].n}! Titta dig omkring!`,{force:1}),1600)}burst(px+.5,py+.3,30,['#c86bff','#fff','#ffd23f'],4);ring(px+.5,py+.4,'#c86bff');
+ save();hud();await wait(150);$('fade').classList.remove('on');zoneBanner();if(!S['vis'+z]){S['vis'+z]=1;shimGoal()}burst(px+.5,py+.3,30,['#c86bff','#fff','#ffd23f'],4);ring(px+.5,py+.4,'#c86bff');
 }
 /* ---------- COUNTERS ---------- */
 const ICW=[[/^svamp/,'🍄'],[/^yx/,'🪓'],[/^ved/,'🪵'],[/^hön/,'🐔'],[/^mor(o|ö)t/,'🥕'],[/^kist/,'🧰'],[/^lykt/,'🏮'],[/^stövl/,'👢'],[/^kristall/,'<i class="gem"></i>'],[/^diamant/,'<i class="dia mini"></i>'],[/^(guld)?ägg/,'🥚'],[/^porten?$/,'🚪'],[/^bron?$/,'🌉'],[/^träd(et|en)?$/,'🌳'],[/^löv/,'🍂'],[/^kugghjul/,'⚙️'],[/^nyck/,'🔑'],[/^morötter/,'🥕']];
@@ -1130,11 +1132,11 @@ $('mjB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 const mjS=(...a)=>maja(pick(a));
 function progTick(){
  const g=goalText();if(g!==lastGoal){lastGoal=g;lastProg=tm;return}
+ if(!busy&&tm-lastProg>45){lastProg=tm;shimGoal()}
  return;
- lastProg=tm;
- maja('Hej! Vill du veta vad nästa steg är, eller vill du bara utforska?',{btns:['Visa nästa steg','Jag utforskar'],force:1}).then(i=>{
+ maja('Vill du ha hjälp?',{btns:['Ja!','Nej'],force:1}).then(i=>{
   if(i===0){arrowEnt=null;arrowUntil=tm+10;showGoal();$('goal').classList.add('pulse');setTimeout(()=>$('goal').classList.remove('pulse'),2500)}
-  else{snooze=tm+240;maja('Okej! Ha så kul. Jag frågar igen om en stund.',{force:1})}});
+  else{snooze=tm+240;maja('Okej! Ha kul!',{force:1})}});
 }
 /* ---------- ZONE QUESTS ---------- */
 const DIA=[['röda','#ff4d5e'],['gröna','#3fcf73'],['blå','#4da3ff'],['lila','#b06bff']];
@@ -1184,8 +1186,8 @@ async function figScript(e){
   const r=await run();if(r.quit)return;
   p.m[f.i]=1;addCry(2);xp(15);sFan();burst(rx+.5,ry,24,['#7fe6ff','#fff','#ffd23f'],4);collect('snacka');
   await say(id,f.done,['Tack!']);trait(f.tr);
-  if(id==='greta'){ents=ents.filter(x=>x.id!=='bigstone');shake=.6;snd([90,70,60],.12,'triangle',.1);cloud(e.x+1.5,e.y+.5,14,'#b8b0a0');floatT(e.x+1.5,e.y-.4,'HEJ HOPP!','#fff')}
-  const left=p.m.filter(x=>!x).length;if(left)setTimeout(()=>toast(`${3-left} av 3 moment klara!`),400);
+  if(id==='greta'){ents=ents.filter(x=>x.id!=='bigstone');shake=.6;snd([90,70,60],.12,'triangle',.1);cloud(e.x+1.5,e.y+.5,14,'#b8b0a0');floatT(e.x+1.5,e.y-.4,'Hej hopp!','#fff')}
+  const left=p.m.filter(x=>!x).length;if(left)setTimeout(()=>maja('Bra!',{force:1,gap:2,vis:irow('⭐',3-left,3)}),400);
   save();return}
  if(await say(id,f.again,['Ja!','Hej då'])===0){await run()}
 }
@@ -1209,10 +1211,10 @@ function flyIcon(ic){const el=document.createElement('div');el.className='flyi';
  a.onfinish=()=>{clearInterval(tr);el.remove();const h=$('heroB');if(!(S.seen&&S.seen.inv)){h.classList.add('hint');$('heroH').hidden=false}h.classList.remove('got');void h.offsetWidth;h.classList.add('got','new');snd([880,1320],.05);setTimeout(()=>h.classList.remove('got'),800)}}
 function flyIconOld(ic){const el=document.createElement('div');el.className='flyi';el.textContent=ic;const r=$('heroB').getBoundingClientRect();el.style.left=innerWidth/2+'px';el.style.top=innerHeight/2-40+'px';document.body.appendChild(el);requestAnimationFrame(()=>{el.style.left=r.left+r.width/2+'px';el.style.top=r.top+r.height/2+'px';el.style.transform='translate(-50%,-50%) scale(.5)';el.style.opacity='.3'});setTimeout(()=>{el.remove();$('heroB').classList.add('new');snd([880,1320],.05)},950)}
 function collect(k){if(!S.saml)S.saml={};const ny=!S.saml[k];S.saml[k]=(S.saml[k]||0)+1;if(ny){const s=SAML.find(x=>x[0]===k);if(s){setTimeout(()=>flyIcon(s[1]),busy?50:300)}}}
-const ROCKS={1:[['mask','En mask! Den vinkar.'],['bagge','En skalbagge springer iväg!'],['sko','Oj, en gammal sko!'],['myror','Myror! Hej myror!'],[null,'Bara jord.']],
- 2:[['snigel','En snigel! Den är jättelångsam.'],['ekollon','Ett ekollon! Ekorrar gillar sånt.'],['myror','Myror! De bär barr.'],[null,'Bara mossa.']],
- 3:[['skruv','En skruv! Den kanske passar Bult.'],['bagge','En skalbagge!'],[null,'Bara grus.']],
- 4:[['knapp','En knapp! Någon har tappat den.'],['vante','En vante! Var är den andra?'],[null,'Bara sand.']]};
+const ROCKS={1:[['mask','🪱 En mask!'],['bagge','🪲 Skalbagge!'],['sko','👟 Gammal sko!'],['myror','🐜 Myror!'],[null,'Bara jord.']],
+ 2:[['snigel','🐌 En snigel!'],['ekollon','🌰 Ett ekollon!'],['myror','🐜 Myror!'],[null,'Bara mossa.']],
+ 3:[['skruv','🔩 En skruv!'],['bagge','🪲 Skalbagge!'],[null,'Bara grus.']],
+ 4:[['knapp','🔘 En knapp!'],['vante','🧤 En vante!'],[null,'Bara sand.']]};
 /* ---------- SCRIPTS ---------- */
 async function bod(e){
  const smed=e.id==='smedja',who=smed?'tor':'siv',key=smed?'lantern':'boots',skill=smed?'antal':'plus';
@@ -1255,7 +1257,7 @@ const SCRIPTS={
   await say('mo',goalText()+'. Följ pilen!',['Tack!']);
  },
  smedja:bod,plusbod:bod,moa:figScript,frans:figScript,svea:figScript,greta:figScript,bo:figScript,bult:figScript,doris:figScript,greger:figScript,polly:figScript,eken:finalScript,ingrid:finalScript,henry:finalScript,
- async mohus(){maja('Mitt hus! Det luktar nybakat bröd.',{force:1})},
+ async mohus(){maja('Mitt hus! 🍞',{force:1})},
  async well(){maja(pick(['En gammal brunn. Här finns inget.','Plums! Bara en brunn.']),{force:1})},
  async lisa(){
   if(await say('lisa','Mjau! Jag älskar sagor. Läser du en med mig?',['Ja!','Nej'],'<div class="bigem">📖</div>')!==0)return;
@@ -1299,8 +1301,8 @@ const SCRIPTS={
   else{sBad();await say('bro',`${r.right} av 5. Du behöver 4. Försök igen!`,['Okej'])}
  },
  async portal(e){
-  if(!portalOn()){S.treeSeen=1;maja('Ett magiskt träd! Det sover. Det vaknar när du hittar den röda diamanten.',{force:1,vis:"<i class=\"dia\" style=\"--c:#ff4d5e;width:22px;height:22px;vertical-align:middle;margin-left:6px\"></i>"});return}
-  if(!S.portalSeen){S.portalSeen=1;S.treeSeen=1;maja('Ett magiskt träd! Med träden reser du mellan delarna.',{force:1,gap:30})}
+  if(!portalOn()){S.treeSeen=1;maja('Magiskt träd! 💤',{force:1,vis:"<i class=\"dia\" style=\"--c:#ff4d5e;width:22px;height:22px;vertical-align:middle;margin-left:6px\"></i>"});return}
+  if(!S.portalSeen){S.portalSeen=1;S.treeSeen=1;maja('Ett resträd!',{force:1,gap:30})}
   const z=await openPortal();if(z)await travel(z);
  },
  async koja(){
@@ -1318,16 +1320,16 @@ const SCRIPTS={
   if(e.fixed){await say('narr','Vagnen rullar fint nu!',['Toppen!']);return}
   if(!S.belt){await say('narr','En trasig vagn. Med verktyg kan du laga den.',['Okej']);return}
   await ask('narr','En trasig vagn! Den ska ha 4 hjul. Ett har ramlat av. Hur många sitter kvar?',['3','4','2'],0);
-  e.fixed=1;(S.fixed=S.fixed||{})[key]=1;addCry(4);xp(10);sFan();burst(e.x+.5,e.y+.3,24,['#ffd23f','#fff','#7fe6ff'],4);floatT(e.x+.5,e.y-.4,'Lagad! +4','#ffd23f');
+  e.fixed=1;(S.fixed=S.fixed||{})[key]=1;addCry(4);xp(10);sFan();burst(e.x+.5,e.y+.3,24,['#ffd23f','#fff','#7fe6ff'],4);floatT(e.x+.5,e.y-.4,'Lagad!','#ffd23f');
   await say('narr','Pang, bom, klart! Du fick 4 kristaller.',['Hurra!']);trait('kompis');
  },
- async anthill(){maja('En myrstack! Alla myror hjälps åt.',{force:1})},
- async bigstone(){maja('En jättesten! Grävlingen Greta vet hur man flyttar den.',{force:1})},
- async bageri(){maja('Bageriet har inget mjöl. Kvarnen står still.',{force:1})},
- async fruktstand(){maja('Äpplen och päron! Grisen Greger säljer dem.',{force:1})},
- async tyger(){maja('Tyger i alla färger! Och en vante utan kompis.',{force:1})},
+ async anthill(){maja('En myrstack!',{force:1})},
+ async bigstone(){maja('Fråga grävlingen Greta!',{force:1})},
+ async bageri(){maja('Kvarnen står still.',{force:1})},
+ async fruktstand(){maja('Frukt! 🍎🍐',{force:1})},
+ async tyger(){maja('En ensam vante!',{force:1})},
  async kvarn(){maja(S.zp[4].fin?'Kvarnen snurrar och maler mjöl!':'Kvarnen står still. Prata med hästen Henry.',{force:1})},
- async cave(){maja('Minusberget. Det öppnar i nästa kapitel!',{force:1})},
+ async cave(){maja('Snart öppet!',{force:1})},
  async dchest(e){
   ents=ents.filter(x=>x!==e);S.taken.push(tk(e.id));S.diamond=1;S.dia=Math.max(S.dia,1);S.unlock=Math.max(S.unlock,2);sFan();xp(50);addCry(5);
   await say('narr','Den röda diamanten! Diamant 1 av 4. Du fick också 5 kristaller.',['Wow!'],diaV(0));
@@ -1342,13 +1344,12 @@ const SCRIPTS={
   const roll=Math.random();
   const kind=ZID===2&&!S.snow?'snow':n<=2?(COS.length?'cos':'cry'):roll<.28?'cry':roll<.45?'stink':roll<.6?'prutt':roll<.8&&COS.length?'cos':'star';
   const quick=n>1&&kind!=='snow';const CS=(w,t,o)=>quick?Promise.resolve(0):say(w,t,o);
-  if(!quick)await CS('narr','Du öppnar kistan... Vad finns i den?',['Titta!']);
-  if(kind==='snow'){S.snow=1;xp(10);sFan();collect('snosko');await CS('narr','Snöskor! Nu går du snabbt i snön.',['Perfekt!'])}
-  else if(kind==='cos'){const c=COS[0];S[c[0]]=1;xp(10);sFan();flyers.push({it:'cry',x:e.x+.5,y:e.y,m:0});await CS('narr',`Wow! ${c[1][0].toUpperCase()+c[1].slice(1)}! Du tar på dig den direkt.`,['Snyggt!']);trait('stark')}
-  else if(kind==='cry'){const k=ri(2,4);addCry(k);xp(10);sFan();for(let j=0;j<k;j++)setTimeout(()=>flyers.push({it:'cry',x:e.x+.5+(Math.random()-.5),y:e.y+.3,m:0}),j*120);floatT(e.x+.5,e.y-.4,`+${k} kristaller`,'#7fe6ff');await CS('narr',`Kistan gnistrar! ${k} kristaller!`,['Toppen!']);trait('stark')}
-  else if(kind==='stink'){collect('stink');if(once('stinkM'))setTimeout(()=>maja('Usch! Jag känner lukten ända hit!',{force:1}),300);stinkUntil=tm+10;cloud(e.x+.5,e.y+.3,26,'#7bd35a');snd([300,240,180,140],.12,'triangle');floatT(e.x+.5,e.y-.4,'USCH!','#9be36b');await CS('narr','USCH! En stinkbomb! Det luktar gamla strumpor.',['Fy!'])}
-  else if(kind==='prutt'){collect('prutt');if(once('pruttM'))setTimeout(()=>maja('Hihi! Ursäkta mig, sa kistan.',{force:1}),300);sFart();cloud(e.x+.5,e.y+.3,18,'#c9a0e8');floatT(e.x+.5,e.y-.4,'PRRRT!','#e0b0ff');await CS('narr','PRRRRRT! En pruttbomb!',['Haha!']);if(fol&&!quick)await CS('ivar','Hihi! Det var inte jag!',['Haha!'])}
-  else{const k=pick(Object.keys(TRAITS));xp(10);sFan();await CS('narr',`En egenskapsstjärna! Den gör dig mer ${TRAITS[k].n.toLowerCase()}.`,['Coolt!']);trait(k,2)}
+  if(kind==='snow'){S.snow=1;xp(10);sFan();collect('snosko');await CS('narr','Snöskor! ❄️',['Wow!'])}
+  else if(kind==='cos'){const c=COS[0];S[c[0]]=1;xp(10);sFan();flyers.push({it:'cry',x:e.x+.5,y:e.y,m:0});await CS('narr',`${c[1][0].toUpperCase()+c[1].slice(1)}!`,['Snyggt!']);trait('stark')}
+  else if(kind==='cry'){const k=ri(2,4);addCry(k);xp(10);sFan();for(let j=0;j<k;j++)setTimeout(()=>flyers.push({it:'cry',x:e.x+.5+(Math.random()-.5),y:e.y+.3,m:0}),j*120);floatT(e.x+.5,e.y-.4,`+${k}`,'#7fe6ff');trait('stark')}
+  else if(kind==='stink'){collect('stink');stinkUntil=tm+10;cloud(e.x+.5,e.y+.3,30,'#7bd35a');setTimeout(()=>cloud(e.x+.5,e.y+.2,22,'#a6e07a'),250);shake=.4;snd([300,240,180,140],.12,'triangle');heroSay('Usch! Stinkbomb!')}
+  else if(kind==='prutt'){collect('prutt');sFart();cloud(e.x+.5,e.y+.3,26,'#c9a0e8');setTimeout(()=>cloud(e.x+.5,e.y+.2,18,'#e0b0ff'),250);shake=.3;heroSay('Prrrt! Hihi!')}
+  else{const k=pick(Object.keys(TRAITS));xp(10);sFan();await CS('narr','En stjärna! ⭐',['Wow!']);trait(k,2)}
  },
  async ivar(e){
   if(S.ivar===0){
@@ -1383,12 +1384,12 @@ const SCRIPTS={
    if(S.hensDone>=3){S.henq=2;shake=.4;addCry(5);xp(15);collect('guldagg');ring(14.5,25.3,'#ffd23f');burst(14.5,24.8,40,['#ffd23f','#fff7c0','#fff'],5);
     await say('gabriel','Alla tre är hemma! Och PLOPP, ett guldägg! Det är värt 5 kristaller.',['Wow!']);trait('kompis')}
    return}
-  maja(S.hensDone>=3?'Hönsen är hemma och värper guldägg!':'Fånga resten!',{force:1,vis:irow('🐔',S.hensDone,3)});
+  maja(S.hensDone>=3?'Guldägg! 🥚':'Fånga resten!',{force:1,vis:irow('🐔',S.hensDone,3)});
  },
  async trav(){
   const t=S.trav||0;
   if(S.wood===0){maja(t>=10?'Brasan värmer och lyser upp hela byn!':'Max vill ha ved till en brasa.',{force:1,vis:t>=10?'':irow('🪵',t,10)});return}
-  if(t>=10){maja('Vedtraven är full! Max köper resten.',{force:1});return}
+  if(t>=10){maja('Vedtraven är full!',{force:1});return}
   const n=Math.min(S.wood,10-t);
   if(t>0){const o=numOpts(t+n,0,12);await ask('narr',`Vedtraven har ${t} ved. Du lägger på ${n}. Hur många blir det?`,o,o.indexOf(String(t+n)))}
   else{const o=numOpts(n,0,12);await ask('narr','Hur många ved lägger du på vedtraven?',o,o.indexOf(String(n)),dots(n,'wood'))}
@@ -1450,7 +1451,7 @@ $('sndB').addEventListener('click',()=>{S.snd=S.snd?0:1;save();openInv()});
 $('autoB').addEventListener('click',()=>{S.auto=S.auto?0:1;save();openInv()});
 let resetArm=false;
 $('resetB').addEventListener('click',()=>{if(!resetArm){resetArm=true;$('resetB').textContent='Tryck igen för att börja om';setTimeout(()=>{resetArm=false;$('resetB').textContent='Börja om'},3000);return}try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
-$('goal').addEventListener('click',()=>{if(busy)return;$('goal').classList.remove('pulse');showGoal()});
+$('goal').addEventListener('click',()=>{if(busy)return;$('goal').classList.remove('pulse','shim');lastProg=tm;showGoal()});
 
 let started=false,chosen='rav';
 const racesEl=$('races');
@@ -1465,10 +1466,10 @@ $('rnd').addEventListener('click',rndName);$('nm').addEventListener('input',()=>
 racesEl.addEventListener('click',()=>{if(autoName){const n=pick(PRE)+NOUN[chosen];$('nm').value=n.charAt(0).toUpperCase()+n.slice(1)}});
 {const n=pick(PRE)+NOUN[chosen];$('nm').value=n.charAt(0).toUpperCase()+n.slice(1)}
 addEventListener('pagehide',()=>{if(started)save()});document.addEventListener('visibilitychange',()=>{if(started&&document.hidden)save()});
-addEventListener('popstate',()=>{if(!started)return;history.pushState({stig:1},'');save();maja('Du är kvar i spelet!\nAllt är sparat.',{force:1,gap:0})});
+addEventListener('popstate',()=>{if(!started)return;history.pushState({stig:1},'');save();maja('Allt är sparat!',{force:1,gap:0})});
 addEventListener('pagehide',()=>{if(started)save()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&started)save()});
 const saved=loadSaved();if(saved){$('contB').hidden=false;$('goB').textContent='Nytt äventyr';$('goB').className='sec';$('contB').className='';$('contB').parentNode.insertBefore($('contB'),$('goB'))}
-function begin(){drawGoalFace();$('start').hidden=true;started=true;markExplored();if(S.step>0)zoneBanner();for(let y=START[1]-5;y<=START[1]+5;y++)for(let x=START[0]-6;x<=START[0]+6;x++)if(Math.hypot(x-START[0],(y-START[1])*1.3)<5.5)explored[I(x,y)]=1;hud();save();tutStart();history.pushState({stig:1},'');try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+function begin(){drawGoalFace();$('start').hidden=true;started=true;markExplored();zoneBanner();if(S.step>0)shimGoal();for(let y=START[1]-5;y<=START[1]+5;y++)for(let x=START[0]-6;x<=START[0]+6;x++)if(Math.hypot(x-START[0],(y-START[1])*1.3)<5.5)explored[I(x,y)]=1;hud();save();tutStart();history.pushState({stig:1},'');try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
 $('goB').addEventListener('click',()=>{if(saved&&!$('goB').dataset.ok){$('goB').dataset.ok=1;$('goB').textContent='Börja om? Tryck igen';return}S=fresh();for(const k in ZC)delete ZC[k];enterZone(1,[11,21]);S.race=chosen;S.name=($('nm').value.trim()||'Hjälten').slice(0,16);begin()});
 $('contB').addEventListener('click',()=>{applyState(saved);begin()});
 document.fonts&&document.fonts.ready.then(()=>{});
