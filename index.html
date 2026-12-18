@@ -55,6 +55,7 @@ button:disabled{opacity:.35;cursor:default}
 #exO{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 #exO button{font-size:32px;min-width:120px;min-height:72px;background:#fff;box-shadow:0 5px 0 #aaa}
 #exO button.ok{background:var(--ok);color:#fff;box-shadow:0 5px 0 #23944f}
+#exP{width:56px;height:56px;border-radius:50%;background:#e9dfc6;flex:none}.slot{min-width:110px;min-height:64px;margin-top:10px;border:4px dashed var(--acc);border-radius:16px;display:grid;place-items:center;font-size:32px;font-weight:800;color:var(--acc);padding:4px 12px}.slot.hot,.hole.hot{background:rgba(255,210,63,.25);transform:scale(1.08)}.slot.filled{border-style:solid;background:var(--ok);color:#fff;border-color:var(--ok)}.exgh{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);font:800 30px 'Baloo 2',sans-serif;background:#fff;color:#1a1530;border-radius:14px;padding:10px 18px;box-shadow:0 8px 18px rgba(0,0,0,.5)}#exO button{touch-action:none}#exO button.fb{font-size:24px;min-width:0}.bz{display:flex;flex-direction:column;gap:10px;width:100%}#bzPile{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:60px;background:rgba(255,255,255,.06);border-radius:16px;padding:8px;touch-action:none}#bzZone{position:relative;min-height:120px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;justify-content:center;border:3px dashed var(--acc);border-radius:18px;padding:10px 10px 10px 54px;background:rgba(255,210,63,.08);touch-action:none}#bzZone.hot{background:rgba(255,210,63,.25)}#bzZone .zem{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:36px}#bzN{position:absolute;right:10px;bottom:4px;font-size:36px;color:#ffd23f;text-shadow:0 2px 0 #000}.lg.fix{opacity:.75;cursor:default}#exO button.chk{min-width:140px;background:var(--acc);box-shadow:0 5px 0 #b38f10}
 #exO button.bad{background:var(--bad);box-shadow:0 5px 0 #b44}
 #exF{text-align:center;font-size:24px;font-weight:700;min-height:36px;color:var(--acc)}
 .dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:290px;align-items:center}
@@ -164,7 +165,7 @@ details ul{padding-left:20px;margin:6px 0}
 
 <div id="pad" aria-label="Styrkors"><button data-d="u" aria-label="Upp">▲</button><button data-d="l" aria-label="Vänster">◀</button><button data-d="r" aria-label="Höger">▶</button><button data-d="d" aria-label="Ner">▼</button></div><div id="padH" hidden>👆</div>
 <button id="backB" class="xb" hidden aria-label="Tillbaka">←</button>
-<div id="ver">v26 · 18 dec 12:16</div>
+<div id="ver">v27 · 18 dec 12:26</div>
 <div id="tutH" hidden>👆</div><div id="heroH" hidden>👆</div>
 <div id="dlg" hidden>
   <canvas id="pt" width="168" height="168"></canvas>
@@ -180,7 +181,7 @@ details ul{padding-left:20px;margin:6px 0}
   <div id="dgF"></div>
 </div></div>
 <div id="ex" hidden><div class="card">
-  <div class="exh"><b id="exT"></b><div id="pips"></div><button class="sec xb" id="exQuit" aria-label="Tillbaka">←</button></div>
+  <div class="exh"><canvas id="exP" width="112" height="112" hidden></canvas><b id="exT"></b><div id="pips"></div><button class="sec xb" id="exQuit" aria-label="Tillbaka">←</button></div>
   <div class="qrow"><div id="exQ"></div><button class="spk" id="exS" aria-label="Läs upp frågan"></button></div>
   <div id="exV"></div>
   <div id="exO"></div>
@@ -861,7 +862,7 @@ function pickItem(e){
 
 /* ---------- DIALOG ---------- */
 let dlgRes=null,dlgSay='';
-function portrait(who){const c=$('pt').getContext('2d');c.clearRect(0,0,168,168);const L=LOOK[who];$('pt').hidden=!!L.none;if(L.none)return;if(L.golem)golem(c,84,170,6.4,tm*3);else if(L.tree)treant(c,84,175,6,tm);else if(L.robot)robot(c,84,170,6.4,tm*3,1);else{c.save();c.beginPath();c.rect(0,0,168,168);c.clip();person(c,84,250,11,who==='hero'?heroLook():L.L,0);c.restore()}}
+function portrait(who,cv){cv=cv||$('pt');const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);const L=LOOK[who]||{none:1};cv.hidden=!!L.none;if(L.none)return;c.scale(cv.width/168,cv.height/168);if(L.golem)golem(c,84,170,6.4,tm*3);else if(L.tree)treant(c,84,175,6,tm);else if(L.robot)robot(c,84,170,6.4,tm*3,1);else{c.save();c.beginPath();c.rect(0,0,168,168);c.clip();person(c,84,250,11,who==='hero'?heroLook():L.L,0);c.restore()}c.setTransform(1,0,0,1,0,0)}
 LOOK.hero={n:'',L:null};
 const ABORT={abort:1};let skipAll=false,dlgRej=null,dlgOne=false,dlgNoAb=false,inInter=0;
 function say(who,text,opts=['Okej'],vis='',so={}){
@@ -911,13 +912,13 @@ const S3=[
  {s:'Omar har fem kulor. Han ger två till Sara. Sara blir glad.',q:'Vem får kulor?',a:'Sara',o:['Omar','Leo']}];
 const GEN={
  antal(l){
-  if(l<=2){const n=l===1?ri(1,5):ri(4,10);return{t:'Hur många äpplen?',v:dots(n),a:n,o:numOpts(n),h:'Peka på varje äpple och räkna högt.'}}
+  if(l<=2){const n=l===1?ri(1,5):ri(4,10);return{t:'Hur många äpplen?',v:dots(n),a:n,o:numOpts(n),h:'Peka på varje äpple och räkna högt.',build:{n}}}
   if(l===3){const a=ri(1,9);let b=ri(1,9);while(b===a)b=ri(1,9);const most=Math.random()<.7;const ans=(most?a>b:a<b)?'Röda':'Blå';return{t:most?'Var finns flest?':'Var finns färst?',v:`<div class="two">${dots(a)}${dots(b,'bl')}</div>`,a:ans,o:['Röda','Blå'],h:'Räkna de röda. Räkna de blå. Jämför!'}}
   if(l===4){const s=new Set();while(s.size<3)s.add(ri(0,10));const arr=[...s],big=Math.random()<.6,ans=big?Math.max(...arr):Math.min(...arr);return{t:big?'Vilket tal är störst?':'Vilket tal är minst?',v:'',a:ans,o:arr.map(String),h:big?'Det största talet kommer sist när man räknar.':'Det minsta talet kommer först när man räknar.'}}
   const a=ri(0,6),k=ri(1,3),q=[a,a+1,a+2,a+3,a+4];return{t:'Vilket tal fattas?',v:`<div class="nl">${q.map((n,i)=>i===k?'<span class="hole">?</span>':`<span>${n}</span>`).join('')}</div>`,a:q[k],o:numOpts(q[k]),h:`Räkna från ${q[0]}: ${q[0]}, ${q[1]}... Vilket tal kommer efter ${q[k-1]}?`}
  },
  plus(l){
-  if(l<=2){const a=l===1?ri(1,3):ri(1,6),b=l===1?ri(1,5-a):ri(1,10-a);return{t:`${a} + ${b} = ?`,say:`${a} plus ${b}. Hur mycket blir det?`,v:`<div class="two">${dots(a)}<em>+</em>${dots(b,'bl')}</div>`,a:a+b,o:numOpts(a+b),h:'Räkna alla prickarna tillsammans.'}}
+  if(l<=2){const a=l===1?ri(1,3):ri(1,6),b=l===1?ri(1,5-a):ri(1,10-a);return{t:`${a} + ${b} = ?`,say:`${a} plus ${b}. Hur mycket blir det?`,v:`<div class="two">${dots(a)}<em>+</em>${dots(b,'bl')}</div>`,a:a+b,o:numOpts(a+b),h:'Räkna alla prickarna tillsammans.',build:{n:a+b,pre:a,b}}}
   if(l===3){const a=ri(2,7),b=ri(1,10-a);if(Math.random()<.5){const[n,s]=pick(STORY);const t=`${n} har ${a} ${s}. ${n} får ${b} till. Hur många har ${n} nu?`;return{t,v:'',a:a+b,o:numOpts(a+b),h:`Börja på ${a} och räkna ${b} steg till.`}}return{t:`${a} + ${b} = ?`,say:`${a} plus ${b}. Hur mycket blir det?`,v:'',a:a+b,o:numOpts(a+b),h:'Börja på det största talet och räkna vidare.'}}
   if(l===4){const a=ri(1,9);return{t:`${a} + ? = 10`,say:`${a} plus vad blir tio?`,v:tf(a),a:10-a,o:numOpts(10-a),h:'Räkna de tomma rutorna. Det är tiokamraten!'}}
   const c=ri(4,10),a=ri(1,c-1);return{t:`${a} + ? = ${c}`,say:`${a} plus vad blir ${c}?`,v:'',a:c-a,o:numOpts(c-a),h:`Börja på ${a}. Räkna upp till ${c}. Hur många steg blev det?`}
@@ -988,35 +989,63 @@ Object.assign(GEN,{
 const MAXL={antal:8,plus:8,las:6},maxL=k=>MAXL[k]||3;
 function adapt(k,ok){const s=S.skill[k];if(ok){s.s++;s.m=0;if(s.s>=3&&s.l<Math.min(5,maxL(k))){s.l++;s.s=0;return'up'}}else{s.m++;s.s=0;if(s.m>=2&&s.l>1){s.l--;s.m=0;return'down'}}return''}
 let pickRes=null,exSay='';
-$('exO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!pickRes)return;const r=pickRes;pickRes=null;r(b)});
+$('exO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!pickRes)return;if(b.dataset.nod){delete b.dataset.nod;return}const r=pickRes;pickRes=null;r(b)});
+/* dra svaret till rutan, och bygg-uppgifter (Tallby) */
+const overEl=(el,x,y)=>{const q=el.getBoundingClientRect();return x>=q.left-14&&x<=q.right+14&&y>=q.top-14&&y<=q.bottom+14};
+const slotEl=()=>$('exV').querySelector('.slot,.hole');
+let exDrag=null,bzD=null;
+$('exO').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||!pickRes||!slotEl())return;exDrag={b,x:e.clientX,y:e.clientY,moved:false}});
+$('exV').addEventListener('pointerdown',e=>{const l=e.target.closest('.lg');if(!l||l.classList.contains('fix')||!pickRes||bzD)return;e.preventDefault();bzD={l,from:l.parentNode};l.classList.add('drag');document.body.appendChild(l);l.style.left=e.clientX+'px';l.style.top=e.clientY+'px'});
+document.addEventListener('pointermove',e=>{
+ if(bzD){bzD.l.style.left=e.clientX+'px';bzD.l.style.top=e.clientY+'px';const z=$('bzZone');z&&z.classList.toggle('hot',overEl(z,e.clientX,e.clientY));return}
+ const d=exDrag;if(!d)return;if(!d.moved&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){d.moved=true;d.gh=d.b.cloneNode(true);d.gh.className='exgh';document.body.appendChild(d.gh);d.b.style.opacity=.3}
+ if(d.moved){e.preventDefault();d.gh.style.left=e.clientX+'px';d.gh.style.top=e.clientY+'px';const s=slotEl();s&&s.classList.toggle('hot',overEl(s,e.clientX,e.clientY))}},{passive:false});
+const exUp=e=>{
+ if(bzD){const{l,from}=bzD;bzD=null;l.classList.remove('drag');l.style.left=l.style.top='';const z=$('bzZone'),pl=$('bzPile');if(!z){l.remove();return}z.classList.remove('hot');
+  const toZ=overEl(z,e.clientX,e.clientY)?true:overEl(pl,e.clientX,e.clientY)?false:from===z;(toZ?z:pl).appendChild(l);
+  if(toZ&&from!==z){sPick();if(S.auto)speak(String(z.querySelectorAll('.lg').length))}else if(!toZ&&from===z)snd([300,220],.05);
+  $('bzN').textContent=z.querySelectorAll('.lg').length||'';$('exF').textContent='';return}
+ const d=exDrag;if(!d)return;exDrag=null;if(!d.moved)return;d.gh.remove();d.b.style.opacity='';const s=slotEl();s&&s.classList.remove('hot');
+ d.b.dataset.nod=1;setTimeout(()=>delete d.b.dataset.nod,50);
+ if(s&&overEl(s,e.clientX,e.clientY)&&pickRes){const r=pickRes;pickRes=null;r(d.b)}};
+document.addEventListener('pointerup',exUp);document.addEventListener('pointercancel',exUp);
+function buildUI(q,item,zem){const b=q.build,pre=b.pre||0,tot=b.n-pre+3;
+ let z='';for(let i=0;i<pre;i++)z+=`<div class="lg fix">${item}</div>`;let p='';for(let i=0;i<tot;i++)p+=`<div class="lg">${item}</div>`;
+ $('exV').innerHTML=`<div class="bz"><div id="bzPile">${p}</div><div id="bzZone"><span class="zem">${zem}</span>${z}<b id="bzN">${pre||''}</b></div></div>`;
+ $('exO').innerHTML='<button data-v="chk" class="chk">✔</button>'}
+async function exAsk(t,opts,vis=''){$('exQ').textContent=t;$('exV').innerHTML=vis;$('exF').textContent='';exSay=t;$('exO').innerHTML=opts.map((v,i)=>`<button data-v="${i}" class="fb">${esc(v)}</button>`).join('');if(S.auto)speak(t);const b=await waitPick();hush();return b?+b.dataset.v:-1}
 $('exQuit').addEventListener('click',()=>{if(pickRes){const r=pickRes;pickRes=null;r(null)}});
 $('exS').addEventListener('click',()=>speak(exSay));
 $('exV').addEventListener('click',e=>{const b=e.target.closest('[data-en]');if(b)speak(b.dataset.en,'en-GB')});
 const bonusT=lv=>{const k=Math.max(0,lv-5);if(!k)return'';addCry(k);return ` +${k} ${k>1?'kristaller':'kristall'}, svår nivå!`};
 const PRAISE=['Rätt!','Snyggt!','Bra räknat!','Ja, precis!','Grymt!','Du är på gång!'];
 async function session(o){
- closeDlg();$('ex').hidden=false;$('exT').textContent=o.title;
+ closeDlg();$('ex').hidden=false;$('exT').textContent=o.title;portrait(o.who,$('exP'));const T1=ZID===1;
  const n=o.trial?o.levels.length:o.need;const marks=[];let right=0,asked=0;
  let qn=0,tSum=0,tN=0;const pips=()=>{$('pips').innerHTML=Array.from({length:n},(_,i)=>`<i class="${marks[i]||''}"></i>`).join('')};
  while(o.trial?asked<n:right<n){
   const key=o.mix?o.mix[qn++%o.mix.length]:o.skill,sk=S.skill[key];const lv=o.trial?o.levels[asked]:(sk.l>1&&Math.random()<.25?sk.l-1:sk.l);
   const q=GEN[key](lv);exSay=q.say||q.t;
   $('exQ').textContent=q.t;$('exV').innerHTML=q.v||'';$('exF').textContent='';
-  $('exO').innerHTML=q.o.map(v=>`<button data-v="${esc(v)}">${esc(v)}</button>`).join('');pips();
+  $('exO').innerHTML=q.o.map(v=>`<button data-v="${esc(v)}">${esc(v)}</button>`).join('');
+  if(T1&&q.build){buildUI(q,o.item||'🍎',o.zem||'🧺');if(q.build.pre){q.t=`${q.build.pre} + ${q.build.b}`;exSay=`${q.build.pre} plus ${q.build.b}. Lägg dit ${q.build.b} till.`}else{q.t=`Dra ${q.build.n} ${o.item||'🍎'}!`;exSay=`Dra ${q.build.n}.`}$('exQ').textContent=q.t}
+  else if(T1&&!slotEl())$('exV').insertAdjacentHTML('beforeend','<div class="slot">?</div>');
+  pips();
   if(S.auto)speak(exSay);
   let first=true;const t0=performance.now();
   for(;;){
    const b=await waitPick();if(!b){$('ex').hidden=true;hush();save();return{quit:true,right}}
-   hush();const ok=b.dataset.v===String(q.a);if(first){tSum+=(performance.now()-t0)/1000;tN++}
+   hush();const bc=b.dataset.v==='chk'?$('bzZone').querySelectorAll('.lg').length:null;const ok=bc!==null?bc===q.build.n:b.dataset.v===String(q.a);if(ok&&T1&&bc===null){const sl=slotEl();if(sl){sl.textContent=q.a;sl.classList.add('filled')}}if(first){tSum+=(performance.now()-t0)/1000;tN++}
    if(o.trial){asked++;b.classList.add(ok?'ok':'bad');if(ok){confetti(b);right++;marks.push('ok');sOk();xp(6);$('exF').textContent=pick(PRAISE)+bonusT(lv)}else{marks.push('bad');sBad();for(const x of $('exO').children)if(x.dataset.v===String(q.a))x.classList.add('ok');$('exF').textContent=`Rätt svar var ${q.a}.`}pips();await wait(ok?900:1900);break}
    const ch=first?adapt(key,ok):'';
    if(ok){b.classList.add('ok');confetti(b);right++;marks.push(first?'ok':'meh');sOk();xp(first?5:2);pips();
     $('exF').textContent=pick(PRAISE)+(first?bonusT(lv):'')+(ch==='up'?' Du blev bättre! Nu kommer lite svårare frågor.':'');await wait(ch==='up'?1900:950);break}
-   first=false;sBad();b.classList.add('bad');b.disabled=true;$('exF').textContent='Nästan! '+q.h+(ch==='down'?' Vi tar lite lättare frågor en stund.':'');
+   first=false;sBad();if(bc!==null){$('exF').textContent=bc<q.build.n?'Fler! 👆':'För många! 👇';continue}b.classList.add('bad');b.disabled=true;$('exF').textContent='Nästan! '+q.h+(ch==='down'?' Vi tar lite lättare frågor en stund.':'');
   }
  }
- await wait(200);$('ex').hidden=true;if(!o.trial)trait('smart');save();
+ await wait(200);
  if(!o.mix&&!o.noReflect){const acc=o.trial?right/asked:marks.filter(m=>m==='ok').length/Math.max(1,marks.length);await reflect(o.skill,acc,tSum/Math.max(1,tN))}
+ $('ex').hidden=true;if(!o.trial)trait('smart');save();
  return{right,asked};
 }
 /* ---------- DRA-UPPGIFT (experiment) ---------- */
@@ -1049,14 +1078,13 @@ function dragTask(o){
 const SKN={antal:'Tal',plus:'Plus',las:'Läsa',liv:'Levande',mat:'Mat',tid:'Årstider',material:'Material',maskin:'Maskiner',karta:'Karta',dela:'Dela',eng:'Engelska'};
 const stars=(n,m)=>`<div class="stars">${Array.from({length:m},(_,i)=>`<i class="${i<n?'on':''}">★</i>`).join('')}</div>`;
 async function reflect(k,acc,avg=0){
- const s=S.skill[k],m=maxL(k),vis=()=>`<div style="text-align:center"><b>${SKN[k]}: nivå ${s.l} av ${m}</b>${stars(s.l,m)}</div>`;
- const i=await say('narr','Hur kändes det?',['😎 Jättelätt','🙂 Lagom','😅 Knepigt'],vis(),{noAbort:1});
+ const s=S.skill[k],m=maxL(k),vis=()=>stars(s.l,m);
+ const i=await exAsk('Hur kändes det?',['😎 Jättelätt','🙂 Lagom','😅 Knepigt'],vis());
  if(i===0){
-  if(acc<1){await say('narr','Bra jobbat! Vi kör en gång till sen.',['Okej'],vis());return}
-  if(avg>(k==='las'?16:9)){await say('narr','Alla rätt! Snyggt!',['Okej'],vis());return}
-  if(s.l>=m){await say('narr','Wow! Du är på högsta nivån!',['Yes!'],vis());return}
-  if(await say('narr',s.l>=5?'Vill du prova svårare?\nDå får du extra kristaller!':'Vill du prova svårare?',['Ja!','Nej'],vis(),{noAbort:1})===0){s.l++;s.s=0;s.m=0;sFan();await say('narr',`Nu är du på nivå ${s.l}. Spännande!`,['Kör!'],vis())}
- }else if(i===2){if(s.l>1){s.l--;s.s=0;s.m=0}await say('narr','Bra att du säger det! Nästa gång blir det lättare.',['Tack!'],vis())}
+  if(acc<1||avg>(k==='las'?16:9)){await exAsk('Snyggt!',['Okej!'],vis());return}
+  if(s.l>=m){await exAsk('Wow! Högsta nivån!',['Yes!'],vis());return}
+  if(await exAsk(s.l>=5?'Vill du prova svårare?\nDå får du extra kristaller!':'Vill du prova svårare?',['Ja!','Nej'],vis())===0){s.l++;s.s=0;s.m=0;sFan();await exAsk('Spännande!',['Kör!'],vis())}
+ }else if(i===2){if(s.l>1){s.l--;s.s=0;s.m=0}await exAsk('Bra att du säger det!',['Okej!'],vis())}
  save();
 }
 const waitPick=()=>new Promise(r=>pickRes=r);
@@ -1144,7 +1172,7 @@ const diaV=i=>`<div style="text-align:center"><i class="dia big" style="--c:${DI
 const diaRow=()=>DIA.map((d,i)=>`<i class="dia ${i<S.dia?'':'off'}" style="--c:${d[1]}"></i>`).join(' ');
 const FIG={
  moa:{z:2,i:0,sk:'liv',title:'Levande eller inte?',tr:'smart',
-  hi:'Mina ögon ser dåligt. Vad lever och vad lever inte? Hjälper du mig?',em:'🐜',done:'Tack! Här är 2 kristaller!',again:'Hej igen! Vill du sortera mer med mig?'},
+  hi:'Jag har sovit hela vintern. Jag minns inte vad som lever. Hjälper du mig?',em:'🐜',done:'Tack! Här är 2 kristaller!',again:'Hej igen! Vill du sortera mer med mig?'},
  frans:{z:2,i:1,sk:'mat',title:'Vem äter vad?',tr:'smart',
   hi:'Kvack! Jag har glömt vad djuren äter. Hjälper du mig?',em:'🐸',done:'Kvack! Alla är mätta. Här är 2 kristaller!',again:'Kvack! Ska vi mata djuren igen?'},
  svea:{z:2,i:2,sk:'tid',title:'Årstiderna',tr:'smart',
@@ -1180,7 +1208,7 @@ const FINAL={
 async function figScript(e){
  const f=FIG[e.id],p=S.zp[f.z],id=e.id;
  if(id==='bult'&&p.f<3){await say('bult','Bzzt! Mina kugghjul är borta. Hittar du dem?',['Okej!'],irow('⚙️',p.f,3));return}
- const run=async()=>f.robot?await robotSession(3):await session({title:f.title,skill:f.sk,need:3});
+ const run=async()=>f.robot?await robotSession(3):await session({title:f.title,skill:f.sk,need:3,who:id});
  if(!p.m[f.i]){
   if(await say(id,f.hi,[id==='bult'?'Ja!':'Ja!','Nej'],`<div class="bigem">${f.em}</div>`)!==0)return;
   const r=await run();if(r.quit)return;
@@ -1220,9 +1248,9 @@ async function bod(e){
  const smed=e.id==='smedja',who=smed?'tor':'siv',key=smed?'lantern':'boots',skill=smed?'antal':'plus';
  const thing=smed?'lyktan':'stövlarna',title=smed?'Bygg lyktan':'Sy stövlarna';
  const L=S[key];
- const train=async()=>{const r=await session({title,skill,need:5});if(!r.quit)await say(who,'Tack för hjälpen!',['Tack!'])};
+ const SO={who,item:smed?'🔩':'🔘',zem:smed?'🏮':'👢'};const train=async()=>{const r=await session({title,skill,need:5,...SO});if(!r.quit)await say(who,'Tack för hjälpen!',['Tack!'])};
  if(!smed&&!S.gate){await say(who,'Plusboden är stängd. Gå genom porten först.',['Okej']);return}
- const hi=smed?'Aj, mitt ben!':'Mjau! Mina ögon är trötta.';
+ const hi=smed?'Aj, mitt ben!':'Mjau! Mina tassar darrar.';
  if(smed&&S.wood>0&&(S.trav||0)<10){if(once('maxTrav')){await say('tor','Ved! Lägg den på vedtraven. Med 10 ved blir det en stor brasa.',['Okej!']);pointTo('trav')}}
  if(smed&&S.wood>0&&(S.trav||0)>=10){const w=S.wood;const o=numOpts(w,0,12);await ask('tor',`Ved! Jag ger 1 kristall per ved. Du har ${w}. Hur många kristaller får du?`,o,o.indexOf(String(w)));S.wood=0;addCry(w);xp(2*w);sFan();burst(rx+.5,ry,20,['#7fe6ff','#fff']);await say('tor',`Tack! Här är ${w} kristaller.`,['Tack!'])}
  if(smed&&S.step===1&&L===1){
@@ -1235,7 +1263,7 @@ async function bod(e){
  const cost=L===1?0:5;
  if(S.cry<cost){if(await say(who,`${hi} Nästa nivå kostar ${cost} kristaller. Du har ${S.cry}. Vill du hjälpa mig ändå?`,['Ja!','Nej'])===0)await train();return}
  if(await say(who,`${hi} ${smed?'Hjälper du mig att bygga en starkare lykta?':'Hjälper du mig att sy snabbare stövlar?'}${cost?` Det kostar ${cost} kristaller.`:''}`,['Ja!','Nej'])!==0)return;
- const r=await session({title,skill,need:5});if(r.quit)return;
+ const r=await session({title,skill,need:5,...SO});if(r.quit)return;
  S.cry-=cost;S[key]++;sFan();xp(15);save();hud();
  const nxt=smed&&S.step===1?' Gå nu till ekorren Olle i skogen.':!smed&&S.step===7?' Gå nu till Brovakten vid floden.':'';
  await say(who,(smed?'Klart! Lyktan lyser längre nu.':'Klart! Nu springer du snabbare.')+nxt,['Wow!']);
@@ -1245,7 +1273,7 @@ async function bod(e){
 const SCRIPTS={
  async mo(){
   if(S.step===0){
-   await say('mo',`Hej ${S.name}! Mina gamla ögon hittar inte mina fyra diamanter. Hjälper du mig?`,['Ja!'],`<div class="dias">${DIA.map(d=>`<i style="--c:${d[1]}"></i>`).join('')}</div>`);
+   await say('mo',`Hej ${S.name}! Stormen blåste bort mina fyra diamanter. Hjälper du mig?`,['Ja!'],`<div class="dias">${DIA.map(d=>`<i style="--c:${d[1]}"></i>`).join('')}</div>`);
    setStep(1);pointTo('smedja');return}
   if(S.final===1){
    await say('mo',`${S.name}! Du hittade alla fyra! Lägg dem i mina vingar.`,['Här!'],`<div class="dias">${diaRow()}</div>`);
@@ -1260,7 +1288,7 @@ const SCRIPTS={
  async mohus(){maja('Mitt hus! 🍞',{force:1})},
  async lisa(){
   if(await say('lisa','Mjau! Jag hittade en lapp. Jag förstår den inte. Hjälper du mig?',['Ja!','Nej'],'<div class="bigem">📜</div>')!==0)return;
-  const r=await session({title:'Hjälp Lisa',skill:'las',need:3});if(r.quit)return;
+  const r=await session({title:'Hjälp Lisa',skill:'las',need:3,who:'lisa'});if(r.quit)return;
   addCry(2);sFan();await say('lisa','Tack! Nu förstår jag!',['Tack!']);
  },
  async ruth(){
@@ -1280,7 +1308,7 @@ const SCRIPTS={
   if(S.gate){await say('sten','Porten är öppen!',['Tack!']);return}
   if(S.step<5){await say('sten','Hjälp ekorren Olle först.',['Okej']);return}
   if(await say('sten','Jag har glömt hur porten öppnas. Hjälper du mig att minnas?',['Ja!','Nej'],'<div class="bigem">🔒🚪</div>')!==0)return;
-  const r=await session({title:'Stenvaktens gåtor',skill:'antal',trial:true,levels:[1,2,3,4,5]});if(r.quit)return;
+  const r=await session({title:'Stenvaktens gåtor',skill:'antal',trial:true,levels:[1,2,3,4,5],who:'sten',item:'🪨',zem:'🧱'});if(r.quit)return;
   if(r.right>=4){S.gate=1;xp(40);sFan();setStep(6);await say('sten',`${r.right} rätt av 5! Porten är öppen. Gå till kaninen Alice på ängen.`,['Hurra!']);pointTo('pelle')}
   else{sBad();await say('sten',`${r.right} av 5. Du behöver 4. Försök igen!`,['Okej'])}
  },
@@ -1295,7 +1323,7 @@ const SCRIPTS={
   if(S.bridge){await say('bro','Bron är öppen!',['Tack!']);return}
   if(S.step<8){await say('bro','Gå till Plusboden först.',['Okej']);return}
   if(await say('bro','Jag har glömt hur bron öppnas. Hjälper du mig?',['Ja!','Nej'],'<div class="bigem">🌉 ➜ 🧰</div>')!==0)return;
-  const r=await session({title:'Brovaktens gåtor',skill:'plus',trial:true,levels:[1,2,3,4,5]});if(r.quit)return;
+  const r=await session({title:'Brovaktens gåtor',skill:'plus',trial:true,levels:[1,2,3,4,5],who:'bro',item:'🐟',zem:'🧺'});if(r.quit)return;
   if(r.right>=4){S.bridge=1;xp(40);sFan();setStep(9);await say('bro',`${r.right} rätt av 5! Bron är öppen. Gå och öppna kistan!`,['Hurra!'])}
   else{sBad();await say('bro',`${r.right} av 5. Du behöver 4. Försök igen!`,['Okej'])}
  },
