@@ -164,7 +164,7 @@ details ul{padding-left:20px;margin:6px 0}
 
 <div id="pad" aria-label="Styrkors"><button data-d="u" aria-label="Upp">▲</button><button data-d="l" aria-label="Vänster">◀</button><button data-d="r" aria-label="Höger">▶</button><button data-d="d" aria-label="Ner">▼</button></div><div id="padH" hidden>👆</div>
 <button id="backB" class="xb" hidden aria-label="Tillbaka">←</button>
-<div id="ver">v24 · 18 dec 08:54</div>
+<div id="ver">v25 · 18 dec 12:12</div>
 <div id="tutH" hidden>👆</div><div id="heroH" hidden>👆</div>
 <div id="dlg" hidden>
   <canvas id="pt" width="168" height="168"></canvas>
@@ -1260,9 +1260,9 @@ const SCRIPTS={
  async mohus(){maja('Mitt hus! 🍞',{force:1})},
  async well(){maja(pick(['En gammal brunn. Här finns inget.','Plums! Bara en brunn.']),{force:1})},
  async lisa(){
-  if(await say('lisa','Mjau! Jag älskar sagor. Läser du en med mig?',['Ja!','Nej'],'<div class="bigem">📖</div>')!==0)return;
-  const r=await session({title:'Läs med Lisa',skill:'las',need:3});if(r.quit)return;
-  addCry(2);sFan();await say('lisa','Bra läst! Här är 2 kristaller.',['Tack!']);
+  if(await say('lisa','Mjau! Jag hittade en lapp. Jag förstår den inte. Hjälper du mig?',['Ja!','Nej'],'<div class="bigem">📜</div>')!==0)return;
+  const r=await session({title:'Hjälp Lisa',skill:'las',need:3});if(r.quit)return;
+  addCry(2);sFan();await say('lisa','Tack! Nu förstår jag!',['Tack!']);
  },
  async ruth(){
   if(S.step<2){await say('ruth','Hej! Prata med Mormor Maja först.',['Okej']);return}
