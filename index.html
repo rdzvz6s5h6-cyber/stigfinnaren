@@ -30,9 +30,9 @@ button:disabled{opacity:.35;cursor:default}
 #goal{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 6px 2px;min-height:0;background:var(--ui);border:3px solid var(--acc);border-radius:16px;color:var(--acc);box-shadow:0 3px 0 #b38f10;z-index:4}#goal canvas{width:48px;height:48px;border-radius:50%;background:#e9dfc6}#goal b{font-size:15px;line-height:1.2}
 .sh{display:none}
 #cv{transition:filter .4s}body.talk #cv{filter:brightness(.75)}body.calm #cv{filter:brightness(.35) saturate(.5) blur(2px)}body.calm #mm{opacity:.3}body.inv #goal,body.inv #maja,body.cover #goal,body.cover #maja{display:none!important}body.pre #heroB{visibility:hidden}
-#maja canvas{display:none!important}#maja{position:fixed;left:calc(84px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px;max-width:min(440px,calc(100% - 24px));transform:translateY(20px);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:5}#maja.on{opacity:1;transform:none}#maja.on.btns{pointer-events:auto}#maja canvas{width:72px;height:72px;flex:none;background:var(--ui);border:2px solid var(--line);border-radius:50%}#mjT{white-space:pre-line;text-wrap:pretty}#maja .mb{background:#fff;color:#1a1530;border-radius:16px 16px 16px 4px;padding:8px 14px;font-weight:700;font-size:18px;line-height:1.3}#maja .mb b{display:block;font-size:13px;color:#7d4aa0}#maja .mbr{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}#maja .mbr button{min-height:40px;font-size:16px;padding:4px 12px}
+#maja canvas{display:none!important}#maja{position:fixed;left:calc(84px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px;max-width:min(440px,calc(100% - 24px));transform:translateY(20px);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:5}#maja.on{opacity:1;transform:none}#maja.on{pointer-events:auto;cursor:pointer}#maja canvas{width:72px;height:72px;flex:none;background:var(--ui);border:2px solid var(--line);border-radius:50%}#heroH{position:fixed;z-index:6;font-size:40px;line-height:1;pointer-events:none;right:calc(18px + env(safe-area-inset-right));top:calc(78px + env(safe-area-inset-top));filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));animation:hh 1s ease-in-out infinite}@keyframes hh{50%{transform:translateY(-10px)}}#heroB.hint{animation:hbp 1.2s ease-in-out infinite}@keyframes hbp{50%{box-shadow:0 0 0 7px rgba(255,210,63,.8),0 0 26px #ffd23f;transform:scale(1.08)}}body.cover #heroH,body.pre #heroH{display:none}#ver{position:fixed;right:calc(6px + env(safe-area-inset-right));bottom:calc(4px + env(safe-area-inset-bottom));font-size:11px;color:rgba(255,255,255,.45);pointer-events:none;z-index:40;font-family:system-ui,sans-serif}#tutH{position:fixed;left:0;top:0;z-index:4;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}.opts button.back{background:#3a3560;color:#fff;box-shadow:0 4px 0 #221f55;min-width:52px;font-weight:800}#dV .bigem{font-size:34px;text-align:center;letter-spacing:4px;margin:4px 0}#mjT{white-space:pre-line;text-wrap:pretty}.ic{display:inline-block;font-size:1.15em;line-height:1;vertical-align:-.12em}.ic .gem{height:1em;width:.55em;vertical-align:-.1em}.ic .dia.mini{width:.95em;height:.95em;vertical-align:-.1em}#maja .mb{background:#fff;color:#1a1530;border-radius:16px 16px 16px 4px;padding:8px 14px;font-weight:700;font-size:18px;line-height:1.3}#maja .mb b{display:block;font-size:13px;color:#7d4aa0}#maja .mbr{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}#maja .mbr button{min-height:40px;font-size:16px;padding:4px 12px}
 #toast,#exQ{text-wrap:balance}
-.flyi{position:fixed;z-index:20;font-size:44px;transform:translate(-50%,-50%) scale(1.3);transition:left .9s cubic-bezier(.5,0,.6,1),top .9s cubic-bezier(.4,-.5,.6,1),transform .9s,opacity .9s;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.flyi{position:fixed;z-index:20;font-size:40px;line-height:1;pointer-events:none;filter:drop-shadow(0 0 8px #ffd23f) drop-shadow(0 3px 4px rgba(0,0,0,.5))}.spark{position:fixed;z-index:19;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#ffd23f;box-shadow:0 0 10px #fff;pointer-events:none;animation:spk .6s ease-out forwards}@keyframes spk{to{transform:scale(.1);opacity:0}}#heroB.got{animation:got .8s ease-out}@keyframes got{0%{transform:scale(1)}30%{transform:scale(1.35);box-shadow:0 0 0 6px #ffd23f,0 0 24px #ffd23f}100%{transform:scale(1)}}
 #toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--acc);color:#1a1530;font-weight:800;padding:8px 20px;border-radius:14px;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center;max-width:90%;width:max-content;box-sizing:border-box}
 #toast.on{opacity:1}
 #dlg{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(780px,calc(100% - 20px));background:#fdf7e8;color:#1d1a33;border-radius:22px;padding:14px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;border:4px solid #1d1a33;align-items:start}
@@ -42,7 +42,7 @@ button:disabled{opacity:.35;cursor:default}
 .stars{display:flex;gap:4px;justify-content:center;font-size:26px;color:#c8c0a8}.stars i{font-style:normal}.stars i.on{color:#f0b000}
 .opts{display:flex;flex-wrap:wrap;gap:10px}
 .opts button{font-size:22px;min-width:96px}
-#ex,#rb{position:fixed;inset:0;background:rgba(7,6,15,.78);display:grid;place-items:center;padding:12px}
+#dg{position:fixed;inset:0;background:rgba(7,6,15,.78);display:grid;place-items:center;padding:10px;touch-action:none;z-index:7}#dg .card{width:min(720px,100%);background:var(--ui);border:3px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:12px}.dgq{display:flex;align-items:center;gap:12px}#dgP{width:64px;height:64px;border-radius:50%;background:#e9dfc6;flex:none}#dgQ{font-size:24px;font-weight:800;line-height:1.25;white-space:pre-line}#dgQ big{font-size:42px;color:var(--acc);vertical-align:-4px}.dgrow{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}.dgar{font-size:30px;align-self:center;opacity:.6}#dgPile,#dgZone{min-height:190px;border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;justify-content:center;position:relative}#dgPile{background:rgba(255,255,255,.06)}#dgZone{background:radial-gradient(circle at 50% 85%,rgba(255,140,40,.45),rgba(255,140,40,.08) 60%);border:3px dashed #ff9a3c}#dgZone.hot{background:radial-gradient(circle at 50% 85%,rgba(255,170,60,.7),rgba(255,140,40,.2) 60%)}#dgN{position:absolute;right:10px;bottom:6px;font-size:40px;color:#ffd23f;text-shadow:0 2px 0 #000}.lg{font-size:44px;line-height:1;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}.lg.drag{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,-50%) scale(1.25)}.pop{position:fixed;z-index:31;font-size:48px;font-weight:800;color:#ffd23f;text-shadow:0 3px 0 #000;pointer-events:none;animation:pp .9s ease-out forwards}@keyframes pp{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(-50%,-160%) scale(1.3);opacity:0}}.dgb{display:flex;justify-content:center}#dgOk{min-width:160px;min-height:56px;font-size:24px}#dgF{text-align:center;font-size:22px;font-weight:700;min-height:30px;color:var(--acc);white-space:pre-line}#ex,#rb{position:fixed;inset:0;background:rgba(7,6,15,.78);display:grid;place-items:center;padding:12px}
 #ex .card,#rb .card{width:min(720px,100%);max-height:100%;overflow:auto;background:var(--ui);border:3px solid var(--line);border-radius:24px;padding:18px;display:grid;gap:14px}
 .exh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .exh b{font-size:24px;color:var(--acc);flex:1}
@@ -124,10 +124,10 @@ details ul{padding-left:20px;margin:6px 0}
  .mh{display:none}.sh{display:inline}#top>.chip:first-child .bar{display:none}.chip{padding:2px 6px}
  #heroB canvas{width:40px;height:40px}
  #toast{top:calc(80px + env(safe-area-inset-top));font-size:16px;padding:6px 14px}
- #maja{left:80px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100% - 88px)!important;max-width:calc(100% - 16px)}#maja canvas{width:52px;height:52px}#maja .mb{font-size:15px;padding:6px 10px}#maja .mbr button{min-height:36px;font-size:14px}
+ #maja{left:80px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100% - 88px)!important;max-width:calc(100% - 16px)}#maja canvas{width:52px;height:52px}#maja .mb{font-size:17px;padding:7px 12px}#maja .mbr button{min-height:36px;font-size:14px}
  #dlg{bottom:calc(8px + env(safe-area-inset-bottom));padding:10px;gap:10px;border-width:3px;border-radius:18px;width:calc(100% - 16px);box-sizing:border-box}
- #pt{width:56px;height:56px}#dW{font-size:15px}#dT{font-size:19px;margin-bottom:8px}.opts{gap:8px}.opts button{font-size:18px;min-width:64px;min-height:44px;padding:6px 12px}
- #ex,#rb{padding:8px}#ex .card,#rb .card{padding:12px;gap:10px;border-radius:18px}#exQ{font-size:22px}#exO{gap:8px}#exO button{min-width:72px;min-height:60px;font-size:24px}
+ #pt{width:56px;height:56px}#dW{font-size:15px}#dT{font-size:21px;margin-bottom:8px}.opts{gap:8px}.opts button{font-size:19px;min-width:64px;min-height:46px;padding:6px 12px}.opts button.back{min-width:46px}
+ #dgPile,#dgZone{min-height:150px}.lg{font-size:38px}#dgQ{font-size:20px}#dgQ big{font-size:34px}#ex,#rb{padding:8px}#ex .card,#rb .card{padding:12px;gap:10px;border-radius:18px}#exQ{font-size:24px}#exO{gap:8px}#exO button{min-width:72px;min-height:60px;font-size:24px}
  #inv,#start,#pm,#info{padding:8px}.panel{padding:14px;gap:10px;border-radius:18px}.panel h1{font-size:30px;margin:0}.intro{font-size:17px}
  .races{gap:6px}.race{padding:4px;font-size:16px;border-radius:14px}.race canvas{width:64px;height:74px}.race span{font-size:12px;line-height:1.2}
  .nmrow input{min-width:0;font-size:17px}.nmrow button{padding:6px 10px;font-size:15px}
@@ -161,12 +161,21 @@ details ul{padding-left:20px;margin:6px 0}
 <button id="goal" aria-label="Visa målet"><canvas id="gC" width="96" height="96"></canvas><b>Mål</b></button>
 <div id="toast"></div>
 
+<div id="ver">v20 · 18 dec 07:38</div>
+<div id="tutH" hidden>👆</div><div id="heroH" hidden>👆</div>
 <div id="dlg" hidden>
   <canvas id="pt" width="168" height="168"></canvas>
   <div><div id="dW"></div><p id="dT"></p><div id="dV"></div><div class="opts" id="dO"></div></div>
   <button class="spk" id="dS" aria-label="Läs upp"></button>
 </div>
 
+<div id="dg" hidden><div class="card">
+  <div class="exh"><b id="dgT"></b><div></div><button class="sec" id="dgQuit">Gå ut</button></div>
+  <div class="dgq"><canvas id="dgP" width="120" height="120"></canvas><div id="dgQ"></div></div>
+  <div class="dgrow"><div id="dgPile"></div><div class="dgar">➜</div><div id="dgZone"><b id="dgN"></b></div></div>
+  <div class="dgb"><button id="dgOk">Klart!</button></div>
+  <div id="dgF"></div>
+</div></div>
 <div id="ex" hidden><div class="card">
   <div class="exh"><b id="exT"></b><div id="pips"></div><button class="sec" id="exQuit">Gå ut</button></div>
   <div class="qrow"><div id="exQ"></div><button class="spk" id="exS" aria-label="Läs upp frågan"></button></div>
@@ -525,19 +534,20 @@ function drawBlock(t,x,y,sx,sy){
  else if(t===GT&&!S.gate){cube(ctx,sx+T*.05,sy+T,T*.9,T*.5,T*.9,'#9a6a3a','#7a4f28');ctx.fillStyle='#3a3a44';ctx.fillRect(sx+T*.05,sy+T*.45,T*.9,T*.07);ctx.fillRect(sx+T*.05,sy+T*.75,T*.9,T*.07);ctx.fillStyle='#ffd23f';ctx.fillRect(sx+T*.44,sy+T*.55,T*.12,T*.14)}
 }
 function drawHouse(h){
- const sx=ox+h.x0*T,sy=oy+h.y0*T,w=(h.x1-h.x0+1)*T,d=(h.y1-h.y0+1)*T,hw=T*1.25,fy=sy+d;
+ const sx=ox+h.x0*T,sy=oy+h.y0*T,w=(h.x1-h.x0+1)*T,d=(h.y1-h.y0+1)*T,hw=T*.95,fy=sy+d,rt=sy-T*.2,behind=px>=h.x0-1&&px<=h.x1+1&&py>=h.y0-2&&py<h.y0;
  ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(sx+6,fy-4,w,8);
  ctx.fillStyle=h.wall;ctx.fillRect(sx,fy-hw,w,hw);
  ctx.fillStyle='rgba(0,0,0,.18)';for(let i=1;i<5;i++)ctx.fillRect(sx,fy-hw+i*hw/5,w,2);
  const dx=ox+h.dx*T;ctx.fillStyle='#3a2416';ctx.fillRect(dx+T*.18,fy-T*.95,T*.64,T*.95);ctx.fillStyle='#ffd23f';ctx.fillRect(dx+T*.66,fy-T*.5,T*.08,T*.08);
- const win=(x)=>{ctx.fillStyle='#ffde7a';ctx.fillRect(x,fy-hw*.75,T*.5,T*.42);ctx.fillStyle=h.wall;ctx.fillRect(x+T*.23,fy-hw*.75,T*.04,T*.42)};
- win(sx+T*.25);win(sx+w-T*.75);
- ctx.fillStyle=h.roof;ctx.fillRect(sx-T*.18,sy-hw-T*.35,w+T*.36,d+T*.35);
+ const win=(x,i)=>{const wy=fy-hw*.8;ctx.fillStyle=h.forge?`hsl(${30+Math.sin(tm*7+i)*8},100%,${62+Math.sin(tm*11+i*3)*10}%)`:'#ffde7a';ctx.fillRect(x,wy,T*.5,T*.4);const g=Math.sin(tm*(h.forge?4:1.3)+i*2.1+h.x0);if(g>.75){const k=(g-.75)*4;ctx.fillStyle=`rgba(255,255,255,${k})`;const gx=x+T*(.12+.26*((i+Math.floor(tm*(h.forge?3:1)))%2)),gy=wy+T*.12;ctx.fillRect(gx-T*.02,gy-T*.08,T*.04,T*.16);ctx.fillRect(gx-T*.08,gy-T*.02,T*.16,T*.04)}ctx.fillStyle=h.wall;ctx.fillRect(x+T*.23,wy,T*.04,T*.4)};
+ win(sx+T*.25,0);win(sx+w-T*.75,1);ctx.save();if(behind)ctx.globalAlpha=.4;
+ ctx.fillStyle=h.roof;ctx.fillRect(sx-T*.18,rt,w+T*.36,fy-hw-rt);
  ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(sx-T*.18,fy-hw-T*.22,w+T*.36,T*.22);
- ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(sx-T*.18,sy-hw-T*.35+d*.45,w+T*.36,T*.12);
- if(h.mill){const cx=dx+T/2,cy=sy-hw+T*.2,ang=S.zp[4].f>=3?tm*1.6:0;ctx.save();ctx.translate(cx,cy);ctx.rotate(ang);ctx.fillStyle='#e8e0d0';for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);ctx.fillRect(-T*.12,0,T*.24,T*1.5);ctx.fillStyle='#7a4f28';ctx.fillRect(-T*.02,0,T*.04,T*1.5);ctx.fillStyle='#e8e0d0'}ctx.restore();ctx.fillStyle='#5a3a1c';ctx.fillRect(cx-T*.1,cy-T*.1,T*.2,T*.2)}
- if(h.stall){ctx.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<w/(T*.5);i+=2)ctx.fillRect(sx-T*.18+i*T*.5,sy-hw-T*.35,T*.5,d+T*.35)}
- if(h.forge){const cx=sx+w-T*.8;cube(ctx,cx,sy-hw+T*.2,T*.45,T*.3,T*.7,'#6b6f78','#4a4e56');for(let i=0;i<3;i++){const k=(tm*.5+i/3)%1;ctx.fillStyle=`rgba(200,200,210,${.5*(1-k)})`;ctx.fillRect(cx+T*.1+Math.sin(k*6+i)*T*.15,sy-hw-T*.7-k*T*1.2,T*.24,T*.24)}}
+ {const rh=fy-hw-rt;ctx.fillStyle='rgba(0,0,0,.13)';for(let yy=rt+T*.45;yy<fy-hw-T*.25;yy+=T*.45)for(let xx=sx-T*.18+((yy/T*2|0)%2)*T*.3;xx<sx+w+T*.1;xx+=T*.6)ctx.fillRect(xx,yy,T*.5,T*.06);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(sx-T*.18,rt,w+T*.36,T*.1)}
+ if(h.mill){const cx=dx+T/2,cy=rt+T*.3,ang=S.zp[4].f>=3?tm*1.6:0;ctx.save();ctx.translate(cx,cy);ctx.rotate(ang);ctx.fillStyle='#e8e0d0';for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);ctx.fillRect(-T*.12,0,T*.24,T*1.5);ctx.fillStyle='#7a4f28';ctx.fillRect(-T*.02,0,T*.04,T*1.5);ctx.fillStyle='#e8e0d0'}ctx.restore();ctx.fillStyle='#5a3a1c';ctx.fillRect(cx-T*.1,cy-T*.1,T*.2,T*.2)}
+ if(h.stall){ctx.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<w/(T*.5);i+=2)ctx.fillRect(sx-T*.18+i*T*.5,rt,T*.5,fy-hw-rt)}
+ if(h.forge){const cx=sx+w-T*.8;cube(ctx,cx,rt+T*.35,T*.45,T*.3,T*.5,'#6b6f78','#4a4e56');for(let i=0;i<3;i++){const k=(tm*.5+i/3)%1;ctx.fillStyle=`rgba(200,200,210,${.5*(1-k)})`;ctx.fillRect(cx+T*.1+Math.sin(k*6+i)*T*.15,rt-T*.3-k*T*1.2,T*.24,T*.24)}}
+ ctx.restore();
  const fs=Math.round(T*.3);ctx.font=`800 ${fs}px 'Baloo 2',sans-serif`;const tw=ctx.measureText(h.name).width;
  ctx.fillStyle='#1d1a33';ctx.fillRect(dx+T/2-tw/2-8,fy-hw-T*.05,tw+16,fs*1.3);ctx.fillStyle='#ffd23f';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(h.name,dx+T/2,fy-hw-T*.02);
 }
@@ -673,12 +683,28 @@ function draw(){
  drawJuice();
  if(bubble&&tm<bubble.u){const bx=ox+(rx+.5)*T,by=oy+(ry-.45)*T-(S.carry*T*.38),fs=Math.round(T*.34);ctx.font=`800 ${fs}px 'Baloo 2',sans-serif`;const tw=ctx.measureText(bubble.t).width+fs;ctx.fillStyle='#fff';ctx.strokeStyle='#1d1a33';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect?ctx.roundRect(bx-tw/2,by-fs*1.5,tw,fs*1.5,fs*.5):ctx.rect(bx-tw/2,by-fs*1.5,tw,fs*1.5);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(bx-6,by-1);ctx.lineTo(bx,by+10);ctx.lineTo(bx+6,by-1);ctx.fill();ctx.fillStyle='#1d1a33';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(bubble.t,bx,by-fs*.75)}
  // goal marker
- {const ge=arrowEnt&&ents.includes(arrowEnt)?arrowEnt:goalEnt();if(ge&&tm<arrowUntil){const dx=ge.x-rx,dy=ge.y-ry,d=Math.hypot(dx,dy);if(d>1.5){const ux=dx/d,uy=dy/d,cx=ox+(rx+.5+ux*1.4)*T,cy=oy+(ry+.4+uy*1.4)*T+Math.sin(tm*6)*T*.06;ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.atan2(uy,ux));ctx.fillStyle='#ffd23f';ctx.strokeStyle='#1d1a33';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(T*.45,0);ctx.lineTo(-T*.2,-T*.32);ctx.lineTo(-T*.05,0);ctx.lineTo(-T*.2,T*.32);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}}
+ drawTut();{const ge=arrowEnt&&ents.includes(arrowEnt)&&tm<arrowUntil?arrowEnt:goalEnt();if(ge&&!tut&&!busy){const dx=ge.x-rx,dy=ge.y-ry,d=Math.hypot(dx,dy);if(d>1.5){const ux=dx/d,uy=dy/d,cx=ox+(rx+.5+ux*1.4)*T,cy=oy+(ry+.4+uy*1.4)*T+Math.sin(tm*6)*T*.06;ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.atan2(uy,ux));ctx.fillStyle='#ffd23f';ctx.strokeStyle='#1d1a33';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(T*.45,0);ctx.lineTo(-T*.2,-T*.32);ctx.lineTo(-T*.05,0);ctx.lineTo(-T*.2,T*.32);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}}}
  const ge=goalEnt();if(ge&&explored[I(ge.x,ge.kind==='door'?ge.y+1:ge.y)]){const gx=ox+(ge.x+.5)*T,gy=oy+ge.y*T-(ge.kind==='door'?T*1.6:ge.id==='sten'?T*.6:T*.15)+Math.sin(tm*4)*T*.08;ctx.fillStyle='#ffd23f';ctx.fillRect(gx-T*.18,gy-T*.7,T*.36,T*.5);ctx.fillStyle='#1d1a33';ctx.fillRect(gx-T*.05,gy-T*.64,T*.1,T*.26);ctx.fillRect(gx-T*.05,gy-T*.33,T*.1,T*.08)}
  // vignette
  const g=ctx.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.35,VW/2,VH/2,Math.max(VW,VH)*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);
 }
 const MMC={[G]:'#2f6a2a',[P]:'#c9a36a',[TR]:'#16401c',[RK]:'#6b6f78',[WA]:'#2c62a8',[BR]:'#9a6a3a',[MO]:'#55525c',[GT]:'#8a5a2a',[HS]:'#b33b2e',[FL]:'#3c7a33'};
+let tut=null;
+function tutTile(){for(const [a,b] of [[3,0],[-3,0],[0,3],[3,2],[-3,2],[2,-3],[0,-3],[2,0],[-2,0],[0,2]]){const x=px+a,y=py+b;if(!inb(x,y)||entAt(x,y))continue;const p=bfs(px,py,x,y);if(p&&p.length>=2)return[x,y]}return null}
+function tutStart(){if(S.step>0||S.seen&&S.seen.tut)return;const t=tutTile();if(!t){tut={st:2};return}tut={st:1,lx:px,ly:py,done:{}};}
+function drawTut(){const H=$('tutH');if(!tut){H.hidden=true;return}if(S.step>0){tut=null;H.hidden=true;once('tut');$('maja').classList.remove('on');return}if(busy){H.hidden=true;return}
+ const DIRS=[['r',1,0],['l',-1,0],['d',0,1],['u',0,-1]];
+ if(tut.st===1){
+  if(px!==tut.lx||py!==tut.ly){const dx=px-tut.lx,dy=py-tut.ly;for(const [k,a,b] of DIRS)if((a&&Math.sign(dx)===a)||(b&&Math.sign(dy)===b)){if(!tut.done[k]){tut.done[k]=1;sPick();burst(px+.5,py+.3,10,['#ffd23f','#fff'],2.5)}}tut.lx=px;tut.ly=py}
+  const left=DIRS.filter(([k,a,b])=>{if(tut.done[k])return false;if(!passable(px+a,py+b)||entAt(px+a,py+b)){tut.done[k]=1;return false}return true});
+  if(!left.length){tut.st=2;sFan();ring(rx+.5,ry+.4,'#ffd23f');H.hidden=true;return}
+  H.hidden=true;
+  for(const [k,a,b] of left){const d=mv?1.6:1.9+Math.sin(tm*5)*.12,cx=ox+(rx+.5+a*d)*T,cy=oy+(ry+.45+b*d)*T,sc=1+Math.sin(tm*5)*.08;ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.atan2(b,a));ctx.scale(sc,sc);ctx.fillStyle='#ffd23f';ctx.strokeStyle='#1d1a33';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(T*.5,0);ctx.lineTo(0,-T*.42);ctx.lineTo(0,-T*.18);ctx.lineTo(-T*.42,-T*.18);ctx.lineTo(-T*.42,T*.18);ctx.lineTo(0,T*.18);ctx.lineTo(0,T*.42);ctx.closePath();ctx.stroke();ctx.fill();ctx.restore()}
+  return}
+ let tx,ty;{const m=ents.find(e=>e.id==='mo');if(!m)return;tx=m.x;ty=m.y}
+ const cx=ox+(tx+.5)*T,cy=oy+(ty+.5)*T,ph=(tm*1.4)%1,tap=ph<.25?Math.sin(ph/.25*Math.PI):0;
+ ctx.save();ctx.strokeStyle='#ffd23f';ctx.lineWidth=4;ctx.globalAlpha=1-ph;ctx.beginPath();ctx.ellipse(cx,cy+T*.25,T*(.3+ph*.5),T*(.15+ph*.25),0,0,7);ctx.stroke();ctx.globalAlpha=1;
+ ctx.restore();if(busy)return;H.hidden=false;H.style.fontSize=Math.round(T*.9)+'px';H.style.transform=`translate(${cx+T*.1}px,${cy+T*.4-tap*T*.25+Math.sin(tm*3)*T*.05}px) translateX(-50%)`}
 function drawMini(){
  const k=Math.min(3,Math.floor(180/W));mc.fillStyle='#000';mc.fillRect(0,0,180,120);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(explored[I(x,y)]){mc.fillStyle=MMC[map[I(x,y)]];mc.fillRect(x*k,y*k,k,k)}
@@ -698,7 +724,7 @@ function tryStep(nx,ny){
  if(t===GT&&!S.gate){path=[];toast('Porten är stängd. Prata med Stenvakten.');return}
  if(t===BR&&!bridgeOpen()){path=[];toast(bridgeMsg());return}
  const cut=nx>=2&&ny>=2&&ny<H-2&&nx<54;
- if(t===TR&&cut){path=[];if(S.axe){if(tm>chopCD)chop(nx,ny)}else if(tm>chopCD){chopCD=tm+1.5;toast('Ett träd. Med en yxa kan du hugga ved!')}return}
+ if(t===TR&&cut){path=[];if(S.axe){if(tm>chopCD)chop(nx,ny)}else if(tm>chopCD){chopCD=tm+1.5;if(ZID===1&&ents.some(x=>x.id==='axe')){toast('Du behöver en yxa.\nFölj pilen!');pointTo('axe')}else toast('Med en yxa kan du hugga ved!')}return}
  if(t===RK&&!isWall(nx)&&cut){path=[];if(tm>chopCD)pushRock(nx,ny);return}
  if(!passable(nx,ny)){path=[];return}
  dir=[nx-px,ny-py];mv={fx:px,fy:py,tx:nx,ty:ny,p:0};
@@ -712,8 +738,8 @@ function updFol(dt){
  if(d>3){fol.x=t[0];fol.y=t[1];fol.walk=0}else if(d>.02){const st=Math.min(d,dt*speed()*1.05);fol.x+=dx/d*st;fol.y+=dy/d*st;if(Math.abs(dx)>.01)fol.face=dx>0?1:-1;fol.walk=1}else fol.walk=0;
 }
 function arrive(){
- if(!S.treeSeen){const t=ents.find(e=>e.kind==='portal'&&Math.abs(e.x-px)+Math.abs(e.y-py)<=2);if(t){S.treeSeen=1;maja(portalOn()?'Ett magiskt träd! Det finns ett i varje del av skogen. Hitta nästa träd, så kan du resa fram och tillbaka mellan dem.':'Ett magiskt träd! Det finns ett i varje del av skogen. Med träden kan du resa mellan delarna. Men det här sover. Det vaknar när du hittar den stora röda diamanten.',{force:1,vis:"<i class=\"dia\" style=\"--c:#ff4d5e;width:22px;height:22px;vertical-align:middle;margin-left:6px\"></i>"})}}
- if(snowX(px)&&!S.snow&&!S.snowHint){S.snowHint=1;maja('Snön är djup här. Med snöskor skulle det gå fortare. Kolla i kistorna!',{force:1})}
+ if(!S.treeSeen){const t=ents.find(e=>e.kind==='portal'&&Math.abs(e.x-px)+Math.abs(e.y-py)<=2);if(t){S.treeSeen=1;maja(portalOn()?'Ett magiskt träd! Med träden reser du mellan delarna.':'Ett magiskt träd! Det sover. Det vaknar när du hittar den röda diamanten.',{force:1,vis:"<i class=\"dia\" style=\"--c:#ff4d5e;width:22px;height:22px;vertical-align:middle;margin-left:6px\"></i>"})}}
+ if(snowX(px)&&!S.snow&&!S.snowHint){S.snowHint=1;maja('Djup snö! Snöskor finns i en kista.',{force:1})}
  trail.push([px,py]);if(trail.length>6)trail.shift();
  S.steps=(S.steps||0)+1;if(S.steps%90===0)trait('snabb');
  for(const e of ents.filter(e=>e.x===px&&e.y===py)){if(e.kind==='power'&&!e.gone)power(e);if(e.kind==='item'&&!(e.hidden&&!S.glass))pickItem(e);else if(e.kind==='boom'&&!e.gone)pang(e)}
@@ -721,10 +747,10 @@ function arrive(){
  S.px=px;S.py=py;markExplored();if(Math.random()<.25)save();
 }
 function chop(x,y){
- chopCD=tm+.4;if(S.wood>=10){maja('Du bär redan 10 ved. Lägg dem på vedtraven vid Lyktverkstan!',{force:1});pointTo('trav');return}
+ chopCD=tm+.4;if(S.wood>=10){maja('Du bär 10 ved. Till vedtraven!',{force:1});pointTo('trav');return}
  set(x,y,G);(S.chop[ZID]=S.chop[ZID]||[]).push(I(x,y));S.wood++;collect('ved');shake=.25;snd([160,120],.06,'square',.08);
- burst(x+.5,y+.3,16,['#8a5a30','#c8a070','#3f9a3f','#52b24a'],3.5,.8,.11);floatT(x+.5,y-.3,`Ved ${S.wood} av 10`,'#e8c08a');if(S.wood===10&&once('wood10'))setTimeout(()=>maja('Nu bär du 10 ved! Gå till vedtraven vid Lyktverkstan.',{force:1}),700);
- if(once('chop1'))setTimeout(()=>maja('Du högg ved! Bär den till vedtraven vid Lyktverkstan.',{force:1}),500);
+ burst(x+.5,y+.3,16,['#8a5a30','#c8a070','#3f9a3f','#52b24a'],3.5,.8,.11);floatT(x+.5,y-.3,`Ved ${S.wood} av 10`,'#e8c08a');if(S.wood===10&&once('wood10'))setTimeout(()=>maja('10 ved! Gå till vedtraven.',{force:1}),700);
+ if(once('chop1'))setTimeout(()=>{maja('Ved! Bär den till vedtraven.',{force:1});pointTo('trav')},500);
  if(S.wood%5===0)setTimeout(()=>trait('stark'),400);save();
 }
 function pushRock(x,y){
@@ -736,8 +762,8 @@ function pushRock(x,y){
 }
 function power(e){
  collect(e.pw==='rocket'?'raket':'lampa');e.gone=tm+45;flyers.push({it:e.pw,x:e.x+.5,y:e.y+.5,m:0});snd([392,523,659,784,1046,1318],.05);burst(e.x+.5,e.y+.4,26,['#ffd23f','#fff','#ff9a3c']);ring(rx+.5,ry+.4,'#ffd23f');
- if(e.pw==='rocket'){rocketUntil=tm+10;floatT(e.x+.5,e.y-.4,'RAKETSKOR!','#ff9a3c');if(once('rocket'))toast('Raketskor! Du är supersnabb i 10 sekunder!')}
- else{torchUntil=tm+20;floatT(e.x+.5,e.y-.4,'FICKLAMPA!','#fff7c0');if(once('torch'))toast('Ficklampa! Den lyser långt dit du går, i 20 sekunder.')}
+ if(e.pw==='rocket'){rocketUntil=tm+10;floatT(e.x+.5,e.y-.4,'RAKETSKOR!','#ff9a3c');if(once('rocket'))toast('Raketskor! Supersnabb i 10 sekunder!')}
+ else{torchUntil=tm+20;floatT(e.x+.5,e.y-.4,'FICKLAMPA!','#fff7c0');if(once('torch'))toast('Ficklampa! Den lyser långt i 20 sekunder.')}
 }
 function pang(e){
  collect('pang');if(once('pangM'))setTimeout(()=>mjS('Hoppsan! Det där blev lite fel, va?','Aj då! Gick det bra?','Pangblommor! Gå runt dem nästa gång.'),1400);e.gone=tm+15;bubble={t:pick(['Aj! Det sved!','Hoppsan! Aj aj!','Oj! Vad det smällde!','Usch! Det luktar bränt!']),u:tm+2.6};cloud(e.x+.5,e.y+.4,8,'#8a8a8a');if(!S.pangSeen){S.pangSeen=1;setTimeout(()=>toast('Det var en pangblomma! Den smäller om man trampar på den. Gå runt den!'),900)}shake=.55;jumpUntil=tm+.6;snd([220,120,70,50],.07,'sawtooth',.1);
@@ -745,7 +771,7 @@ function pang(e){
 }
 function catchHen(h){
  ents=ents.filter(x=>x!==h);S.taken.push(tk(h.id));S.carry++;collect('fjader');snd([880,660,990],.06);burst(h.x+.5,h.y+.4,16,['#ffffff','#f4eee0','#e23b3b']);floatT(h.x+.5,h.y-.4,'Fångad!','#fff');
- floatT(h.x+.5,h.y-.9,`Höna ${S.carry+S.hensDone} av 3`,'#fff');if(once('hen1'))setTimeout(()=>{maja('En höna på huvudet! Bär den till det tomma hönshuset hos geten Gabriel.',{force:1});pointTo('coop')},2800);save();
+ floatT(h.x+.5,h.y-.9,`Höna ${S.carry+S.hensDone} av 3`,'#fff');if(once('hen1'))setTimeout(()=>{maja('En höna! Bär den till hönshuset. Följ pilen!',{force:1});pointTo('coop')},2800);save();
 }
 function updHens(dt){
  for(const h of ents){if(h.kind!=='hen')continue;
@@ -769,7 +795,7 @@ function update(dt){
  }
 }
 let last=performance.now(),mmT=0;
-function calmUI(){if(!busy&&started){if(pendGoal){pendGoal=0;maja('Nytt mål!\n'+goalLines().join('\n'),{force:1,gap:0})}else if(pendT){const t=pendT;pendT=null;maja(t,{force:1,gap:2})}}const v=id=>!$(id).hidden;document.body.classList.toggle('calm',v('ex')||v('rb'));document.body.classList.toggle('talk',v('dlg')||v('pm'));document.body.classList.toggle('cover',!started||['dlg','ex','rb','pm','inv','info'].some(v));document.body.classList.toggle('pre',!started)}
+function calmUI(){if(!busy&&started){if(pendGoal){pendGoal=0;maja('Nytt mål!\n'+goalLines().join('\n'),{force:1,gap:0})}else if(pendT){const t=pendT;pendT=null;maja(t,{force:1,gap:2})}}const v=id=>!$(id).hidden;document.body.classList.toggle('calm',v('ex')||v('rb')||v('dg'));document.body.classList.toggle('talk',v('dlg')||v('pm'));document.body.classList.toggle('cover',!started||['dlg','ex','rb','pm','inv','info','dg'].some(v));document.body.classList.toggle('pre',!started)}
 function loop(now){calmUI();if(started&&Math.floor(tm)!==Math.floor(tm-0.017))progTick();const dt=Math.min(.05,(now-last)/1000);last=now;if(started){update(dt);draw();{const rk=rocketUntil-tm,tc=torchUntil-tm,on=rk>0||tc>0;$('pwC').hidden=!on;if(on){const k=rk>0?['Raketskor',rk,10]:['Ficklampa',tc,20];$('pwT').textContent=`${k[0]} ${Math.ceil(k[1])} s`;$('pwB').style.width=k[1]/k[2]*100+'%'}}mmT+=dt;if(mmT>.1){mmT=0;drawMini()}}requestAnimationFrame(loop)}
 cv.addEventListener('pointerdown',ev=>{
  if(busy||!started)return;try{AC&&AC.resume()}catch(e){}
@@ -806,11 +832,11 @@ function addCry(n){S.cry+=n;hud()}
 function setStep(n){if(n>S.step){S.step=n;save();hud();setTimeout(()=>{if(busy)pendGoal=1;else maja('Nytt mål!\n'+goalLines().join('\n'),{force:1,gap:0})},300)}}
 let pendGoal=0;
 function pickItem(e){
- if(e.it==='stock'&&S.wood>=10){if(tm>chopCD){chopCD=tm+2;maja('Du bär redan 10 ved. Lägg dem på vedtraven vid Lyktverkstan!',{force:1});pointTo('trav')}return}
+ if(e.it==='stock'&&S.wood>=10){if(tm>chopCD){chopCD=tm+2;maja('Du bär 10 ved. Till vedtraven!',{force:1});pointTo('trav')}return}
  ents=ents.filter(x=>x!==e);S.taken.push(tk(e.id));
  if(e.it!=='stock')flyers.push({it:e.it,x:e.x+.5,y:e.y+.5,m:0});shake=.12;
  if(e.it==='cry'){addCry(1);xp(2);sPick();burst(e.x+.5,e.y+.4,18,['#7fe6ff','#e6fbff','#ffffff','#bff']);{const c=cnt(isCry);floatT(e.x+.5,e.y-.3,`Kristall ${c.got} av ${c.tot}`,'#7fe6ff');if(c.got===c.tot)setTimeout(()=>maja(`Du har hittat alla ${c.tot} kristaller här! Vilken spårare!`,{force:1}),600);}S.found=(S.found||0)+1;if(S.found%4===0)setTimeout(()=>trait('stark'),500)}
- else if(e.it==='axe'){S.axe=1;sFan();burst(e.x+.5,e.y+.4,20,['#e6eaf2','#ffd23f','#fff']);floatT(e.x+.5,e.y-.3,'En yxa!','#fff');setTimeout(()=>toast('Du hittade en yxa! Gå in i ett träd för att hugga ved.'),300)}
+ else if(e.it==='axe'){S.axe=1;sFan();flyIcon('🪓');burst(e.x+.5,e.y+.4,20,['#e6eaf2','#ffd23f','#fff']);floatT(e.x+.5,e.y-.3,'En yxa!','#fff');setTimeout(()=>toast('En yxa!\nGå in i ett träd. Då hugger du ved.'),300)}
  else if(e.it==='hopp'){boostUntil=tm+14;snd([392,523,659,784,1046,1318],.06);burst(e.x+.5,e.y+.4,26,['#ffd23f','#fff7c0','#ff9a3c']);ring(rx+.5,ry+.4,'#ffd23f');floatT(e.x+.5,e.y-.3,'SUPERSNABB!','#ffd23f');toast('Hoppsvamp! Du blir supersnabb en stund!')}
  else if(e.it==='stock'){S.wood++;collect('ved');xp(2);snd([200,160],.07,'square',.06);burst(e.x+.5,e.y+.4,14,['#8a5a30','#c8a070'],3);floatT(e.x+.5,e.y-.3,`Vedstock! Du bär ${S.wood} ved`,'#e8c08a');if(!S.stockSeen){S.stockSeen=1;setTimeout(()=>{maja('En vedstock! Bär den till vedtraven vid Lyktverkstan.',{force:1});pointTo('trav')},500)}}
  else if(e.it==='lov'||e.it==='kugg'||e.it==='mjol'){const z=S.zp[ZID];z.f++;xp(5);sFan();burst(e.x+.5,e.y+.4,22,['#ffd23f','#fff','#7fe6ff']);ring(e.x+.5,e.y+.4,'#ffd23f');const nm={lov:{ek:'Ett eklöv',bjork:'Ett björklöv',lonn:'Ett lönnlöv'}[e.sub],kugg:'Ett kugghjul',mjol:'En mjölsäck'}[e.it];collect(e.it==='lov'?'lov_'+e.sub:e.it);floatT(e.x+.5,e.y-.3,`${nm}! ${Math.min(z.f,3)} av 3`,'#ffd23f');if(z.f===3)setTimeout(()=>toast(e.it==='kugg'?'Alla 3 kugghjul! Ge dem till roboten Bult.':'Du har hittat alla 3!'),600)}
@@ -823,15 +849,20 @@ function pickItem(e){
 let dlgRes=null,dlgSay='';
 function portrait(who){const c=$('pt').getContext('2d');c.clearRect(0,0,168,168);const L=LOOK[who];$('pt').hidden=!!L.none;if(L.none)return;if(L.golem)golem(c,84,170,6.4,tm*3);else if(L.tree)treant(c,84,175,6,tm);else if(L.robot)robot(c,84,170,6.4,tm*3,1);else{c.save();c.beginPath();c.rect(0,0,168,168);c.clip();person(c,84,250,11,who==='hero'?heroLook():L.L,0);c.restore()}}
 LOOK.hero={n:'',L:null};
-function say(who,text,opts=['Okej'],vis=''){
- busy=true;$('goal').hidden=true;$('dlg').hidden=false;
+const ABORT={abort:1};let skipAll=false,dlgRej=null,dlgOne=false,dlgNoAb=false,inInter=0;
+function say(who,text,opts=['Okej'],vis='',so={}){
+ if(skipAll&&opts.length===1&&inInter){$('dlg').hidden=true;return Promise.resolve(0)}
+ busy=true;dlgOne=opts.length===1;dlgNoAb=!!so.noAbort||!inInter;$('goal').hidden=true;$('dlg').hidden=false;
  const L=LOOK[who];$('dW').textContent=L.n;$('dW').hidden=!L.n;portrait(who);
- $('dT').textContent=lines(text);$('dV').innerHTML=vis;dlgSay=text;
- $('dO').innerHTML=opts.map((o,i)=>`<button data-i="${i}" class="${i>0&&opts.length===2&&/^(Nej|Inte nu|Jag vill)/.test(o)?'sec':''}">${esc(o)}</button>`).join('');
+ $('dT').innerHTML=icoT(lines(text));$('dV').innerHTML=vis;dlgSay=text;
+ $('dO').innerHTML=(opts.length>1&&!dlgNoAb&&!opts.some(o=>/^(Inte nu|Nej tack|Hej då|Stanna här|Inte än)/.test(o))?'<button class="back" data-back="1" aria-label="Tillbaka">←</button>':'')+opts.map((o,i)=>`<button data-i="${i}" class="${i>0&&opts.length===2&&/^(Nej|Inte nu|Jag vill)/.test(o)?'sec':''}">${esc(o)}</button>`).join('');
  if(S.auto)speak(text);
- return new Promise(r=>dlgRes=r);
+ return new Promise((r,j)=>{dlgRes=r;dlgRej=j});
 }
-$('dO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!dlgRes)return;hush();const r=dlgRes;dlgRes=null;r(+b.dataset.i)});
+function dlgAbort(){hush();dlgRes=null;const j=dlgRej;dlgRej=null;$('dlg').hidden=true;j&&j(ABORT)}
+function dlgOutside(){if(!dlgRes||$('dlg').hidden)return;if(dlgOne){if(inInter)skipAll=true;hush();const r=dlgRes;dlgRes=null;r(0)}else if(!dlgNoAb)dlgAbort()}
+document.addEventListener('pointerdown',e=>{if($('dlg').hidden||e.target.closest('#dlg,#ex,#rb,#dg,#pm,#inv,#info,#top,#heroB,#goal,#maja'))return;dlgOutside()},true);
+$('dO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!dlgRes)return;if(b.dataset.back){dlgAbort();return}hush();const r=dlgRes;dlgRes=null;r(+b.dataset.i)});
 $('dS').addEventListener('click',()=>speak(dlgSay));
 async function ask(who,text,opts,ci,vis=''){
  for(;;){const sh=shuffle(opts.slice());const i=await say(who,text,sh,vis);if(sh[i]===opts[ci]){sOk();xp(3);return true}sBad();await say(who,'Hmm, inte riktigt. Läs en gång till!',['Okej'])}
@@ -973,17 +1004,44 @@ async function session(o){
  if(!o.mix&&!o.noReflect){const acc=o.trial?right/asked:marks.filter(m=>m==='ok').length/Math.max(1,marks.length);await reflect(o.skill,acc,tSum/Math.max(1,tN))}
  return{right,asked};
 }
+/* ---------- DRA-UPPGIFT (experiment) ---------- */
+let dgRes=null;
+function dragTask(o){
+ const pile=$('dgPile'),zone=$('dgZone'),n=o.n,tot=o.tot||n+3;closeDlg();$('dg').hidden=false;$('dgT').textContent=o.title;
+ $('dgQ').innerHTML=esc(o.q).replace(String(n),`<big>${n}</big>`);$('dgF').textContent='';
+ {const c=$('dgP').getContext('2d');c.clearRect(0,0,120,120);c.save();c.beginPath();c.arc(60,60,60,0,7);c.clip();person(c,60,190,8.5,LOOK[o.who].L,0);c.restore()}
+ pile.innerHTML='';zone.innerHTML='<b id="dgN"></b>';for(let i=0;i<tot;i++){const d=document.createElement('div');d.className='lg';d.textContent=o.item;pile.appendChild(d)}
+ const cnt=()=>zone.querySelectorAll('.lg').length;
+ const upd=()=>{$('dgN').textContent=cnt()||''};
+ let drag=null,from=null;
+ const over=(el,x,y)=>{const r=el.getBoundingClientRect();return x>=r.left-10&&x<=r.right+10&&y>=r.top-10&&y<=r.bottom+10};
+ const down=e=>{const l=e.target.closest('.lg');if(!l||drag)return;e.preventDefault();from=l.parentNode;drag=l;l.classList.add('drag');document.body.appendChild(l);mvT(e)};
+ const mvT=e=>{if(!drag)return;drag.style.left=e.clientX+'px';drag.style.top=e.clientY+'px';zone.classList.toggle('hot',over(zone,e.clientX,e.clientY))};
+ const up=e=>{if(!drag)return;const l=drag;drag=null;l.classList.remove('drag');l.style.left=l.style.top='';zone.classList.remove('hot');
+  const toZ=over(zone,e.clientX,e.clientY)?true:over(pile,e.clientX,e.clientY)?false:from===zone;
+  (toZ?zone:pile).appendChild(l);
+  if(toZ&&from!==zone){sPick();burst(rx+.5,ry,4,['#ff9a3c','#ffd23f'],2);const p=document.createElement('div');p.className='pop';p.textContent=cnt();p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),900);if(S.auto)speak(String(cnt()))}
+  else if(!toZ&&from===zone)snd([300,220],.05);
+  upd();$('dgF').textContent=''};
+ const dg=$('dg');dg.addEventListener('pointerdown',down);document.addEventListener('pointermove',mvT);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+ return new Promise(res=>{
+  const end=v=>{dg.removeEventListener('pointerdown',down);document.removeEventListener('pointermove',mvT);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);$('dgOk').onclick=$('dgQuit').onclick=null;dgRes=null;$('dg').hidden=true;res(v)};
+  dgRes=end;
+  $('dgQuit').onclick=()=>end({quit:true});
+  $('dgOk').onclick=async()=>{const c=cnt();if(c===n){sOk();confetti($('dgOk'));$('dgF').textContent=pick(PRAISE);await wait(900);end({ok:true})}
+   else{sBad();$('dgF').textContent=c<n?`Det är ${c}. Jag vill ha ${n}. Dra fler!`:`Oj, det är ${c}! Jag vill bara ha ${n}. Dra tillbaka.`}};
+ })}
 const SKN={antal:'Tal',plus:'Plus',las:'Läsa',liv:'Levande',mat:'Mat',tid:'Årstider',material:'Material',maskin:'Maskiner',karta:'Karta',dela:'Dela',eng:'Engelska'};
 const stars=(n,m)=>`<div class="stars">${Array.from({length:m},(_,i)=>`<i class="${i<n?'on':''}">★</i>`).join('')}</div>`;
 async function reflect(k,acc,avg=0){
  const s=S.skill[k],m=maxL(k),vis=()=>`<div style="text-align:center"><b>${SKN[k]}: nivå ${s.l} av ${m}</b>${stars(s.l,m)}</div>`;
- const i=await say('narr','Hur kändes det?',['😎 Jättelätt','🙂 Lagom','😅 Knepigt'],vis());
+ const i=await say('narr','Hur kändes det?',['😎 Jättelätt','🙂 Lagom','😅 Knepigt'],vis(),{noAbort:1});
  if(i===0){
-  if(acc<1){await say('narr','Bra jobbat! Du hade några fel, så vi stannar på den här nivån en stund till.',['Okej'],vis());return}
-  if(avg>(k==='las'?16:9)){await say('narr','Alla rätt! Snyggt. Vi tränar lite till på den här nivån.',['Okej'],vis());return}
-  if(s.l>=m){await say('narr','Wow! Du är redan på högsta nivån. Du är jätteduktig!',['Yes!'],vis());return}
-  if(await say('narr',s.l>=5?'Vill du prova svårare?\nDå får du extra kristaller!':'Vill du prova svårare?',['Ja, svårare!','Stanna här'],vis())===0){s.l++;s.s=0;s.m=0;sFan();await say('narr',`Nu är du på nivå ${s.l}. Spännande!`,['Kör!'],vis())}
- }else if(i===2){if(s.l>1){s.l--;s.s=0;s.m=0}await say('narr','Bra att du säger det! Nästa gång blir det lite lättare.',['Tack!'],vis())}
+  if(acc<1){await say('narr','Bra jobbat! Vi kör en gång till sen.',['Okej'],vis());return}
+  if(avg>(k==='las'?16:9)){await say('narr','Alla rätt! Snyggt!',['Okej'],vis());return}
+  if(s.l>=m){await say('narr','Wow! Du är på högsta nivån!',['Yes!'],vis());return}
+  if(await say('narr',s.l>=5?'Vill du prova svårare?\nDå får du extra kristaller!':'Vill du prova svårare?',['Ja, svårare!','Stanna här'],vis(),{noAbort:1})===0){s.l++;s.s=0;s.m=0;sFan();await say('narr',`Nu är du på nivå ${s.l}. Spännande!`,['Kör!'],vis())}
+ }else if(i===2){if(s.l>1){s.l--;s.s=0;s.m=0}await say('narr','Bra att du säger det! Nästa gång blir det lättare.',['Tack!'],vis())}
  save();
 }
 const waitPick=()=>new Promise(r=>pickRes=r);
@@ -1031,10 +1089,12 @@ async function travel(z){
  $('fade').classList.add('on');snd([300,450,600,900],.08,'sine',.06);await wait(400);
  save();enterZone(z);markExplored();for(let y=py-4;y<=py+4;y++)for(let x=px-5;x<=px+5;x++)if(inb(x,y)&&Math.hypot(x-px,(y-py)*1.3)<4.5)explored[I(x,y)]=1;
  if(S.ivar>=3){fol={x:px,y:py+1,face:1,walk:0}}
- save();hud();await wait(150);$('fade').classList.remove('on');zoneBanner();if(!S['vis'+z]){S['vis'+z]=1;setTimeout(()=>maja(`Oj, ${ZN[z].n}! Ett nytt ställe. Titta dig omkring!`,{force:1}),1600)}burst(px+.5,py+.3,30,['#c86bff','#fff','#ffd23f'],4);ring(px+.5,py+.4,'#c86bff');
+ save();hud();await wait(150);$('fade').classList.remove('on');zoneBanner();if(!S['vis'+z]){S['vis'+z]=1;setTimeout(()=>maja(`${ZN[z].n}! Titta dig omkring!`,{force:1}),1600)}burst(px+.5,py+.3,30,['#c86bff','#fff','#ffd23f'],4);ring(px+.5,py+.4,'#c86bff');
 }
 /* ---------- COUNTERS ---------- */
-const lines=t=>String(t).replace(/([.!?…])\s+(?=[A-ZÅÄÖ0-9"'])/g,'$1\n');
+const ICW=[[/^svamp/,'🍄'],[/^yx/,'🪓'],[/^ved/,'🪵'],[/^hön/,'🐔'],[/^mor(o|ö)t/,'🥕'],[/^kist/,'🧰'],[/^lykt/,'🏮'],[/^stövl/,'👢'],[/^kristall/,'<i class="gem"></i>'],[/^diamant/,'<i class="dia mini"></i>'],[/^(guld)?ägg/,'🥚'],[/^porten?$/,'🚪'],[/^bron?$/,'🌉'],[/^träd(et|en)?$/,'🌳'],[/^löv/,'🍂'],[/^kugghjul/,'⚙️'],[/^nyck/,'🔑'],[/^morötter/,'🥕']];
+function icoT(t){const used=new Set();let n=0;return esc(t).replace(/[A-Za-zÅÄÖåäö]+/g,w=>{if(n>=3)return w;const r=ICW.find(x=>x[0].test(w.toLowerCase()));if(!r||used.has(r[1]))return w;used.add(r[1]);n++;return w+'\u00a0<span class="ic">'+r[1]+'</span>'})}
+const lines=t=>String(t).split('\n').map(L=>{const ps=L.match(/[^.!?…]+(?:[.!?…]+|$)/g)||[L];let o='';ps.forEach((x,i)=>{x=x.trim();if(!x)return;o+=x;if(i<ps.length-1)o+=(x.length<=7||!/^[A-ZÅÄÖ0-9"']/.test((ps[i+1]||'').trim()))?' ':'\n'});return o}).join('\n');
 const once=k=>{S.seen=S.seen||{};if(S.seen[k])return false;S.seen[k]=1;return true};
 function pointTo(id){const e=ents.find(x=>x.id===id);if(e){arrowEnt=e;arrowUntil=tm+12}}
 const vis_=e=>!e.hidden||S.glass;
@@ -1045,12 +1105,13 @@ function drawGoalFace(){const c=$('gC').getContext('2d');c.clearRect(0,0,96,96);
 let arrowEnt=null,mjUntil=0,mjNext=0,mjRes=null,lastProg=0,lastGoal='',snooze=0,arrowUntil=0;
 function maja(t,o={}){
  if(!started||busy&&!o.force)return;if(!o.force&&tm<mjNext)return;
- mjNext=tm+(o.gap||18);$('mjT').textContent=lines(t);if(o.vis)$('mjT').insertAdjacentHTML('beforeend',o.vis);const c=$('mjC').getContext('2d');c.clearRect(0,0,144,144);c.save();c.beginPath();c.arc(72,72,70,0,7);c.clip();person(c,72,215,9.5,LOOK.mo.L,0);c.restore();
+ mjNext=tm+(o.gap||18);$('mjT').innerHTML=icoT(lines(t));if(o.vis)$('mjT').insertAdjacentHTML('beforeend',o.vis);const c=$('mjC').getContext('2d');c.clearRect(0,0,144,144);c.save();c.beginPath();c.arc(72,72,70,0,7);c.clip();person(c,72,215,9.5,LOOK.mo.L,0);c.restore();
  $('mjB').innerHTML=(o.btns||[]).map((b,i)=>`<button data-i="${i}" class="${i?'sec':''}">${esc(b)}</button>`).join('');
  $('maja').classList.add('on');$('maja').classList.toggle('btns',!!o.btns);
- clearTimeout(maja.t);if(!o.btns)maja.t=setTimeout(()=>$('maja').classList.remove('on'),Math.max(3500,t.length*70));
+ clearTimeout(maja.t);if(!o.btns&&!o.stay)maja.t=setTimeout(()=>$('maja').classList.remove('on'),Math.max(7000,t.length*120));
  return o.btns?new Promise(r=>mjRes=r):null;
 }
+$('maja').addEventListener('click',e=>{if(!e.target.closest('button')&&!$('maja').classList.contains('btns'))$('maja').classList.remove('on')});
 $('mjB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('maja').classList.remove('on');const r=mjRes;mjRes=null;r&&r(+b.dataset.i)});
 const mjS=(...a)=>maja(pick(a));
 function progTick(){
@@ -1067,92 +1128,73 @@ const diaV=i=>`<div style="text-align:center"><i class="dia big" style="--c:${DI
 const diaRow=()=>DIA.map((d,i)=>`<i class="dia ${i<S.dia?'':'off'}" style="--c:${d[1]}"></i>`).join(' ');
 const FIG={
  moa:{z:2,i:0,sk:'liv',title:'Levande eller inte?',tr:'smart',
-  intro:['Hej! Jag är myran Moa. Jag bär barr till myrstacken. Det är tungt!','Vet du vad? Allt som lever behöver mat. Det växer också. En sten lever inte.'],
-  q:['Vad gör allt som lever?',['Växer','Sover i en låda','Blir till sten'],0],
-  offer:'Hjälp mig sortera! Vad är levande och vad är inte levande? Svara rätt 3 gånger.',done:'Tack! Nu vet myrorna vad de ska bära hem. Här är 2 kristaller!',again:'Hej igen! Vill du sortera mer med mig?'},
+  hi:'Hej! Allt som lever växer. Hjälper du mig att sortera?',em:'🐜',done:'Tack! Här är 2 kristaller!',again:'Hej igen! Vill du sortera mer med mig?'},
  frans:{z:2,i:1,sk:'mat',title:'Vem äter vad?',tr:'smart',
-  intro:['Kvack! Jag är grodan Frans. Jag är hungrig. Jag äter flugor!','Alla djur äter olika saker. Ekorren äter nötter. Kaninen äter gräs.'],
-  q:['Vad äter grodan Frans?',['Flugor','Pizza','Stenar'],0],
-  offer:'Kan du hjälpa mig att ge rätt mat till djuren? Svara rätt 3 gånger.',done:'Kvack kvack! Alla djur är mätta. Här är 2 kristaller!',again:'Kvack! Ska vi mata djuren igen?'},
+  hi:'Kvack! Jag äter flugor. Hjälper du mig att mata djuren?',em:'🐸',done:'Kvack! Alla är mätta. Här är 2 kristaller!',again:'Kvack! Ska vi mata djuren igen?'},
  svea:{z:2,i:2,sk:'tid',title:'Årstiderna',tr:'smart',
-  intro:['Kvitter! Jag är fågeln Svea. Titta, här ligger det snö. Där borta är det sommar!','Året har fyra årstider: vår, sommar, höst och vinter. Sen börjar det om.'],
-  q:['Hur många årstider finns det?',['4','2','10'],0],
-  offer:'Hjälp mig att hålla koll på årstiderna! Svara rätt 3 gånger.',done:'Kvitter kvitter! Nu vet jag när jag ska flyga söderut. Här är 2 kristaller!',again:'Kvitter! Vill du öva årstider igen?'},
+  hi:'Kvitter! Jag vet aldrig vilken årstid det är. Hjälper du mig?',em:'🌸☀️🍂❄️',done:'Kvitter! Här är 2 kristaller!',again:'Kvitter! Hjälper du mig igen?'},
  greta:{z:3,i:0,sk:'maskin',title:'Smarta maskiner',tr:'stark',
-  intro:['Puh! Jag är grävlingen Greta. Den här stenen ligger framför min dörr. Den är alldeles för tung!','Med en lång pinne och ett stöd kan man lyfta tunga saker. Det heter hävstång.'],
-  q:['Vad heter en pinne som hjälper dig att lyfta?',['En hävstång','En sked','En lykta'],0],
-  offer:'Kan du hjälpa mig att tänka som en uppfinnare? Svara rätt 3 gånger, så lyfter vi stenen.',done:'Hej hopp, där åkte stenen! Tack! Här är 2 kristaller!',again:'Min dörr är fri! Vill du öva mer på maskiner?'},
+  hi:'Puh! En tung sten står framför min dörr. Hjälper du mig att flytta den?',em:'🪨',done:'Hej hopp, där åkte stenen! Här är 2 kristaller!',again:'Min dörr är fri! Vill du flytta fler saker med mig?'},
  bo:{z:3,i:1,sk:'material',title:'Material',tr:'smart',
-  intro:['Hej! Jag är bävern Bo. Jag bygger dammar av trä.','Saker är gjorda av olika material. Trä, sten, glas och tyg. Vissa är hårda, andra är mjuka.'],
-  q:['Vad bygger bävern Bo dammar av?',['Trä','Glass','Papper'],0],
-  offer:'Hjälp mig att välja rätt material! Svara rätt 3 gånger.',done:'Perfekt! Min damm håller. Här är 2 kristaller!',again:'Hej! Vill du öva material igen?'},
+  hi:'Hej! Jag bygger dammar av trä. Hjälper du mig att välja material?',em:'🪵🪨🧶',done:'Dammen håller! Här är 2 kristaller!',again:'Hej! Hjälper du mig igen?'},
  bult:{z:3,i:2,robot:1,tr:'smart',
-  intro:['Bzzt! Pip! Jag är roboten Bult. Nu har jag alla kugghjul!','Men jag kan inte tänka själv. Jag gör exakt det du säger. Ett steg i taget.'],
-  q:['Hur gör roboten Bult?',['Exakt det du säger','Vad han vill','Ingenting alls'],0],
-  offer:'Ge mig pilar så att jag kommer till flaggan. Klara 3 banor!',done:'Bzzt! Ditt program fungerade! Här är 2 kristaller!',again:'Pip! Vill du programmera mig igen?'},
+  hi:'Bzzt! Jag gör exakt det du säger. Ge mig pilar till flaggan!',em:'⬆️➡️🚩',done:'Bzzt! Det fungerade! Här är 2 kristaller. Kråkan Ingrid behöver hjälp.',again:'Pip! Hjälper du mig igen?'},
  doris:{z:4,i:0,sk:'karta',title:'Läsa karta',tr:'snabb',
-  intro:['Kuttra kutt! Jag är duvan Doris. Jag flyger över hela marknaden.','På en karta är norr uppåt och söder nedåt. Väster är till vänster och öster till höger.'],
-  q:['Vad är uppåt på en karta?',['Norr','Söder','Väster'],0],
-  offer:'Kan du läsa kartan med mig? Svara rätt 3 gånger.',done:'Kutt kutt! Nu hittar du överallt. Här är 2 kristaller!',again:'Kuttra! Vill du läsa karta igen?'},
+  hi:'Kuttra! På kartan är norr uppåt. Läser du kartan med mig?',em:'🧭',done:'Kutt kutt! Här är 2 kristaller!',again:'Kuttra! Hjälper du mig igen?'},
  greger:{z:4,i:1,sk:'dela',title:'Dela rättvist',tr:'kompis',
-  intro:['Nöff! Jag är grisen Greger. Jag säljer äpplen.','Mina kompisar ska få äpplen. Alla ska få lika många. Det är rättvist.'],
-  q:['Vad betyder rättvist?',['Alla får lika','Jag får allt','Ingen får något'],0],
-  offer:'Hjälp mig att dela rättvist! Svara rätt 3 gånger.',done:'Nöff nöff! Alla är glada. Här är 2 kristaller!',again:'Nöff! Vill du dela fler äpplen?'},
+  hi:'Nöff! Alla ska få lika många äpplen. Hjälper du mig att dela?',em:'🍎🍎',done:'Nöff! Alla är glada. Här är 2 kristaller!',again:'Nöff! Hjälper du mig igen?'},
  polly:{z:4,i:2,sk:'eng',title:'Tre engelska ord',tr:'smart',
-  intro:['Hello! Hello! Jag är papegojan Polly. Jag kommer från ett land långt bort.','Jag pratar engelska. Jag lär dig tre ord: hello betyder hej. Yes betyder ja. Thank you betyder tack.'],
-  q:['Vad betyder hello?',['Hej','Tack','Nej'],0],
-  offer:'Ska vi öva de tre orden? Tryck på högtalaren för att höra dem. Svara rätt 3 gånger.',done:'Thank you! Thank you! Du kan engelska nu. Här är 2 kristaller!',again:'Hello! Vill du öva engelska igen?'}};
+  hi:'Hello! Jag lär dig tre engelska ord. Ska vi öva?',em:'🇬🇧',done:'Thank you! Här är 2 kristaller!',again:'Hello! Hjälper du mig igen?'}};
 const FINAL={
- eken:{z:2,mix:['liv','mat','tid'],title:'Gamla Ekens prov',fn:'löv',
-  hi:'Hmmm... Jag är Gamla Eken. Jag har stått här i tusen år.',need:'Hjälp alla tre i skogen och hitta mina tre löv: ett eklöv, ett björklöv och ett lönnlöv.',
+ eken:{z:2,mix:['liv','mat','tid'],title:'Gamla Ekens gåtor',fn:'löv',
+  hi:'Hmmm... ',need:'Hjälp de tre djuren och hitta mina tre löv.',em:'🍂🍃🍁',
   win:async()=>{S.glass=1;S.dia=Math.max(S.dia,2);S.unlock=Math.max(S.unlock,3);
-   await say('eken','Du kan naturen! Här är den gröna diamanten. Den satt i min stam.',['Wow!'],diaV(1));
-   await say('eken','Och här är ett förstoringsglas. Med det ser du saker som är gömda.',['Tack!']);
-   await say('narr','Du fick ett förstoringsglas! Nu ser du gömda kristaller. Ett magiskt träd har vaknat och leder till Bäckaravinen.',['Hurra!'])}},
- ingrid:{z:3,mix:['material','maskin'],title:'Kråkan Ingrids prov',fn:'kugghjul',
-  hi:'Krah! Jag är kråkan Ingrid. Jag är byggmästare. Bron över bäcken är trasig.',need:'Hjälp Greta, Bo och Bult först. Sen bygger vi bron tillsammans.',
+   await say('eken','Du kan naturen! Här är den gröna diamanten och ett förstoringsglas 🔍.',['Wow!'],diaV(1));
+   await say('narr','Med glaset ser du gömda kristaller. Ett magiskt träd har vaknat!',['Hurra!'])}},
+ ingrid:{z:3,mix:['material','maskin'],title:'Kråkan Ingrids gåtor',fn:'kugghjul',
+  hi:'Krah! Bron är trasig.',need:'Hjälp Greta, Bo och Bult först.',em:'⚙️⚙️⚙️',
   win:async()=>{S.belt=1;S.dia=Math.max(S.dia,3);S.unlock=Math.max(S.unlock,4);
-   await say('ingrid','Krah! Vi lägger starka plankor. Vi slår i spikar. Klart! Bron håller!',['Hurra!']);
-   await say('ingrid','Under bron hittade jag den blå diamanten. Den är din.',['Tack!'],diaV(2));
-   await say('ingrid','Ta mitt verktygsbälte också. Med det kan du laga trasiga saker, till exempel vagnar!',['Coolt!']);
-   await say('narr','Gå över bron. Där borta väntar ett magiskt träd som leder till marknaden.',['Jag går!'])}},
- henry:{z:4,mix:['karta','dela','eng'],title:'Hästen Henrys prov',fn:'mjölsäckar',
-  hi:'Gnägg! Jag är hästen Henry. Jag är mjölnare. Kvarnen har stannat.',need:'Hjälp Doris, Greger och Polly först. Och leta rätt på mina tre mjölsäckar.',
+   await say('ingrid','Pang, bom! Bron håller! Här är den blå diamanten och mitt verktygsbälte 🧰.',['Tack!'],diaV(2));
+   await say('narr','Med bältet lagar du vagnar. Gå över bron till det magiska trädet!',['Jag går!'])}},
+ henry:{z:4,mix:['karta','dela','eng'],title:'Hästen Henrys gåtor',fn:'mjölsäckar',
+  hi:'Gnägg! Kvarnen har stannat.',need:'Hjälp Doris, Greger och Polly. Hitta mina tre mjölsäckar.',em:'🌾🌾🌾',
   win:async()=>{S.dia=Math.max(S.dia,4);S.final=Math.max(S.final,1);
-   await say('henry','Titta! Kvarnen snurrar igen! Nu blir det bröd till hela marknaden.',['Hurra!']);
-   await say('henry','Inne i kvarnen låg den lila diamanten. Nu har du alla fyra!',['Alla fyra!'],diaV(3));
-   await say('narr','Fyra diamanter! Res hem till mig i Tallby genom det magiska trädet.',['Jag reser!'])}}};
+   await say('henry','Kvarnen snurrar igen! Här är den lila diamanten. Nu har du alla fyra!',['Alla fyra!'],diaV(3));
+   await say('narr','Res hem till mig i Tallby genom det magiska trädet!',['Jag reser!'])}}};
 async function figScript(e){
  const f=FIG[e.id],p=S.zp[f.z],id=e.id;
- if(id==='bult'&&p.f<3){await say('bult',`Bzzt... pip... Jag är roboten Bult. Jag har tappat mina kugghjul. Jag behöver 3. Du har hittat ${p.f}.`,['Jag letar!']);return}
+ if(id==='bult'&&p.f<3){await say('bult',`Bzzt! Jag har tappat 3 kugghjul. Du har ${p.f} av 3.`,['Jag letar!'],`<div class="bigem">${'⚙️'.repeat(p.f)}${'⚪'.repeat(3-p.f)}</div>`);return}
  const run=async()=>f.robot?await robotSession(3):await session({title:f.title,skill:f.sk,need:3});
  if(!p.m[f.i]){
-  for(const l of f.intro)await say(id,l,['Okej']);
-  await ask(id,f.q[0],f.q[1],f.q[2]);
-  if(await say(id,f.offer,['Ja!','Inte nu'])!==0){await say(id,'Okej! Kom tillbaka när du vill.',['Hej då!']);return}
+  if(await say(id,f.hi,[id==='bult'?'Ja, nu kör vi!':'Ja, jag hjälper dig!','Inte nu'],`<div class="bigem">${f.em}</div>`)!==0)return;
   const r=await run();if(r.quit)return;
   p.m[f.i]=1;addCry(2);xp(15);sFan();burst(rx+.5,ry,24,['#7fe6ff','#fff','#ffd23f'],4);collect('snacka');
   await say(id,f.done,['Tack!']);trait(f.tr);
   if(id==='greta'){ents=ents.filter(x=>x.id!=='bigstone');shake=.6;snd([90,70,60],.12,'triangle',.1);cloud(e.x+1.5,e.y+.5,14,'#b8b0a0');floatT(e.x+1.5,e.y-.4,'HEJ HOPP!','#fff')}
-  if(id==='bult')await say('bult','Ett tips: kråkan Ingrid vid bron behöver hjälp. Bzzt!',['Okej!']);
   const left=p.m.filter(x=>!x).length;if(left)setTimeout(()=>toast(`${3-left} av 3 moment klara!`),400);
   save();return}
- if(await say(id,f.again,['Träna igen','Hej då'])===0){const r=await run();if(!r.quit)await say(id,'Bra tränat!',['Tack!'])}
+ if(await say(id,f.again,['Ja, igen!','Hej då'])===0){await run()}
 }
 async function finalScript(e){
  const F=FINAL[e.id],p=S.zp[F.z],id=e.id;
- if(p.fin){if(await say(id,'Tack för hjälpen! Vill du träna allt härifrån igen?',['Ja, träna','Nej tack'])===0)await session({title:F.title,mix:F.mix,need:3});return}
- await say(id,F.hi,['Hej!']);
- if(p.m.some(x=>!x)||p.f<3){await say(id,F.need+` Du har klarat ${p.m.filter(Boolean).length} av 3 och hittat ${Math.min(p.f,3)} av 3 ${F.fn}.`,['Okej, jag fixar det!']);return}
- if(await say(id,'Du har gjort allt! Nu får du fem frågor. Svarar du rätt på fyra, så klarar du provet.',['Jag är redo!','Jag vill träna först'])!==0){await say(id,'Klokt! Prata med figurerna här och träna.',['Okej']);return}
+ if(p.fin){if(await say(id,'Tack! Vill du lösa gåtor igen?',['Ja, gärna!','Nej tack'])===0)await session({title:F.title,mix:F.mix,need:3});return}
+ if(p.m.some(x=>!x)||p.f<3){await say(id,F.hi+' '+F.need,['Jag fixar det!'],`<div class="bigem">${p.m.map(x=>x?'✅':'⚪').join('')} &nbsp; ${F.em.match(/\p{Extended_Pictographic}\uFE0F?/gu).map((e,i)=>i<p.f?e:'⚪').join('')}</div>`);return}
+ if(await say(id,F.hi+' Du har gjort allt! Lös mina 5 gåtor!',['Jag är redo!','Inte än'])!==0)return;
  const r=await session({title:F.title,mix:F.mix,trial:true,levels:[1,2,2,3,3]});if(r.quit)return;
  if(r.right>=4){p.fin=1;xp(50);addCry(5);sFan();ring(rx+.5,ry+.4,'#ffd23f');burst(rx+.5,ry,40,['#ffd23f','#fff','#7fe6ff','#ff7ab0'],5);await say(id,`${r.right} rätt av 5! Du klarade det!`,['Hurra!']);await F.win();save();hud()}
- else{sBad();await say(id,`Du fick ${r.right} rätt. Du behöver 4. Träna hos figurerna och försök igen. Du klarar det!`,['Okej'])}
+ else{sBad();await say(id,`${r.right} av 5. Du behöver 4. Försök igen!`,['Okej'])}
 }
 const KOJA=[['Golv',2],['Väggar',4],['Tak',4],['Dörr och fönster',3],['Flagga',2],['Blommor',3],['Egen lykta',3]];
 const SAML=[['mask','🪱','En mask'],['bagge','🪲','En skalbagge'],['sko','👞','En gammal sko'],['myror','🐜','Myror'],['guld','🪙','Guld'],['fjader','🪶','En hönsfjäder'],['ved','🪵','Ved'],['pang','💥','Pangblomma'],['stink','🧦','Stinkbomb'],['prutt','💨','Pruttbomb'],['raket','🚀','Raketskor'],['lampa','🔦','Ficklampa'],['lov_ek','🍂','Eklöv'],['lov_bjork','🍃','Björklöv'],['lov_lonn','🍁','Lönnlöv'],['snigel','🐌','En snigel'],['ekollon','🌰','Ett ekollon'],['kugg','⚙️','Kugghjul'],['skruv','🔩','En skruv'],['vante','🧤','En vante'],['knapp','🔘','En knapp'],['mjol','🌾','Mjölsäck'],['snosko','🥾','Snöskor'],['guldagg','🥚','Guldägg'],['brasa','🔥','Brasan'],['snacka','💬','Hjälpt en figur']];
-function flyIcon(ic){const el=document.createElement('div');el.className='flyi';el.textContent=ic;const r=$('heroB').getBoundingClientRect();el.style.left=innerWidth/2+'px';el.style.top=innerHeight/2-40+'px';document.body.appendChild(el);requestAnimationFrame(()=>{el.style.left=r.left+r.width/2+'px';el.style.top=r.top+r.height/2+'px';el.style.transform='translate(-50%,-50%) scale(.5)';el.style.opacity='.3'});setTimeout(()=>{el.remove();$('heroB').classList.add('new');snd([880,1320],.05)},950)}
-function collect(k){if(!S.saml)S.saml={};const ny=!S.saml[k];S.saml[k]=(S.saml[k]||0)+1;if(ny){const s=SAML.find(x=>x[0]===k);if(s){setTimeout(()=>flyIcon(s[1]),300)}}}
+function flyIcon(ic){const el=document.createElement('div');el.className='flyi';el.textContent=ic;document.body.appendChild(el);
+ const r=$('heroB').getBoundingClientRect(),sx=ox+(rx+.5)*T,sy=oy+(ry-.2)*T,ex=r.left+r.width/2,ey=r.top+r.height/2,mx=(sx+ex)/2-60,my=Math.min(sy,ey)-80;
+ el.style.left='0';el.style.top='0';
+ const k=[{transform:`translate(${sx}px,${sy}px) translate(-50%,-50%) scale(.3)`,opacity:0},{transform:`translate(${sx}px,${sy-50}px) translate(-50%,-50%) scale(2.2)`,opacity:1,offset:.25},{transform:`translate(${sx}px,${sy-50}px) translate(-50%,-50%) scale(2)`,opacity:1,offset:.45},{transform:`translate(${mx}px,${my}px) translate(-50%,-50%) scale(1.4)`,opacity:1,offset:.72},{transform:`translate(${ex}px,${ey}px) translate(-50%,-50%) scale(.6)`,opacity:.9}];
+ const a=el.animate(k,{duration:1500,easing:'ease-in-out',fill:'forwards'});
+ const tr=setInterval(()=>{const b=el.getBoundingClientRect();const sp=document.createElement('i');sp.className='spark';sp.style.left=b.left+b.width/2+'px';sp.style.top=b.top+b.height/2+'px';document.body.appendChild(sp);setTimeout(()=>sp.remove(),600)},60);
+ a.onfinish=()=>{clearInterval(tr);el.remove();const h=$('heroB');if(!(S.seen&&S.seen.inv)){h.classList.add('hint');$('heroH').hidden=false}h.classList.remove('got');void h.offsetWidth;h.classList.add('got','new');snd([880,1320],.05);setTimeout(()=>h.classList.remove('got'),800)}}
+function flyIconOld(ic){const el=document.createElement('div');el.className='flyi';el.textContent=ic;const r=$('heroB').getBoundingClientRect();el.style.left=innerWidth/2+'px';el.style.top=innerHeight/2-40+'px';document.body.appendChild(el);requestAnimationFrame(()=>{el.style.left=r.left+r.width/2+'px';el.style.top=r.top+r.height/2+'px';el.style.transform='translate(-50%,-50%) scale(.5)';el.style.opacity='.3'});setTimeout(()=>{el.remove();$('heroB').classList.add('new');snd([880,1320],.05)},950)}
+function collect(k){if(!S.saml)S.saml={};const ny=!S.saml[k];S.saml[k]=(S.saml[k]||0)+1;if(ny){const s=SAML.find(x=>x[0]===k);if(s){setTimeout(()=>flyIcon(s[1]),busy?50:300)}}}
 const ROCKS={1:[['mask','En mask! Den vinkar.'],['bagge','En skalbagge springer iväg!'],['sko','Oj, en gammal sko!'],['myror','Myror! Hej myror!'],[null,'Bara jord.']],
  2:[['snigel','En snigel! Den är jättelångsam.'],['ekollon','Ett ekollon! Ekorrar gillar sånt.'],['myror','Myror! De bär barr.'],[null,'Bara mossa.']],
  3:[['skruv','En skruv! Den kanske passar Bult.'],['bagge','En skalbagge!'],[null,'Bara grus.']],
@@ -1160,143 +1202,122 @@ const ROCKS={1:[['mask','En mask! Den vinkar.'],['bagge','En skalbagge springer 
 /* ---------- SCRIPTS ---------- */
 async function bod(e){
  const smed=e.id==='smedja',who=smed?'tor':'siv',key=smed?'lantern':'boots',skill=smed?'antal':'plus';
- const thing=smed?'lyktan':'stövlarna',title=smed?'Lyktverkstan':'Plusboden';
+ const thing=smed?'lyktan':'stövlarna',title=smed?'Bygg lyktan':'Sy stövlarna';
  const L=S[key];
- const train=async()=>{const r=await session({title,skill,need:5});if(!r.quit)await say(who,'Bra tränat! Du blir starkare för varje gång.',['Tack!'])};
- if(!smed&&!S.gate){await say(who,'Hej! Plusboden är stängd. Kom tillbaka när du har gått genom porten.',['Okej']);return}
- await say(who,smed?'Hej! Jag är björnen Max. Jag gör lyktor. Här bygger vi lyktor med tal.':'Hej! Jag är katten Grace. Jag syr stövlar med plus.',['Hej!']);
- if(smed&&S.wood>0&&(S.trav||0)<10){if(once('maxTrav')){await say('tor','Ved! Jag behöver 10 ved till en stor brasa. Den lyser upp byn och håller alla varma. Lägg veden på vedtraven utanför verkstan.',['Okej!']);pointTo('trav')}}
- if(smed&&S.wood>0&&(S.trav||0)>=10){const w=S.wood;await say('tor','Ved! Jag behöver ved till elden i verkstan. Jag ger 1 kristall för varje ved.',['Toppen!']);const o=numOpts(w,0,12);await ask('tor',`Du har ${w} ved. Hur många kristaller får du?`,o,o.indexOf(String(w)));S.wood=0;addCry(w);xp(2*w);sFan();burst(rx+.5,ry,20,['#7fe6ff','#fff']);await say('tor',`Tack! Här är ${w} kristaller.`,['Tack!'])}
- if(L>=3){if(await say(who,`${smed?'Lyktan':'Stövlarna'} är redan så bra de kan bli! Vill du träna ändå?`,['Ja, träna','Nej tack'])===0)await train();return}
+ const train=async()=>{const r=await session({title,skill,need:5});if(!r.quit)await say(who,'Tack för hjälpen!',['Tack!'])};
+ if(!smed&&!S.gate){await say(who,'Plusboden är stängd. Gå genom porten först.',['Okej']);return}
+ const hi=smed?'Jag bygger lyktor.':'Mjau! Jag syr stövlar.';
+ if(smed&&S.wood>0&&(S.trav||0)<10){if(once('maxTrav')){await say('tor','Ved! Lägg den på vedtraven. Med 10 ved blir det en stor brasa.',['Okej!']);pointTo('trav')}}
+ if(smed&&S.wood>0&&(S.trav||0)>=10){const w=S.wood;const o=numOpts(w,0,12);await ask('tor',`Ved! Jag ger 1 kristall per ved. Du har ${w}. Hur många kristaller får du?`,o,o.indexOf(String(w)));S.wood=0;addCry(w);xp(2*w);sFan();burst(rx+.5,ry,20,['#7fe6ff','#fff']);await say('tor',`Tack! Här är ${w} kristaller.`,['Tack!'])}
+ if(smed&&S.step===1&&L===1){
+  if(await say('tor','Jag bygger lyktor. Aj, mitt ben! Hjälper du mig att bära ved till elden?',['Ja, jag hjälper dig!','Inte nu'],'<div class="bigem">🪵 ➜ 🔥</div>')!==0)return;
+  const r=await dragTask({who:'tor',title:'Bär ved åt Max',q:'Dra 5 ved till elden.',n:5,item:'🪵',tot:8});if(r.quit)return;
+  S.lantern++;sFan();xp(15);ring(rx+.5,ry+.4,'#ffd23f');burst(rx+.5,ry,30,['#ff9a3c','#ffd23f','#fff'],4);save();hud();
+  await say('tor','Tack! Elden brinner. Nu lyser din lykta längre! Ekorren Olle i skogen behöver också hjälp.',['Jag går!']);
+  setStep(2);pointTo('ruth');return}
+ if(L>=3){if(await say(who,`${hi} ${smed?'Din lykta':'Dina stövlar'} är redan bäst! Vill du hjälpa mig ändå?`,['Ja, gärna!','Nej tack'])===0)await train();return}
  const cost=L===1?0:5;
- if(S.cry<cost){if(await say(who,`För nästa nivå behöver du ${cost} kristaller. Du har ${S.cry}. Leta i mörkret! Vill du träna ändå?`,['Ja, träna','Nej tack'])===0)await train();return}
- if(await say(who,`Vill du göra ${thing} bättre? Svara rätt på 5 frågor.${cost?` Det kostar ${cost} kristaller.`:''}`,['Ja!','Inte nu'])!==0)return;
+ if(S.cry<cost){if(await say(who,`${hi} Nästa nivå kostar ${cost} kristaller. Du har ${S.cry}. Vill du hjälpa mig ändå?`,['Ja, gärna!','Nej tack'])===0)await train();return}
+ if(await say(who,`${hi} ${smed?'Hjälper du mig att bygga en starkare lykta?':'Hjälper du mig att sy snabbare stövlar?'}${cost?` Det kostar ${cost} kristaller.`:''}`,['Ja, gärna!','Inte nu'])!==0)return;
  const r=await session({title,skill,need:5});if(r.quit)return;
  S.cry-=cost;S[key]++;sFan();xp(15);save();hud();
- await say(who,smed?`Klart! Lyktan är nu nivå ${S.lantern}. Den lyser längre i mörkret!`:`Klart! Stövlarna är nu nivå ${S.boots}. Nu springer du snabbare!`,['Wow!']);
- if(smed&&S.step===1){setStep(2);await say('tor','Följ stigen in i skogen. Där bor ekorren Olle. Han behöver hjälp.',['Jag går!'])}
- if(!smed&&S.step===7){setStep(8);await say('siv','Nu kan du gå till Brovakten vid floden. Följ stigen söderut.',['Jag går!'])}
+ const nxt=smed&&S.step===1?' Gå nu till ekorren Olle i skogen.':!smed&&S.step===7?' Gå nu till Brovakten vid floden.':'';
+ await say(who,(smed?'Klart! Lyktan lyser längre nu.':'Klart! Nu springer du snabbare.')+nxt,['Wow!']);
+ if(smed&&S.step===1){setStep(2);pointTo('ruth')}
+ if(!smed&&S.step===7){setStep(8);pointTo('bro')}
 }
 const SCRIPTS={
  async mo(){
   if(S.step===0){
-   await say('mo',`Hej ${S.name}! Jag är Mormor Maja, den äldsta ugglan i byn.`,['Hej!']);
-   await say('mo','Det är mörkt i hela landet. Fyra diamanter har försvunnit. En röd, en grön, en blå och en lila.',['Oj!'],`<div class="dias">${DIA.map(d=>`<i style="--c:${d[1]}"></i>`).join('')}</div>`);
-   await ask('mo','Vad har försvunnit?',['Diamanterna','Solen','Bollen'],0);
-   await say('mo','Bra läst! Du har en lykta. Den lyser lite runt dig.',['Okej']);
-   await say('mo','Gå till Lyktverkstan. Där kan du göra lyktan starkare. Då ser du mer.',['Ja!']);
-   await ask('mo','Vart ska du gå nu?',['Till Lyktverkstan','Till sjön','Hem och sova'],0);
-   await say('mo','Lyktverkstan har ett rött tak. Den ligger nära mig. Lycka till!',['Tack!']);
-   setStep(1);return}
+   await say('mo',`Hej ${S.name}! Mina fyra diamanter har försvunnit. Hjälper du mig att hitta dem?`,['Ja, jag hjälper dig!'],`<div class="dias">${DIA.map(d=>`<i style="--c:${d[1]}"></i>`).join('')}</div>`);
+   setStep(1);pointTo('smedja');return}
   if(S.final===1){
-   await say('mo',`${S.name}! Du har hittat alla fyra diamanterna!`,['Ja!'],`<div class="dias">${diaRow()}</div>`);
-   await say('mo','Lägg diamanterna i mina vingar. Titta, de lyser starkare och starkare...',['Vad händer?']);
+   await say('mo',`${S.name}! Du hittade alla fyra! Lägg dem i mina vingar.`,['Här!'],`<div class="dias">${diaRow()}</div>`);
    S.final=2;xp(100);addCry(10);sFan();shake=.5;for(let i=0;i<5;i++)setTimeout(()=>{burst(rx+.5+(Math.random()-.5)*4,ry-1+(Math.random()-.5)*2,40,['#ffd23f','#fff','#7fe6ff','#ff7ab0','#3fcf73'],6);ring(rx+.5,ry+.4,'#ffd23f')},i*300);
-   await say('narr','PLING! Alla fyra diamanter lyser! Ljuset sprider sig över hela landet.',['HURRA!']);
-   await say('mo','Tack! Du är en riktig Stigfinnare. Hela landet lyser tack vare dig.',['Tack själv!']);
-   await say('mo','Nu kan du bygga färdigt din koja och fylla samlarboken. Och res gärna tillbaka och träna!',['Det ska jag!']);
+   await say('mo','PLING! Hela landet lyser igen. Tack, Stigfinnare!',['HURRA!']);
    trait('kompis',2);return}
   if(S.final>=2){await say('mo','Diamanterna lyser så fint. Tack, Stigfinnare!',['Varsågod!']);return}
-  if(S.step>=10){await say('mo','Du hittade den röda diamanten! Tre diamanter finns kvar: en grön, en blå och en lila.',['Var då?']);await say('mo','Det magiska trädet har vaknat. Kliv in i hålet så reser du vidare. Det står ett här i byn också.',['Jag reser!']);return}
-  await say('mo','Tips: '+goalText()+'. Titta på kartan, den gula pricken visar vägen.',['Tack!']);
+  if(S.step>=10){await say('mo','Tre diamanter kvar! Gå in i det magiska trädet.',['Jag reser!']);return}
+  await say('mo',goalText()+'. Följ pilen!',['Tack!']);
  },
  smedja:bod,plusbod:bod,moa:figScript,frans:figScript,svea:figScript,greta:figScript,bo:figScript,bult:figScript,doris:figScript,greger:figScript,polly:figScript,eken:finalScript,ingrid:finalScript,henry:finalScript,
- async mohus(){maja('Det här är mitt hus! Det luktar nybakat bröd och kardemumma. Jag står på torget.',{force:1})},
- async well(){maja(pick(['Det är bara en gammal brunn. Här finns inget att göra.','Plums! En brunn. Här finns inget att hitta.']),{force:1})},
+ async mohus(){maja('Mitt hus! Det luktar nybakat bröd.',{force:1})},
+ async well(){maja(pick(['En gammal brunn. Här finns inget.','Plums! Bara en brunn.']),{force:1})},
  async lisa(){
-  if(await say('lisa','Mjau! Jag är katten Lisa. Jag älskar ord. Läs med mig, så får du 2 kristaller!',['Ja, läsa!','Inte nu'])!==0)return;
+  if(await say('lisa','Mjau! Jag älskar sagor. Läser du en med mig?',['Ja, gärna!','Inte nu'],'<div class="bigem">📖</div>')!==0)return;
   const r=await session({title:'Läs med Lisa',skill:'las',need:3});if(r.quit)return;
-  addCry(2);sFan();await say('lisa','Vad bra du läser! Här är 2 kristaller.',['Tack!']);
+  addCry(2);sFan();await say('lisa','Bra läst! Här är 2 kristaller.',['Tack!']);
  },
  async ruth(){
-  if(S.step<2){await say('ruth','Hej! Prata med Mormor Maja i byn först.',['Okej']);return}
+  if(S.step<2){await say('ruth','Hej! Prata med Mormor Maja först.',['Okej']);return}
   if(S.step===2){
-   await say('ruth','Hej! Jag heter Olle. Hjälp! Jag har tappat mina svampar i mörkret.',['Oj då!']);
-   await say('ruth','Jag hade tre svampar i min korg. Nu är korgen tom.',['Jag hjälper dig!']);
-   await ask('ruth','Hur många svampar tappade Olle?',['3','2','5'],0);
-   await say('ruth','Ja! Svamparna är till min farmors soppa. Leta i skogen. Svamparna har röd hatt med vita prickar.',['Jag letar!'],dots(1,'mu'));
+   await say('ruth','Hej! Jag har tappat tre svampar i skogen. Hittar du dem?',['Ja, jag letar!'],dots(3,'mu'));
    setStep(S.mush>=3?4:3);return}
-  if(S.step===3){await say('ruth',`Du har hittat ${S.mush} svampar. Jag behöver 3. Leta mer i mörkret!`,['Okej']);return}
+  if(S.step===3){await say('ruth',`Du har ${S.mush} av 3 svampar. Leta mer!`,['Okej'],dots(S.mush,'mu'));return}
   if(S.step===4){
-   await say('ruth','Du hittade dem! Kan vi räkna dem tillsammans?',['Ja!']);
-   await ask('ruth','Hur många svampar har du?',['3','4','2'],0,dots(3,'mu'));
+   await ask('ruth','Du hittade dem! Hur många har du?',['3','4','2'],0,dots(3,'mu'));
    addCry(3);xp(20);sFan();setTimeout(()=>trait('kompis'),600);
-   await say('ruth','Tack! Här får du 3 kristaller.',['Tack!']);
-   await say('ruth','Nu ska du gå till Stenvakten vid muren. Han vaktar porten österut.',['Hej då!']);
-   setStep(5);return}
-  await say('ruth','Mina svampar luktar så gott! Lycka till på ditt äventyr!',['Hej då!']);
+   await say('ruth','Tack! Här får du 3 kristaller. Gå nu till Stenvakten vid muren.',['Hej då!']);
+   setStep(5);pointTo('sten');return}
+  await say('ruth','Tack för svamparna! Lycka till!',['Hej då!']);
  },
  async sten(){
-  if(S.gate){await say('sten','Porten är öppen. Gå vidare, vän!',['Tack!']);return}
-  if(S.step<5){await say('sten','Jag är Stenvakten. Hjälp ekorren Olle i skogen först. Sen kan du komma hit.',['Okej']);return}
-  await say('sten','Jag är Stenvakten. Jag vaktar muren.',['Hej!']);
-  await say('sten','Bara den som kan talen får gå genom porten.',['Jag kan talen!']);
-  await ask('sten','Vad vaktar Stenvakten?',['Muren','Floden','Svamparna'],0);
-  if(await say('sten','Nu får du fem frågor. Svarar du rätt på fyra, så öppnar jag porten.',['Jag är redo!','Jag vill träna först'])!==0){await say('sten','Klokt! Träna i Lyktverkstan och kom tillbaka.',['Okej']);return}
-  const r=await session({title:'Stenvaktens prov',skill:'antal',trial:true,levels:[1,2,3,4,5]});if(r.quit)return;
-  if(r.right>=4){S.gate=1;xp(40);sFan();setStep(6);await say('sten',`${r.right} rätt av 5! Porten är öppen. Du kan talen!`,['Hurra!']);await say('sten','Gå över ängen. Där bor kaninen Alice.',['Tack!'])}
-  else{sBad();await say('sten',`Du fick ${r.right} rätt. Du behöver 4. Träna i Lyktverkstan och försök igen. Du klarar det!`,['Okej'])}
+  if(S.gate){await say('sten','Porten är öppen!',['Tack!']);return}
+  if(S.step<5){await say('sten','Jag är Stenvakten. Hjälp ekorren Olle först.',['Okej']);return}
+  if(await say('sten','Porten är låst. Lös mina 5 gåtor, så öppnar jag!',['Jag är redo!','Inte än'],'<div class="bigem">🔒🚪</div>')!==0)return;
+  const r=await session({title:'Stenvaktens gåtor',skill:'antal',trial:true,levels:[1,2,3,4,5]});if(r.quit)return;
+  if(r.right>=4){S.gate=1;xp(40);sFan();setStep(6);await say('sten',`${r.right} rätt av 5! Porten är öppen. Gå till kaninen Alice på ängen.`,['Hurra!']);pointTo('pelle')}
+  else{sBad();await say('sten',`${r.right} av 5. Du behöver 4. Försök igen!`,['Okej'])}
  },
  async pelle(){
   if(S.step===6){
-   await say('pelle','Hej! Jag är kaninen Alice. Jag odlar morötter. Här på ängen räknar vi plus.',['Hej!']);
-   await say('pelle','Jag hade 3 morötter. Sen hittade jag 2 till.',['Coolt!'],`<div class="two">${dots(3,'ca')}<em>+</em>${dots(2,'ca')}</div>`);
-   await ask('pelle','Hur många morötter har Alice nu?',['5','4','6'],0);
-   await say('pelle','Rätt! Det heter plus. 3 plus 2 är 5.',['Okej']);
-   await say('pelle','Bron över floden har en vakt. Hon släpper bara fram den som kan plus.',['Oj!']);
-   await say('pelle','Gå till Plusboden först. Där tränar du plus och får snabbare stövlar.',['Ja!']);
-   await ask('pelle','Vad får du i Plusboden?',['Snabbare stövlar','En katt','Mer mörker'],0);
-   setStep(7);return}
-  await say('pelle',S.step<6?'Hej! Hur kom du hit? Porten är ju stängd!':'Tips: '+goalText()+'.',['Tack!']);
+   await ask('pelle','Hej! Jag har 3 morötter och hittar 2 till. Hur många blir det?',['5','4','6'],0,`<div class="two">${dots(3,'ca')}<em>+</em>${dots(2,'ca')}</div>`);
+   await say('pelle','Rätt! 3 plus 2 är 5. Gå till Plusboden. Där får du snabbare stövlar.',['Ja!']);
+   setStep(7);pointTo('plusbod');return}
+  await say('pelle',S.step<6?'Hej! Hur kom du hit?':goalText()+'. Följ pilen!',['Tack!']);
  },
  async bro(){
-  if(S.bridge){await say('bro','Bron är öppen. Gå försiktigt!',['Tack!']);return}
-  if(S.step<8){await say('bro','Jag är uttern Molly. Jag vaktar bron. Gör dina stövlar snabbare i Plusboden först.',['Okej']);return}
-  await say('bro','Hej! Jag är uttern Molly. Jag simmar i floden och vaktar bron. Bakom bron står en gyllen kista.',['Vad finns i den?']);
-  await say('bro','Ingen vet! Men den lyser. Bara den som kan plus får gå över bron.',['Jag kan plus!']);
-  await ask('bro','Vad står bakom bron?',['En gyllen kista','Ett hus','En häst'],0);
-  if(await say('bro','Fem plusfrågor. Fyra rätt, så öppnar jag bron.',['Jag är redo!','Jag vill träna först'])!==0){await say('bro','Bra! Träna i Plusboden och kom tillbaka.',['Okej']);return}
-  const r=await session({title:'Brovaktens prov',skill:'plus',trial:true,levels:[1,2,3,4,5]});if(r.quit)return;
+  if(S.bridge){await say('bro','Bron är öppen!',['Tack!']);return}
+  if(S.step<8){await say('bro','Jag är uttern Molly. Gå till Plusboden först.',['Okej']);return}
+  if(await say('bro','Bakom bron står en gyllene kista. Lös mina 5 gåtor, så öppnar jag bron!',['Jag är redo!','Inte än'],'<div class="bigem">🌉 ➜ 🧰</div>')!==0)return;
+  const r=await session({title:'Brovaktens gåtor',skill:'plus',trial:true,levels:[1,2,3,4,5]});if(r.quit)return;
   if(r.right>=4){S.bridge=1;xp(40);sFan();setStep(9);await say('bro',`${r.right} rätt av 5! Bron är öppen. Gå och öppna kistan!`,['Hurra!'])}
-  else{sBad();await say('bro',`Du fick ${r.right} rätt. Du behöver 4. Träna i Plusboden och försök igen!`,['Okej'])}
+  else{sBad();await say('bro',`${r.right} av 5. Du behöver 4. Försök igen!`,['Okej'])}
  },
  async portal(e){
-  if(!portalOn()){S.treeSeen=1;maja('Ett magiskt träd! Det finns ett i varje del av skogen. Med träden kan du resa mellan delarna. Men det här sover. Det vaknar när du hittar den stora röda diamanten.',{force:1,vis:"<i class=\"dia\" style=\"--c:#ff4d5e;width:22px;height:22px;vertical-align:middle;margin-left:6px\"></i>"});return}
-  if(!S.portalSeen){S.portalSeen=1;S.treeSeen=1;maja('Ett magiskt träd! Det finns ett i varje del av skogen. Hitta nästa träd, så kan du resa fram och tillbaka mellan dem.',{force:1,gap:30})}
+  if(!portalOn()){S.treeSeen=1;maja('Ett magiskt träd! Det sover. Det vaknar när du hittar den röda diamanten.',{force:1,vis:"<i class=\"dia\" style=\"--c:#ff4d5e;width:22px;height:22px;vertical-align:middle;margin-left:6px\"></i>"});return}
+  if(!S.portalSeen){S.portalSeen=1;S.treeSeen=1;maja('Ett magiskt träd! Med träden reser du mellan delarna.',{force:1,gap:30})}
   const z=await openPortal();if(z)await travel(z);
  },
  async koja(){
-  if(S.koja>=KOJA.length){await say('narr','Din koja är färdig! Den är den finaste i hela Tallby.',['Min koja!']);return}
-  if(S.koja===0)await say('narr','Här får du bygga en egen koja! Du betalar med kristaller. En del i taget.',['Coolt!']);
+  if(S.koja>=KOJA.length){await say('narr','Din koja är färdig!',['Min koja!']);return}
+  if(S.koja===0)await say('narr','Här bygger du en egen koja! Du betalar med kristaller.',['Coolt!']);
   const[n,c]=KOJA[S.koja];
-  if(S.cry<c){await say('narr',`Nästa del är: ${n}. Den kostar ${c} kristaller. Du har ${S.cry}. Leta fler kristaller!`,['Okej']);return}
-  if(await say('narr',`Nästa del är: ${n}. Den kostar ${c} kristaller. Du har ${S.cry}. Vill du bygga?`,['Ja, bygg!','Inte nu'])!==0)return;
+  if(S.cry<c){await say('narr',`${n} kostar ${c} kristaller. Du har ${S.cry}.`,['Okej']);return}
+  if(await say('narr',`${n} kostar ${c} kristaller. Bygga?`,['Ja, bygg!','Inte nu'])!==0)return;
   S.cry-=c;S.koja++;sFan();shake=.3;burst(10.5,23.5,36,['#c8955a','#ffd23f','#fff','#7fe6ff'],5);ring(10.5,23.8,'#ffd23f');floatT(10.5,22.4,n+'!','#ffd23f');xp(8);
   if(S.koja===1)trait('stark');
-  await say('narr',`Du byggde: ${n}! Kojan har nu ${S.koja} av ${KOJA.length} delar.`,['Snyggt!']);
+  await say('narr',`${n} klart! ${S.koja} av ${KOJA.length} delar.`,['Snyggt!']);
  },
  async broken(e){
   const key=tk(e.id);
-  if(e.fixed){await say('narr','Vagnen rullar fint nu. Den du lagade!',['Toppen!']);return}
-  if(!S.belt){await say('narr','En trasig vagn. Ett hjul har ramlat av. Med verktyg skulle du kunna laga den.',['Okej']);return}
-  await say('narr','En trasig vagn! Du har ett verktygsbälte. Vagnen ska ha 4 hjul.',['Jag lagar den!']);
-  await ask('narr','Ett hjul har ramlat av. Hur många hjul sitter kvar?',['3','4','2'],0);
+  if(e.fixed){await say('narr','Vagnen rullar fint nu!',['Toppen!']);return}
+  if(!S.belt){await say('narr','En trasig vagn. Med verktyg kan du laga den.',['Okej']);return}
+  await ask('narr','En trasig vagn! Den ska ha 4 hjul. Ett har ramlat av. Hur många sitter kvar?',['3','4','2'],0);
   e.fixed=1;(S.fixed=S.fixed||{})[key]=1;addCry(4);xp(10);sFan();burst(e.x+.5,e.y+.3,24,['#ffd23f','#fff','#7fe6ff'],4);floatT(e.x+.5,e.y-.4,'Lagad! +4','#ffd23f');
-  await say('narr','Pang, bom, klart! Vagnen är lagad. Du fick 4 kristaller.',['Hurra!']);trait('kompis');
+  await say('narr','Pang, bom, klart! Du fick 4 kristaller.',['Hurra!']);trait('kompis');
  },
- async anthill(){maja('En stor myrstack. Tusen myror springer omkring. De bär barr och pinnar. Alla hjälps åt!',{force:1})},
- async bigstone(){maja('En jättestor sten. Den rör sig inte en millimeter. Grävlingen Greta vet kanske hur man flyttar den.',{force:1})},
- async bageri(){maja('Bageriet luktar kanelbullar! Men bagaren har inget mjöl. Kvarnen står still.',{force:1})},
- async fruktstand(){maja('Fruktståndet har äpplen, päron och plommon. Grisen Greger säljer dem på torget.',{force:1})},
- async tyger(){maja('Tygboden har tyger i alla färger. Röd, gul, blå och grön. Och en vante som saknar sin kompis.',{force:1})},
- async kvarn(){maja(S.zp[4].fin?'Kvarnen snurrar och maler mjöl. Det dammar vitt överallt!':'Kvarnen står still. Hästen Henry står vid dörren.',{force:1})},
- async cave(){maja('Minusberget. Porten in i berget är stängd. Här bor minus. Det kommer i nästa kapitel!',{force:1})},
+ async anthill(){maja('En myrstack! Alla myror hjälps åt.',{force:1})},
+ async bigstone(){maja('En jättesten! Grävlingen Greta vet hur man flyttar den.',{force:1})},
+ async bageri(){maja('Bageriet har inget mjöl. Kvarnen står still.',{force:1})},
+ async fruktstand(){maja('Äpplen och päron! Grisen Greger säljer dem.',{force:1})},
+ async tyger(){maja('Tyger i alla färger! Och en vante utan kompis.',{force:1})},
+ async kvarn(){maja(S.zp[4].fin?'Kvarnen snurrar och maler mjöl!':'Kvarnen står still. Prata med hästen Henry.',{force:1})},
+ async cave(){maja('Minusberget. Det öppnar i nästa kapitel!',{force:1})},
  async dchest(e){
   ents=ents.filter(x=>x!==e);S.taken.push(tk(e.id));S.diamond=1;S.dia=Math.max(S.dia,1);S.unlock=Math.max(S.unlock,2);sFan();xp(50);addCry(5);
-  await say('narr','Du öppnar den gyllene kistan...',['Vad finns där?']);
-  await say('narr','Den röda diamanten! Den lyser varmt i din hand. Lyktan lyser längre nu.',['Wow!'],diaV(0));
-  await say('narr','Du fick också 5 kristaller. Diamant 1 av 4! Tallby är klart.',['Hurra!']);
-  await say('narr','Titta! Det gamla trädet där borta lyser lila. Ett magiskt träd har vaknat. Gå in i det, så reser du till Myrstigen.',['Spännande!']);
+  await say('narr','Den röda diamanten! Diamant 1 av 4. Du fick också 5 kristaller.',['Wow!'],diaV(0));
+  await say('narr','Det magiska trädet har vaknat! Gå in i det, så reser du till Myrstigen.',['Jag går!']);
   setStep(10);
  },
  async chest(e){
@@ -1308,41 +1329,34 @@ const SCRIPTS={
   const kind=ZID===2&&!S.snow?'snow':n<=2?(COS.length?'cos':'cry'):roll<.28?'cry':roll<.45?'stink':roll<.6?'prutt':roll<.8&&COS.length?'cos':'star';
   const quick=n>1&&kind!=='snow';const CS=(w,t,o)=>quick?Promise.resolve(0):say(w,t,o);
   if(!quick)await CS('narr','Du öppnar kistan... Vad finns i den?',['Titta!']);
-  if(kind==='snow'){S.snow=1;xp(10);sFan();collect('snosko');await CS('narr','Snöskor! Med dem går du snabbt i snön. Utan dem är snön djup och seg.',['Perfekt!']);setTimeout(()=>maja('Snöskor! Precis vad man behöver i snögläntan.',{force:1}),400)}
+  if(kind==='snow'){S.snow=1;xp(10);sFan();collect('snosko');await CS('narr','Snöskor! Nu går du snabbt i snön.',['Perfekt!'])}
   else if(kind==='cos'){const c=COS[0];S[c[0]]=1;xp(10);sFan();flyers.push({it:'cry',x:e.x+.5,y:e.y,m:0});await CS('narr',`Wow! ${c[1][0].toUpperCase()+c[1].slice(1)}! Du tar på dig den direkt.`,['Snyggt!']);trait('stark')}
   else if(kind==='cry'){const k=ri(2,4);addCry(k);xp(10);sFan();for(let j=0;j<k;j++)setTimeout(()=>flyers.push({it:'cry',x:e.x+.5+(Math.random()-.5),y:e.y+.3,m:0}),j*120);floatT(e.x+.5,e.y-.4,`+${k} kristaller`,'#7fe6ff');await CS('narr',`Kistan gnistrar! ${k} kristaller!`,['Toppen!']);trait('stark')}
-  else if(kind==='stink'){collect('stink');if(once('stinkM'))setTimeout(()=>maja('Usch! Jag känner lukten ända hit!',{force:1}),300);stinkUntil=tm+10;cloud(e.x+.5,e.y+.3,26,'#7bd35a');snd([300,240,180,140],.12,'triangle');floatT(e.x+.5,e.y-.4,'USCH!','#9be36b');await CS('narr','USCH! En stinkbomb! Det luktar som gamla strumpor och sur mjölk.',['Fy!','Haha!']);if(!quick)await say('narr','Det går över. Ibland är kistor lite busiga!',['Okej'])}
-  else if(kind==='prutt'){collect('prutt');if(once('pruttM'))setTimeout(()=>maja('Hihi! Ursäkta mig, sa kistan.',{force:1}),300);sFart();cloud(e.x+.5,e.y+.3,18,'#c9a0e8');floatT(e.x+.5,e.y-.4,'PRRRT!','#e0b0ff');await CS('narr','PRRRRRT! En pruttbomb! Alla fåglar i skogen flyger iväg.',['Haha!','Oj!']);if(fol&&!quick)await CS('ivar','Hihi! Det var inte jag!',['Haha!'])}
+  else if(kind==='stink'){collect('stink');if(once('stinkM'))setTimeout(()=>maja('Usch! Jag känner lukten ända hit!',{force:1}),300);stinkUntil=tm+10;cloud(e.x+.5,e.y+.3,26,'#7bd35a');snd([300,240,180,140],.12,'triangle');floatT(e.x+.5,e.y-.4,'USCH!','#9be36b');await CS('narr','USCH! En stinkbomb! Det luktar gamla strumpor.',['Fy!'])}
+  else if(kind==='prutt'){collect('prutt');if(once('pruttM'))setTimeout(()=>maja('Hihi! Ursäkta mig, sa kistan.',{force:1}),300);sFart();cloud(e.x+.5,e.y+.3,18,'#c9a0e8');floatT(e.x+.5,e.y-.4,'PRRRT!','#e0b0ff');await CS('narr','PRRRRRT! En pruttbomb!',['Haha!']);if(fol&&!quick)await CS('ivar','Hihi! Det var inte jag!',['Haha!'])}
   else{const k=pick(Object.keys(TRAITS));xp(10);sFan();await CS('narr',`En egenskapsstjärna! Den gör dig mer ${TRAITS[k].n.toLowerCase()}.`,['Coolt!']);trait(k,2)}
  },
  async ivar(e){
   if(S.ivar===0){
-   await say('narr','En liten igelkott sitter ensam vid stigen. Han tittar ner i marken.',['Gå fram']);
-   await say('ivar','Hej... Jag heter Ivar. Ingen vill leka med mig.',['Oj']);
-   await ask('ivar','Hur känner sig Ivar?',['Ensam','Arg','Hungrig'],0);
-   const i=await say('ivar','Vad vill du säga till Ivar?',['Vill du vara med mig?','Hej då.']);
-   if(i===0){S.ivar=1;sFan();await say('ivar','Verkligen? Tack! Du är snäll. Kom gärna tillbaka och prata!',['Det lovar jag!']);trait('kompis')}
-   else{await say('narr','Ivar tittar ner i marken igen.',['Hmm']);await ask('narr','Hur tror du att Ivar känner sig nu?',['Ledsen','Glad','Arg'],0);await say('narr','Det är lätt att göra fel ibland. Du kan alltid gå tillbaka och prata med Ivar.',['Okej'])}
+   const i=await say('ivar','Hej... Jag heter Ivar. Ingen vill leka med mig.',['Vill du vara med mig?','Hej då.']);
+   if(i===0){S.ivar=1;sFan();await say('ivar','Verkligen? Tack! Du är snäll.',['Kom!']);trait('kompis')}
+   else{await say('narr','Ivar ser ledsen ut. Du kan alltid gå tillbaka till honom.',['Okej'])}
    return}
   if(S.ivar===1){
-   await say('ivar','Hej igen! Vet du vad som hände igår? Jag ramlade på rasten. Alla skrattade.',['Åh nej!']);
-   await ask('ivar','Vad gör en bra kompis när någon ramlar?',['Hjälper upp','Skrattar också','Går därifrån'],0);
-   S.ivar=2;sFan();await say('ivar','Ja! Det var precis vad jag ville. Du är en bra kompis.',['Tack!']);trait('kompis');return}
+   await ask('ivar','Hej igen! Jag ramlade på rasten. Alla skrattade. Vad gör en bra kompis?',['Hjälper upp','Skrattar också','Går därifrån'],0);
+   S.ivar=2;sFan();await say('ivar','Ja! Du är en bra kompis.',['Tack!']);trait('kompis');return}
   if(S.ivar===2){
-   if(await say('ivar','Får jag följa med dig på äventyret? Jag är bra på att hitta saker!',['Ja, kom!','Inte nu'])!==0){await say('ivar','Okej! Jag väntar här.',['Hej då!']);return}
+   if(await say('ivar','Får jag följa med dig? Jag hittar saker!',['Ja, kom!','Inte nu'])!==0){await say('ivar','Okej! Jag väntar här.',['Hej då!']);return}
    S.ivar=3;ents=ents.filter(x=>x.id!=='ivar');fol={x:e.x,y:e.y,face:1,walk:0};trail.length=0;trail.push([e.x,e.y],[px,py]);
    sFan();burst(e.x+.5,e.y+.4,30,['#ff7ab0','#ffd23f','#fff'],4);ring(e.x+.5,e.y+.4,'#ff7ab0');
-   await say('ivar','JIPPI! Nu är vi kompisar på riktigt!',['Kom då!']);trait('kompis',2);toast('Ivar följer med dig! Tryck på honom för att prata.');return}
+   await say('ivar','JIPPI! Nu är vi kompisar på riktigt!',['Kom då!']);trait('kompis',2);toast('Ivar följer med dig!');return}
  },
  async gabriel(){
   if(S.henq===0){
-   await say('gabriel','Hej! Jag är geten Gabriel. Jag har ett hönshus.',['Hej!']);
-   await say('gabriel','Oj oj oj! Mina tre höns har rymt. Nu är hönshuset tomt.',['Oj!']);
-   await ask('gabriel','Hur många höns har rymt?',['3','2','5'],0);
-   await say('gabriel','Spring fram till hönsen så fångar du dem. Bär dem till hönshuset bredvid mig. Du får 1 kristall för varje höna.',['Jag hjälper dig!']);
+   await say('gabriel','Hej! Mina tre höns har rymt! Fånga dem och bär dem till hönshuset.',['Jag hjälper dig!'],dots(3,'hen'));
    S.henq=1;pointTo('coop');return}
-  if(S.carry>0){await say('gabriel','Mina höns! Bär dem in i hönshuset bredvid mig. Följ pilen!',['Okej!']);pointTo('coop');return}
-  if(S.henq===1)await say('gabriel',`${S.hensDone} av 3 höns är hemma. De vita prickarna på kartan är höns!`,['Jag letar!']);
+  if(S.carry>0){await say('gabriel','Mina höns! Bär dem till hönshuset. Följ pilen!',['Okej!']);pointTo('coop');return}
+  if(S.henq===1)await say('gabriel',`${S.hensDone} av 3 höns är hemma. Leta i byn!`,['Jag letar!']);
   else await say('gabriel','Mina höns värper guldägg nu! Tack igen!',['Kluck!']);
  },
  async coop(){
@@ -1353,28 +1367,26 @@ const SCRIPTS={
    S.hensDone+=c;S.carry=0;addCry(c);xp(5*c);sFan();burst(14.5,25,22,['#ffffff','#7fe6ff','#ffd23f'],4);floatT(14.5,24.2,`Höns hemma: ${S.hensDone} av 3`,'#fff');
    await say('narr',`Hönsen hoppar in i hönshuset. Du får ${c} ${c>1?'kristaller':'kristall'}.`,['Kluck!']);
    if(S.hensDone>=3){S.henq=2;shake=.4;addCry(5);xp(15);collect('guldagg');ring(14.5,25.3,'#ffd23f');burst(14.5,24.8,40,['#ffd23f','#fff7c0','#fff'],5);
-    await say('narr','Alla tre höns är hemma! De kacklar och dansar... och PLOPP! Ett guldägg!',['Ett guldägg!']);
-    await say('gabriel','Wow! Det har aldrig hänt förut. Guldägget är värt 5 kristaller. Du är en riktig kompis!',['Kluck kluck!']);trait('kompis')}
+    await say('gabriel','Alla tre är hemma! Och PLOPP, ett guldägg! Det är värt 5 kristaller.',['Kluck kluck!']);trait('kompis')}
    return}
-  maja(S.hensDone>=3?'Hönsen är hemma och värper guldägg!':`Hönshuset är tomt. ${S.hensDone} av 3 höns är hemma. Fånga hönsen i byn!`,{force:1});
+  maja(S.hensDone>=3?'Hönsen är hemma och värper guldägg!':`${S.hensDone} av 3 höns är hemma. Fånga resten!`,{force:1});
  },
  async trav(){
   const t=S.trav||0;
-  if(S.wood===0){maja(t>=10?'Brasan värmer och lyser upp hela byn!':`Björnen Max vill ha 10 ved till en stor brasa som lyser upp byn. Nu finns ${t} av 10.`,{force:1});return}
-  if(t>=10){maja('Vedtraven är full! Björnen Max i Lyktverkstan köper resten av veden.',{force:1});return}
+  if(S.wood===0){maja(t>=10?'Brasan värmer och lyser upp hela byn!':`Max vill ha 10 ved till en brasa. Nu finns ${t} av 10.`,{force:1});return}
+  if(t>=10){maja('Vedtraven är full! Max köper resten.',{force:1});return}
   const n=Math.min(S.wood,10-t);
   if(t>0){const o=numOpts(t+n,0,12);await ask('narr',`Vedtraven har ${t} ved. Du lägger på ${n}. Hur många blir det?`,o,o.indexOf(String(t+n)))}
   else{const o=numOpts(n,0,12);await ask('narr','Hur många ved lägger du på vedtraven?',o,o.indexOf(String(n)),dots(n,'wood'))}
   S.wood-=n;S.trav=t+n;addCry(n);xp(2*n);sFan();burst(10.5,17.3,20,['#8a5a30','#e8c08a','#7fe6ff'],4);floatT(10.5,16.4,`Vedtrav ${S.trav} av 10`,'#e8c08a');
   await say('tor',`Tack! Här får du ${n} ${n>1?'kristaller':'kristall'}, en för varje ved.`,['Tack!']);
   if(S.trav>=10){S.fire=1;shake=.4;addCry(3);xp(15);collect('brasa');ring(10.9,17.5,'#ff9a3c');burst(10.9,17.2,40,['#ff9a3c','#ffd23f','#fff'],5);
-   await say('tor','10 ved! Nu tänder jag en stor brasa. FRASS!',['Wow!']);
+   await say('tor','10 ved! FRASS! Nu brinner en stor brasa. Hela byn blir ljus!',['Wow!']);
    for(let y=8;y<=28;y++)for(let x=2;x<=24;x++)if(Math.hypot(x-10.5,(y-18)*1.2)<10)explored[I(x,y)]=1;
-   await say('tor','Nu är det varmt och ljust i hela byn. Tack!',['Varsågod!']);
-   if(S.lantern<3){S.lantern++;sFan();await say('tor',`Jag tände din lykta i brasan. Nu lyser den starkare! Lyktan är nivå ${S.lantern}.`,['Wow!'])}
-   else{addCry(5);await say('tor','Här får du 5 kristaller till som tack!',['Tack!'])}
-   await say('narr','Brasan lyser upp byn, så du ser mer av kartan. Du fick också 3 kristaller.',['Hurra!']);trait('stark')}
-  else if(S.wood>0)await say('tor','Vedtraven är full. Resten av veden köper jag i verkstan.',['Okej'])
+   if(S.lantern<3){S.lantern++;sFan();await say('tor','Tack! Jag tände din lykta i brasan. Nu lyser den starkare!',['Wow!'])}
+   else{addCry(5);await say('tor','Tack! Här får du 5 kristaller!',['Tack!'])}
+   trait('stark')}
+  else if(S.wood>0)await say('tor','Vedtraven är full. Resten köper jag i verkstan.',['Okej'])
  },
  async ivarF(){
   const cr=ents.filter(x=>x.it==='cry'&&!(x.hidden&&!S.glass)).map(x=>[x,Math.hypot(x.x-px,x.y-py)]).sort((a,b)=>a[1]-b[1])[0];
@@ -1382,17 +1394,17 @@ const SCRIPTS={
   await say('ivar',pick(['Vad roligt att vi är kompisar!','Du är jättebra på att räkna.','Jag är inte rädd för mörkret när du är med.','Vet du vad? Jag har aldrig haft en kompis förut.','Kom, vi utforskar mer!']),['Tack Ivar!']);
  }};
 async function interact(e){
- if(busy)return;busy=true;path=[];hud();
- try{if(e.kind==='npc'&&S.carry>0&&!(S.seen&&S.seen.toldHen)&&e.id!=='gabriel'){once('toldHen');await say(e.id,`Haha, du har ${S.carry>1?S.carry+' höns':'en höna'} på huvudet! Bär ${S.carry>1?'dem':'den'} till det tomma hönshuset hos geten Gabriel${ZID===1?'. Följ pilen!':' i Tallby.'}`,['Okej!']);pointTo('coop')}
-  else if(e.kind==='npc'&&S.wood>0&&!(S.seen&&S.seen.toldWood)&&(S.trav||0)<10&&e.id!=='tor'){once('toldWood');await say(e.id,`Du bär på ved! Lägg den på vedtraven vid Lyktverkstan${ZID===1?'. Följ pilen!':' i Tallby.'}`,['Okej!']);pointTo('trav')}
-  const f=SCRIPTS[e.id]||SCRIPTS[e.kind];if(f)await f(e)}catch(err){console.error(err)}
- finally{closeDlg();$('ex').hidden=true;busy=false;save();hud()}
+ if(busy)return;busy=true;path=[];hud();inInter++;skipAll=false;
+ try{if(e.kind==='npc'&&S.carry>0&&!(S.seen&&S.seen.toldHen)&&e.id!=='gabriel'){once('toldHen');await say(e.id,`Haha, ${S.carry>1?S.carry+' höns':'en höna'} på huvudet! Bär till hönshuset${ZID===1?'. Följ pilen!':' i Tallby.'}`,['Okej!']);pointTo('coop')}
+  else if(e.kind==='npc'&&S.wood>0&&!(S.seen&&S.seen.toldWood)&&(S.trav||0)<10&&e.id!=='tor'){once('toldWood');await say(e.id,`Ved! Lägg den på vedtraven${ZID===1?'. Följ pilen!':' i Tallby.'}`,['Okej!']);pointTo('trav')}
+  const f=SCRIPTS[e.id]||SCRIPTS[e.kind];if(f)await f(e)}catch(err){if(err!==ABORT)console.error(err)}
+ finally{inInter--;skipAll=false;closeDlg();$('ex').hidden=true;if(dgRes)dgRes({quit:true});busy=false;save();hud()}
 }
 
 for(const b of document.querySelectorAll('.spk'))b.innerHTML=SPK;
 /* ---------- PANELS ---------- */
 const lvBar=(n,m=3)=>`<span class="lv">${Array.from({length:m},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
-function openInv(){
+function openInv(){once('inv');$('heroB').classList.remove('hint');$('heroH').hidden=true;
  busy=true;$('inv').hidden=false;document.body.classList.add('inv');
  const c=$('heroC').getContext('2d');c.clearRect(0,0,240,280);person(c,120,265,12,heroLook(),0);
  const r=RACES[S.race];$('invN').textContent=S.name;$('invL').textContent=`${r.n} · Nivå ${lvl()} · ${S.xp} XP`;
@@ -1438,9 +1450,11 @@ $('rnd').addEventListener('click',rndName);$('nm').addEventListener('input',()=>
 racesEl.addEventListener('click',()=>{if(autoName){const n=pick(PRE)+NOUN[chosen];$('nm').value=n.charAt(0).toUpperCase()+n.slice(1)}});
 {const n=pick(PRE)+NOUN[chosen];$('nm').value=n.charAt(0).toUpperCase()+n.slice(1)}
 addEventListener('pagehide',()=>{if(started)save()});document.addEventListener('visibilitychange',()=>{if(started&&document.hidden)save()});
-const saved=loadSaved();if(saved){$('contB').hidden=false;$('goB').textContent='Nytt äventyr'}
-function begin(){drawGoalFace();$('start').hidden=true;started=true;markExplored();zoneBanner();for(let y=START[1]-5;y<=START[1]+5;y++)for(let x=START[0]-6;x<=START[0]+6;x++)if(Math.hypot(x-START[0],(y-START[1])*1.3)<5.5)explored[I(x,y)]=1;hud();save();try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
-$('goB').addEventListener('click',()=>{S=fresh();for(const k in ZC)delete ZC[k];enterZone(1,[11,21]);S.race=chosen;S.name=($('nm').value.trim()||'Hjälten').slice(0,16);begin();setTimeout(()=>toast('Hej! Tryck där du vill gå. Kom till mig på torget!'),400)});
+addEventListener('popstate',()=>{if(!started)return;history.pushState({stig:1},'');save();maja('Du är kvar i spelet!\nAllt är sparat.',{force:1,gap:0})});
+addEventListener('pagehide',()=>{if(started)save()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&started)save()});
+const saved=loadSaved();if(saved){$('contB').hidden=false;$('goB').textContent='Nytt äventyr';$('goB').className='sec';$('contB').className='';$('contB').parentNode.insertBefore($('contB'),$('goB'))}
+function begin(){drawGoalFace();$('start').hidden=true;started=true;markExplored();if(S.step>0)zoneBanner();for(let y=START[1]-5;y<=START[1]+5;y++)for(let x=START[0]-6;x<=START[0]+6;x++)if(Math.hypot(x-START[0],(y-START[1])*1.3)<5.5)explored[I(x,y)]=1;hud();save();tutStart();history.pushState({stig:1},'');try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+$('goB').addEventListener('click',()=>{if(saved&&!$('goB').dataset.ok){$('goB').dataset.ok=1;$('goB').textContent='Börja om? Tryck igen';return}S=fresh();for(const k in ZC)delete ZC[k];enterZone(1,[11,21]);S.race=chosen;S.name=($('nm').value.trim()||'Hjälten').slice(0,16);begin()});
 $('contB').addEventListener('click',()=>{applyState(saved);begin()});
 document.fonts&&document.fonts.ready.then(()=>{});
 requestAnimationFrame(loop);
