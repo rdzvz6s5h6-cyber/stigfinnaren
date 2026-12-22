@@ -165,7 +165,7 @@ details ul{padding-left:20px;margin:6px 0}
 
 <div id="pad" aria-label="Styrkors"><button data-d="u" aria-label="Upp">▲</button><button data-d="l" aria-label="Vänster">◀</button><button data-d="r" aria-label="Höger">▶</button><button data-d="d" aria-label="Ner">▼</button></div><div id="padH" hidden>👆</div>
 <button id="backB" class="xb" hidden aria-label="Tillbaka">←</button>
-<div id="ver">v30 · 22 dec 09:28</div>
+<div id="ver">v31 · 22 dec 09:32</div>
 <div id="tutH" hidden>👆</div><div id="heroH" hidden>👆</div>
 <div id="dlg" hidden>
   <canvas id="pt" width="168" height="168"></canvas>
@@ -278,10 +278,10 @@ const ZDEF={
  1:{W:60,H:40,seed:20261217,start:[8,21],build(){
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(x>=54)set(x,y,MO);else if(x<2||y<2||y>=H-2)set(x,y,TR)}
   for(let y=0;y<H;y++){set(30,y,RK);set(48,y,WA)}
-  [[[4,21],[18,21],[18,10],[26,10],[26,22],[29,22]],[[31,22],[38,22],[38,30],[47,30]],[[49,30],[53,30]],[[8,17],[8,20]],[[13,17],[13,20]],[[36,20],[36,21]]].forEach(pathLine);
+  [[[4,21],[18,21],[18,10],[26,10],[26,22],[29,22]],[[31,22],[38,22],[38,30],[47,30]],[[49,30],[53,30]],[[13,17],[13,20]],[[22,18],[22,19],[19,19]],[[36,20],[36,21]]].forEach(pathLine);
   set(30,22,GT);set(48,30,BR);
-  resv(3,13,17,26);resv(32,16,42,26);resv(44,27,53,33);
-  HOUSES.push({id:'smedja',x0:6,y0:14,x1:9,y1:16,dx:8,name:'LYKTVERKSTAN',wall:'#7a5132',roof:'#b33b2e',forge:1},
+  resv(3,13,17,26);resv(19,13,25,20);resv(32,16,42,26);resv(44,27,53,33);
+  HOUSES.push({id:'smedja',x0:21,y0:14,x1:24,y1:17,dx:22,name:'LYKTVERKSTAN',wall:'#7a5132',roof:'#b33b2e',forge:1},
    {id:'mohus',x0:12,y0:14,x1:15,y1:16,dx:13,name:'MAJAS HUS',wall:'#9b7a55',roof:'#4f6db3'},
    {id:'plusbod',x0:34,y0:17,x1:37,y1:19,dx:36,name:'PLUSBODEN',wall:'#7d6a4a',roof:'#3f9a5a'});
   houseTiles();
@@ -289,8 +289,8 @@ const ZDEF={
   ENTS.push({id:'mo',kind:'npc',x:13,y:21},{id:'lisa',kind:'npc',x:5,y:23},
    {id:'ruth',kind:'npc',x:22,y:9},{id:'ivar',kind:'npc',x:19,y:15},{id:'gabriel',kind:'npc',x:16,y:24},{id:'axe',kind:'item',it:'axe',x:16,y:19},{id:'sten',kind:'npc',x:29,y:21},{id:'pelle',kind:'npc',x:39,y:23},
    {id:'bro',kind:'npc',x:47,y:29},{id:'dchest',kind:'chest',x:51,y:29,gold:1},{id:'portalV',kind:'portal',x:17,y:17},{id:'portalE',kind:'portal',x:52,y:31},
-   {id:'koja',kind:'koja',x:12,y:24},{id:'coop',kind:'coop',x:14,y:25},{id:'trav',kind:'trav',x:10,y:17},{id:'vagn',kind:'broken',x:20,y:19},
-   {id:'smedja',kind:'door',x:8,y:16},{id:'mohus',kind:'door',x:13,y:16},{id:'plusbod',kind:'door',x:36,y:19});
+   {id:'koja',kind:'koja',x:12,y:24},{id:'coop',kind:'coop',x:14,y:25},{id:'trav',kind:'trav',x:24,y:19},{id:'vagn',kind:'broken',x:8,y:18},
+   {id:'smedja',kind:'door',x:22,y:17},{id:'mohus',kind:'door',x:13,y:16},{id:'plusbod',kind:'door',x:36,y:19});
   fixG();for(let y=23;y<=24;y++)for(let x=9;x<=11;x++)set(x,y,G);calcReach();
   const inV=(x,y)=>x>=3&&x<=17&&y>=13&&y<=26,west=(x,y)=>x>=3&&x<=28&&!inV(x,y);
   spots(3,(x,y)=>west(x,y)&&!nearPath(x,y,2)).forEach(([x,y],i)=>ENTS.push({id:'mush'+i,kind:'item',it:'mush',x,y}));
@@ -358,8 +358,8 @@ function buildZone(id){
 const GSLOT=[['max','r'],['gabriel','r'],['olle','r'],['lisa','e'],['sten','e'],['alice','r'],['grace','r']];
 const GK={r:['Rubin','#ff3b5c'],e:['Smaragd','#2fd06b']};
 const gemV=(k,on=1,sz=26)=>`<i class="gm g${k}${on?'':' off'}" style="width:${sz}px;height:${sz}px"></i>`;
-const gemRow=(sz=26)=>`<div class="irow gemrow">${GSLOT.map(([t,k])=>gemV(k,(S.gk||{})[t],sz)).join('')}</div>`;
-const nGems=()=>GSLOT.filter(([t])=>(S.gk||{})[t]).length;
+const gemRow=(sz=26)=>`<div class="irow gemrow">${GSLOT.map(([t,k])=>gemV(k,!!(S.gk||{})[t],sz)).join('')}</div>`;
+const nGems=()=>GSLOT.filter(([t])=>!!(S.gk||{})[t]).length;
 const GEMS_ON=true;
 const early=()=>GEMS_ON&&S.hq&&!S.dia;
 async function giveGem(t,who){if(!early())return;if(!S.gk)S.gk={};if(S.gk[t])return;const k=GSLOT.find(x=>x[0]===t)[1];S.gk[t]=1;sFan();ring(rx+.5,ry+.4,'#ffd23f');burst(rx+.5,ry,30,[GK[k][1],'#fff','#ffd23f'],4);save();hud();
@@ -390,7 +390,7 @@ function enterZone(id,pos){
  for(const i of(S.chop[id]||[]))map[i]=G;
  ents=ENTS.filter(e=>avail(e,id));
  for(const e of ents)if(e.kind==='broken')e.fixed=!!(S.fixed||{})[id+':'+e.id];
- const p=pos||[z.start[0]+1,z.start[1]];px=p[0];py=p[1];rx=px;ry=py;mv=null;path=[];trail.length=0;fol=null;
+ let p=pos||[z.start[0]+1,z.start[1]];if(pos&&!(passable(p[0],p[1])||get(p[0],p[1])===GT||get(p[0],p[1])===BR))p=[z.start[0]+1,z.start[1]];px=p[0];py=p[1];rx=px;ry=py;mv=null;path=[];trail.length=0;fol=null;
 }
 const tk=id=>ZID+':'+id;
 const entAt=(x,y)=>ents.find(e=>e.x===x&&e.y===y);
@@ -719,7 +719,7 @@ function draw(){
  const r=lightR(),F=3,cs=T/F,torch=tm<torchUntil,cx=rx+.5,cy=ry+.5;
  const lights=[];for(const h of HOUSES)if(explored[I(h.dx,h.y1+1)])lights.push([h.dx+.5,h.y1+1.3,1.8]);
  if(ZID===1&&S.bridge)lights.push([48.5,30.5,1.6]);
- if(ZID===1&&S.fire)lights.push([10.9,17.6,6.5]);
+ if(ZID===1&&S.fire)lights.push([24.9,19.6,6.5]);
  for(const e of ents)if(e.kind==='portal'&&portalOn()&&explored[I(e.x,e.y+1)])lights.push([e.x+.5,e.y+.8,1.7]);
  if(ZID===1&&S.koja>=7&&explored[I(10,25)])lights.push([10.5,25,2.2]);
  for(let y=y0*F;y<y1*F+F;y++)for(let x=x0*F;x<x1*F+F;x++){
@@ -885,7 +885,7 @@ for(const b of document.querySelectorAll('#pad button')){const d=b.dataset.d;
 const TITLES=['Nybörjare','Spårare','Lyktbärare','Upptäckare','Kartritare','Äventyrare','Hjälte','Mästare'];
 const lvl=()=>1+Math.floor(S.xp/60);
 function drawHeroIcon(){const L=heroLook(),k=JSON.stringify(L);if(k===drawHeroIcon.k)return;drawHeroIcon.k=k;const c=$('hbC').getContext('2d');c.clearRect(0,0,96,96);c.save();c.beginPath();c.arc(48,48,48,0,7);c.clip();person(c,48,150,7,{...L,lantern:0},0);c.restore()}
-function hud(){drawHeroIcon();const l=lvl();$('lvT').innerHTML=`Nivå ${l}<span class="ttl"> · ${TITLES[Math.min(l-1,TITLES.length-1)]}</span>`;$('xpB').style.width=(S.xp%60)/60*100+'%';$('cryT').textContent=S.cry;{const e=early();$('gemC').hidden=!e;$('cryC').hidden=e;$('lvC').hidden=e;if(e)$('gemC').innerHTML=GSLOT.map(([t,k])=>gemV(k,(S.gk||{})[t],15)).join('')}$('diaT').textContent=`${S.dia}/4`;{const g=goalText();if(g!==hud.lg){if(hud.lg){$('goal').classList.remove('pulse');void $('goal').offsetWidth;$('goal').classList.add('pulse')}hud.lg=g}}$('goal').hidden=busy}
+function hud(){drawHeroIcon();const l=lvl();$('lvT').innerHTML=`Nivå ${l}<span class="ttl"> · ${TITLES[Math.min(l-1,TITLES.length-1)]}</span>`;$('xpB').style.width=(S.xp%60)/60*100+'%';$('cryT').textContent=S.cry;{const e=early();$('gemC').hidden=!e;$('cryC').hidden=e;$('lvC').hidden=e;if(e)$('gemC').innerHTML=GSLOT.map(([t,k])=>gemV(k,!!(S.gk||{})[t],15)).join('')}$('diaT').textContent=`${S.dia}/4`;{const g=goalText();if(g!==hud.lg){if(hud.lg){$('goal').classList.remove('pulse');void $('goal').offsetWidth;$('goal').classList.add('pulse')}hud.lg=g}}$('goal').hidden=busy}
 let pendT=null;function toast(t){if(busy){pendT=t;return}maja(t,{force:1,gap:2})}
 function goalVis(){const l=goalLines()[1]||'',m=l.match(/(\d+) av (\d+)/);if(!m)return'';const e=/öns/.test(l)?'🐔':/bär/.test(l)?'🫐':/ugg/.test(l)?'⚙️':/mjöl/.test(l)?'🌾':'🍂';return irow(e,+m[1],+m[2])}
 function showGoal(){maja(goalLines()[0]+'!',{vis:goalVis(),force:1,gap:0,vis:goalVis()});arrowEnt=null;arrowUntil=tm+8}
@@ -1479,9 +1479,9 @@ const SCRIPTS={
   const n=Math.min(S.wood,10-t);
   if(t>0){const o=numOpts(t+n,0,12);await ask('narr',`Vedtraven har ${t} ved. Du lägger på ${n}. Hur många blir det?`,o,o.indexOf(String(t+n)))}
   else{const o=numOpts(n,0,12);await ask('narr','Hur många ved lägger du på vedtraven?',o,o.indexOf(String(n)),dots(n,'wood'))}
-  S.wood-=n;S.trav=t+n;addCry(n);xp(2*n);sFan();burst(10.5,17.3,20,['#8a5a30','#e8c08a','#7fe6ff'],4);floatI(10.5,16.4,'🪵',S.trav,10);
+  S.wood-=n;S.trav=t+n;addCry(n);xp(2*n);sFan();burst(24.5,19.3,20,['#8a5a30','#e8c08a','#7fe6ff'],4);floatI(24.5,18.4,'🪵',S.trav,10);
   await say('tor',`Tack! Här får du ${n} ${n>1?'kristaller':'kristall'}, en för varje ved.`,['Tack!']);
-  if(S.trav>=10){S.fire=1;shake=.4;addCry(3);xp(15);collect('brasa');ring(10.9,17.5,'#ff9a3c');burst(10.9,17.2,40,['#ff9a3c','#ffd23f','#fff'],5);
+  if(S.trav>=10){S.fire=1;shake=.4;addCry(3);xp(15);collect('brasa');ring(24.9,19.5,'#ff9a3c');burst(24.9,19.2,40,['#ff9a3c','#ffd23f','#fff'],5);
    await say('tor','10 ved! FRASS! Nu brinner en stor brasa. Hela byn blir ljus!',['Wow!']);
    for(let y=8;y<=28;y++)for(let x=2;x<=24;x++)if(Math.hypot(x-10.5,(y-18)*1.2)<10)explored[I(x,y)]=1;
    if(S.lantern<3){S.lantern++;sFan();await say('tor','Tack! Jag tände din lykta i brasan. Nu lyser den starkare!',['Wow!'])}
