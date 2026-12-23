@@ -46,7 +46,7 @@ body.film #tutH,body.film #heroH,body.film #pad,body.film #goal,body.film #heroB
 #ex .card,#rb .card{width:min(720px,100%);max-height:100%;overflow:auto;background:var(--ui);border:3px solid var(--line);border-radius:24px;padding:18px;display:grid;gap:14px}
 .exh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .exh b{font-size:24px;color:var(--acc);flex:1}
-#pips,.pips{display:flex;gap:6px}.bhand{position:fixed;font-size:44px;z-index:30;pointer-events:none;transform:translate(-20%,-10%)}.b1{display:inline-block;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8b2ff 3px,#3b4fb8 60%,#26307a);vertical-align:middle}.potz{display:inline-block;width:46px;height:40px;vertical-align:middle}
+#pips,.pips{display:flex;gap:6px}#story{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 45%,#3a2f5a,#0d0b1f);display:grid;place-items:center}#story .sc>span{display:inline-block}#story .sc{display:flex;align-items:center;gap:18px;font-size:64px;animation:fadein .5s}#story .pile{font-size:30px;line-height:1.1;text-align:center}#story .sil{filter:brightness(0) drop-shadow(0 0 6px #b48cff)}#story .run{display:flex;align-items:center;animation:run 3.4s linear forwards}#story .bob{animation:bob .6s infinite alternate}#story .wr{animation:wr .5s infinite alternate}#story .stir svg{width:90px;height:80px}#story .boom{opacity:0;animation:boom .6s 1.6s forwards}#story .zz{animation:bob 1.2s infinite alternate}#story .pg2{font-size:44px;animation:bob .9s infinite alternate}#story .skip{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;font-size:26px}@keyframes run{from{transform:translateX(-25vw)}to{transform:translateX(70vw)}}@keyframes bob{to{transform:translateY(-8px)}}@keyframes wr{to{transform:rotate(-20deg) translateY(4px)}}@keyframes boom{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.5)}100%{opacity:.9;transform:scale(1.2)}}@keyframes fadein{from{opacity:0}}.bhand{position:fixed;font-size:44px;z-index:30;pointer-events:none;transform:translate(-20%,-10%)}.b1{display:inline-block;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a8b2ff 3px,#3b4fb8 60%,#26307a);vertical-align:middle}.potz{display:inline-block;width:46px;height:40px;vertical-align:middle}
 #pips i,.pips i{width:22px;height:22px;border-radius:6px;background:#0d0b24;border:2px solid var(--line)}
 #pips i.ok{background:var(--ok)}#pips i.meh{background:#9bd86f}#pips i.bad{background:#5a5680}
 .qrow{display:flex;gap:12px;align-items:center}
@@ -165,7 +165,7 @@ details ul{padding-left:20px;margin:6px 0}
 
 <div id="pad" aria-label="Styrkors"><button data-d="u" aria-label="Upp">▲</button><button data-d="l" aria-label="Vänster">◀</button><button data-d="r" aria-label="Höger">▶</button><button data-d="d" aria-label="Ner">▼</button></div><div id="padH" hidden>👆</div>
 <button id="dropB" class="xb" hidden aria-label="Släpp allt">🫳</button><button id="backB" class="xb" hidden aria-label="Tillbaka">←</button>
-<div id="ver">v39 · 23 dec 10:24</div>
+<div id="ver">v40 · 23 dec 10:29</div>
 <div id="tutH" hidden>👆</div><div id="heroH" hidden>👆</div>
 <div id="dlg" hidden>
   <canvas id="pt" width="168" height="168"></canvas>
@@ -287,7 +287,7 @@ function buildHub(){
  for(let y=21;y<=24;y++)for(let x=22;x<=25;x++)if((x+y)%2===0||y>22)set(x,y,TR);
  set(47,26,RK);
  ENTS.push({id:'mo',kind:'npc',x:30,y:19},{id:'pot',kind:'pot',x:31,y:21},{id:'axe',kind:'item',it:'axe',x:27,y:23},
-  {id:'ing_gran',kind:'item',it:'ing',ing:'gran',x:38,y:22},{id:'ing_blab',kind:'item',it:'ing',ing:'blab',x:44,y:26},{id:'ing_sten',kind:'item',it:'ing',ing:'sten',x:47,y:27},
+  {id:'ing_ling',kind:'item',it:'ing',ing:'ling',x:38,y:22},{id:'ing_blab',kind:'item',it:'ing',ing:'blab',x:44,y:26},{id:'ing_sten',kind:'item',it:'ing',ing:'sten',x:47,y:27},
   {id:'kotte',kind:'item',it:'kotte',x:40,y:25},{id:'jatte',kind:'giant',x:50,y:28,wx:52,wy:27},{id:'sida',kind:'item',it:'sida',x:54,y:29},
   {id:'koja',kind:'koja',x:34,y:17},{id:'mohus',kind:'door',x:29,y:17});
  fixG();calcReach();
@@ -306,7 +306,7 @@ const ZDEF={
    {id:'plusbod',x0:34,y0:17,x1:37,y1:19,dx:36,name:'PLUSBODEN',wall:'#7d6a4a',roof:'#3f9a5a'});
   houseTiles();
   nature({tree:.12,rock:.02,flower:.05,clusters:55,xmax:54});
-  ENTS.push({id:'mo',kind:'npc',x:13,y:21},{id:'pot',kind:'pot',x:14,y:22},{id:'kotte',kind:'item',it:'kotte',x:9,y:25},{id:'ing_gran',kind:'item',it:'ing',ing:'gran',x:20,y:23},{id:'ing_blab',kind:'item',it:'ing',ing:'blab',x:6,y:24},{id:'ing_sten',kind:'item',it:'ing',ing:'sten',x:29,y:23},{id:'lisa',kind:'npc',x:5,y:23},
+  ENTS.push({id:'mo',kind:'npc',x:13,y:21},{id:'pot',kind:'pot',x:14,y:22},{id:'kotte',kind:'item',it:'kotte',x:9,y:25},{id:'ing_ling',kind:'item',it:'ing',ing:'ling',x:20,y:23},{id:'ing_blab',kind:'item',it:'ing',ing:'blab',x:6,y:24},{id:'ing_sten',kind:'item',it:'ing',ing:'sten',x:29,y:23},{id:'lisa',kind:'npc',x:5,y:23},
    {id:'ruth',kind:'npc',x:22,y:9},{id:'ivar',kind:'npc',x:19,y:15},{id:'gabriel',kind:'npc',x:16,y:24},{id:'axe',kind:'item',it:'axe',x:16,y:19},{id:'sten',kind:'npc',x:29,y:21},{id:'pelle',kind:'npc',x:39,y:23},
    {id:'bro',kind:'npc',x:47,y:29},{id:'jatte',kind:'giant',x:47,y:30,wx:46,wy:29},{id:'sida',kind:'item',it:'sida',x:49,y:30},{id:'dchest',kind:'chest',x:51,y:29,gold:1},{id:'portalV',kind:'portal',x:17,y:17},{id:'portalE',kind:'portal',x:52,y:31},
    {id:'koja',kind:'koja',x:12,y:24},{id:'coop',kind:'coop',x:14,y:25},{id:'trav',kind:'trav',x:24,y:19},{id:'vagn',kind:'broken',x:8,y:18},
@@ -376,8 +376,9 @@ function buildZone(id){
 }
 /* ädelstenar (Magiska skogen): rubin = matte, smaragd = språk. Hålen i bron har samma form. */
 /* ingredienser till Majas dryck (Magiska skogen). Varje figur ger en. */
-const GSLOT=[['gran','🌱','Granskott'],['blab','🫐','Blåbär'],['sten','🫚','Stensöta']];
-const gemV=(k,on=1,sz=26)=>`<i class="ing${on?'':' off'}" style="font-size:${Math.round(sz*.9)}px;line-height:${sz}px">${k}</i>`;
+const GSLOT=[['ling','LINGON','Lingon'],['blab','🫐','Blåbär'],['sten','🫚','Stensöta']];
+const LINGSVG=sz=>`<svg width="${sz}" height="${sz}" viewBox="0 0 20 20" style="vertical-align:middle"><path d="M10 3c3-2 6-1 7 1-3 1-5 1-7-1z" fill="#3f9a3f"/><circle cx="7" cy="10" r="4" fill="#d8263a"/><circle cx="13" cy="10" r="4" fill="#c41e30"/><circle cx="10" cy="15" r="4" fill="#e0303f"/><circle cx="6" cy="9" r="1" fill="#fff" opacity=".6"/><circle cx="12" cy="9" r="1" fill="#fff" opacity=".6"/><circle cx="9" cy="14" r="1" fill="#fff" opacity=".6"/></svg>`;
+const gemV=(k,on=1,sz=26)=>`<i class="ing${on?'':' off'}" style="font-size:${Math.round(sz*.9)}px;line-height:${sz}px">${k==='LINGON'?LINGSVG(Math.round(sz*.95)):k}</i>`;
 const KOTTE=sz=>`<svg width="${sz}" height="${sz}" viewBox="0 0 20 20" style="vertical-align:middle"><ellipse cx="10" cy="11" rx="6" ry="8" fill="#7a4a24"/><g fill="#a8703a"><ellipse cx="7.5" cy="7" rx="1.8" ry="1.3"/><ellipse cx="12.5" cy="7" rx="1.8" ry="1.3"/><ellipse cx="10" cy="10.5" rx="1.8" ry="1.3"/><ellipse cx="6.5" cy="11" rx="1.6" ry="1.2"/><ellipse cx="13.5" cy="11" rx="1.6" ry="1.2"/><ellipse cx="8" cy="14.5" rx="1.8" ry="1.3"/><ellipse cx="12" cy="14.5" rx="1.8" ry="1.3"/></g><rect x="9.2" y="1" width="1.6" height="3" fill="#4a2a14"/></svg>`;
 /* receptboken: varje recept är ett uppslag, ingredienser till vänster, hur man gör (ramsan) till höger. Kapitel kan få fler sidor. */
 const BOOK={ch:1,pages:4};
@@ -386,9 +387,9 @@ const RAMSA='Rör om i grytan, ett, två, tre. Vakna nu jätte, kom och se!';
 const pendIng=()=>GSLOT.filter(([t])=>(S.gk||{})[t]&&!(S.dep||{})[t]);
 const nextIng=()=>GSLOT.find(([t])=>!(S.dep||{})[t]);
 const recipe=(full,cur)=>`<div class="rcp"><div class="pg"><div class="rt">🧪</div><div class="ri">${GSLOT.map(([t,k])=>t===cur?`<span class="cur">${gemV(k,1,30)}</span>`:gemV(k,full||!!(S.dep||{})[t],30)).join('')}</div></div><div class="pg r${full?'':' miss'}">${full?`<div class="rt">🥄</div><p>${full?RAMSA:RAMSA.replace(/ se!$/,' …')}</p>`:'<div class="q">?</div>'}</div></div>`;
-const ASKF={gran:['Nu behöver jag granskott. De växer vid granarna.','ing_gran'],blab:['Nu behöver jag blåbär. De växer i skogen.','ing_blab'],sten:['Nu behöver jag stensöta. Den växer på stenar.','ing_sten']};
+const ASKF={ling:['Nu behöver jag lingon. De växer under granarna.','ing_ling'],blab:['Nu behöver jag blåbär. De växer i skogen.','ing_blab'],sten:['Nu behöver jag stensöta. Den växer på stenar.','ing_sten']};
 async function askFor(t){const g=GSLOT.find(x=>x[0]===t);refreshEnts();await say('mo',ASKF[t][0],['Okej!'],recipe(0,t));
- await ask('mo','Vad ska du hämta?',GSLOT.map(([tt,k,n])=>k+' '+n),GSLOT.indexOf(g));lastGoal='';pointTo(ASKF[t][1])}
+ await ask('mo','Vad ska du hämta?',GSLOT.map(([tt,k,n])=>n),GSLOT.indexOf(g));lastGoal='';pointTo(ASKF[t][1])}
 const gemRow=(sz=26)=>`<div class="irow gemrow">${GSLOT.map(([t,k])=>gemV(k,!!(S.gk||{})[t],sz)).join('')}</div>`;
 const nGems=()=>GSLOT.filter(([t])=>!!(S.gk||{})[t]).length;
 const GEMS_ON=true;
@@ -663,7 +664,8 @@ function berryP(c,T,col='#3b4fb8',hl='#8f9cff'){c.fillStyle='#3f9a3f';c.beginPat
 function kantP(c,T){c.fillStyle='#e8961a';c.beginPath();c.moveTo(-T*.25,-T*.1);c.quadraticCurveTo(0,-T*.24,T*.25,-T*.1);c.quadraticCurveTo(T*.2,T*.02,T*.07,T*.06);c.lineTo(T*.05,T*.3);c.quadraticCurveTo(0,T*.34,-T*.05,T*.3);c.lineTo(-T*.07,T*.06);c.quadraticCurveTo(-T*.2,T*.02,-T*.25,-T*.1);c.fill();c.fillStyle='#ffc94a';c.beginPath();c.ellipse(0,-T*.12,T*.2,T*.05,0,0,7);c.fill();c.strokeStyle='#c87a10';c.lineWidth=Math.max(1,T*.015);for(const k of[-1,0,1]){c.beginPath();c.moveTo(k*T*.1,-T*.06);c.lineTo(k*T*.03,T*.08);c.stroke()}}
 function drawIcon(it,cx,cy,sc=1,spin=1){
  ctx.save();ctx.translate(cx,cy);ctx.scale(sc*Math.max(.15,Math.abs(spin)),sc);
- if(it&&it.length>1&&/\p{Extended_Pictographic}/u.test(it)){ctx.font=`${Math.round(T*.5)}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(it,0,0)}
+ if(it==='LINGON'){ctx.fillStyle='#3f9a3f';ctx.beginPath();ctx.ellipse(T*.05,-T*.2,T*.14,T*.06,-.4,0,7);ctx.fill();[[-.09,-.02,'#d8263a'],[.09,-.02,'#c41e30'],[0,.12,'#e0303f']].forEach(([a,b,c])=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(T*a,T*b,T*.1,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillRect(T*a-T*.04,T*b-T*.05,T*.03,T*.03)})}
+ else if(it&&it.length>1&&/\p{Extended_Pictographic}/u.test(it)){ctx.font=`${Math.round(T*.5)}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(it,0,0)}
  else if(it==='sida'){ctx.rotate(-.2);ctx.fillStyle='#f6ecd2';ctx.fillRect(-T*.22,-T*.28,T*.44,T*.56);ctx.fillStyle='#c9b48a';for(let k=0;k<4;k++)ctx.fillRect(-T*.15,-T*.18+k*T*.11,T*(k===3?.18:.3),T*.04)}
  else if(it==='kotte'){ctx.fillStyle='#7a4a24';ctx.beginPath();ctx.ellipse(0,0,T*.15,T*.24,0,0,7);ctx.fill();ctx.fillStyle='#a8703a';for(let j=0;j<4;j++)for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(-T*.07+i*T*.07+(j%2)*T*.035-T*.017,-T*.15+j*T*.1,T*.035,T*.028,0,0,7);ctx.fill()}ctx.fillStyle='#4a2a14';ctx.fillRect(-T*.02,-T*.3,T*.04,T*.08)}
  else if(it==='lov'||it==='lov_ek'||it==='lov_bjork'||it==='lov_lonn'){ctx.fillStyle='#e08a2a';ctx.beginPath();ctx.ellipse(0,0,T*.14,T*.24,.6,0,7);ctx.fill();ctx.fillStyle='#8a4a1a';ctx.fillRect(-T*.01,-T*.18,T*.02,T*.4)}
@@ -1424,6 +1426,19 @@ async function bod(e){
  if(smed&&S.step===1){setStep(2);pointTo('ruth')}
  if(!smed&&S.step===7){await giveGem('grace','siv');setStep(8);pointTo(S.hq?'pot':'bro')}
 }
+async function storyFilm(){
+ const ov=document.createElement('div');ov.id='story';document.body.appendChild(ov);document.body.classList.add('film');
+ const sil=e=>`<span class="sil">${e}</span>`;
+ const F=[`<div class="sc"><span class="bob">🦉</span><span class="wr">✍️</span><span class="pile">📄📄<br>📄📄</span></div>`,
+  `<div class="sc"><span>🦉</span><span class="pile">📄📄</span><span class="run">${sil('🧙')}<span class="pile">📄📄</span></span></div>`,
+  `<div class="sc">${sil('🧙')}<span class="stir">${POTSVG}</span><span class="boom">💥</span></div>`,
+  `<div class="sc"><span class="zz">🗿💤</span><span class="pg2">📜</span></div>`];
+ let skip=false;const sk=document.createElement('button');sk.className='skip xb';sk.textContent='⏭';sk.addEventListener('click',()=>{skip=true});ov.appendChild(sk);
+ const st=document.createElement('div');ov.appendChild(st);
+ for(let i=0;i<F.length&&!skip;i++){st.innerHTML=F[i];if(i===1)sw(700,300,.4,.05,'sine');if(i===2)setTimeout(()=>{if(!skip){snd([220,180,140],.12,'sine',.05)}},1500);if(i===3)snd([110,98,82],.22,'sawtooth',.04);
+  for(let t=0;t<34&&!skip;t++)await wait(100)}
+ ov.remove();document.body.classList.remove('film');
+}
 async function giantFilm(){
  const g=ENTS.find(e=>e.id==='jatte');if(!g||ZID!==1)return;closeDlg();
  const sd0=ENTS.find(e=>e.id==='sida');for(let y=g.y-3;y<=g.y+3;y++)for(let x=g.x-3;x<=g.x+6;x++)if(inb(x,y))explored[I(x,y)]=1;
@@ -1479,13 +1494,13 @@ const SCRIPTS={
   const r=await dragTask({who:'mo',title:'Tänd elden',q:'Dra 5 ved till elden.',n:5,item:'🪵',tot:5});if(r.quit)return;
   S.wood-=5;S.fireq=4;sFan();xp(15);shake=.4;burst(potC.x,potC.y+0.3,40,['#ff6a2a','#ffb02e','#ffe36a','#fff'],5);ring(potC.x,potC.y+0.5,'#ffb02e');save();hud();
   await say('mo','Elden brinner! Tack!',['Ja!'],'<div class="bigem">🔥</div>');
-  setStep(2);await askFor('gran')},
+  setStep(2);await askFor('ling')},
  async mo(){
   if(S.step===0&&S.hq){
-   await say('mo',`Hej ${S.name}! En stenjätte sover på vägen. Ingen kommer förbi.`,['Var?'],'<div class="bigem">🗿💤</div>');
-   await giantFilm();
-   await say('mo','Min receptsida ligger bakom jätten.',['Oj!'],recipe(0));
-   await say('mo','En dryck kan väcka honom. Men jag har ont i vingen. Hjälper du mig?',['Ja!'],'<div class="bigem">🪓 ➜ 🪵 ➜ 🔥</div>');
+   await say('mo',`Hej ${S.name}! Titta här.`,['Okej!'],'<div class="bigem">📖</div>');
+   closeDlg();await storyFilm();await giantFilm();
+   await say('mo','Min sida ligger bakom jätten. En dryck kan väcka honom.',['Oj!'],recipe(0));
+   await say('mo','Men jag har ont i vingen. Hjälper du mig?',['Ja!'],'<div class="bigem">🪓 ➜ 🪵 ➜ 🔥</div>');
    S.fireq=1;setStep(1);refreshEnts();pointTo('axe');return}
   if(S.hq&&S.page&&S.dia<1){
    await say('mo','Min sida! Nu är receptet helt.',['Ja!'],recipe(1));
