@@ -165,7 +165,7 @@ details ul{padding-left:20px;margin:6px 0}
 
 <div id="pad" aria-label="Styrkors"><button data-d="u" aria-label="Upp">▲</button><button data-d="l" aria-label="Vänster">◀</button><button data-d="r" aria-label="Höger">▶</button><button data-d="d" aria-label="Ner">▼</button></div><div id="padH" hidden>👆</div>
 <button id="dropB" class="xb" hidden aria-label="Släpp allt">🫳</button><button id="backB" class="xb" hidden aria-label="Tillbaka">←</button>
-<div id="ver">v40 · 23 dec 10:29</div>
+<div id="ver">v41 · 23 dec 10:38</div>
 <div id="tutH" hidden>👆</div><div id="heroH" hidden>👆</div>
 <div id="dlg" hidden>
   <canvas id="pt" width="168" height="168"></canvas>
@@ -286,10 +286,11 @@ function buildHub(){
  nature({tree:.16,rock:.02,flower:.06,clusters:60});
  for(let y=21;y<=24;y++)for(let x=22;x<=25;x++)if((x+y)%2===0||y>22)set(x,y,TR);
  set(47,26,RK);
- ENTS.push({id:'mo',kind:'npc',x:30,y:19},{id:'pot',kind:'pot',x:31,y:21},{id:'axe',kind:'item',it:'axe',x:27,y:23},
+ ENTS.push({id:'mo',kind:'npc',x:30,y:19},{id:'pot',kind:'pot',x:31,y:21},{id:'axe',kind:'item',it:'axe',x:27,y:22},
   {id:'ing_ling',kind:'item',it:'ing',ing:'ling',x:38,y:22},{id:'ing_blab',kind:'item',it:'ing',ing:'blab',x:44,y:26},{id:'ing_sten',kind:'item',it:'ing',ing:'sten',x:47,y:27},
   {id:'kotte',kind:'item',it:'kotte',x:40,y:25},{id:'jatte',kind:'giant',x:50,y:28,wx:52,wy:27},{id:'sida',kind:'item',it:'sida',x:54,y:29},
   {id:'koja',kind:'koja',x:34,y:17},{id:'mohus',kind:'door',x:29,y:17});
+ for(const e of ENTS)if(e.kind==='item'){const ok=t=>t===G||t===P||t===FL;if(!ok(get(e.x,e.y)))set(e.x,e.y,G);for(const[dx,dy]of[[0,1],[1,1],[-1,1]]){const t=get(e.x+dx,e.y+dy);if(t===TR||t===RK||t===MO)set(e.x+dx,e.y+dy,G)}}
  fixG();calcReach();
 }
 const ZDEF={
